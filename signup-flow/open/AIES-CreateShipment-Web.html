@@ -1888,13 +1888,24 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     var msgs = props.messages || [];
     var st = useState(0), i = st[0], set = st[1];
     var vis = useState(true), open = vis[0], setOpen = vis[1];
+    var ps = useState(false), paused = ps[0], setPaused = ps[1];
+    var mv = useState(false), manual = mv[0], setManual = mv[1];
+    var every = props.interval === 0 ? 0 : (props.interval || 10000);
+    React.useEffect(function () {
+      if (!open || paused || !every || msgs.length < 2) return undefined;
+      var t = setTimeout(function () { setManual(false); set(function (n) { return (n + 1) % msgs.length; }); }, every);
+      return function () { clearTimeout(t); };
+    }, [i, open, paused, every, msgs.length]);
     if (!open || !msgs.length) return null;
-    return h('div', { className: 'ai-announce', role: 'region', 'aria-label': 'Announcements' },
+    function go(n) { setManual(true); set((n + msgs.length) % msgs.length); }
+    return h('div', { className: 'ai-announce', role: 'region', 'aria-label': 'Announcements',
+        onMouseEnter: function () { setPaused(true); }, onMouseLeave: function () { setPaused(false); },
+        onFocus: function () { setPaused(true); }, onBlur: function (e) { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); } },
       h(Icon, { name: 'Sound', size: 14, className: 'ai-announce-icon' }),
-      h('p', { className: 'ai-announce-text', 'aria-live': 'polite' }, msgs[i]),
+      h('p', { className: 'ai-announce-text', 'aria-live': manual ? 'polite' : 'off' }, msgs[i]),
       msgs.length > 1 ? h('span', { className: 'ai-announce-count' }, (i + 1) + ' of ' + msgs.length) : null,
-      msgs.length > 1 ? h('button', { type: 'button', className: 'ai-icon-btn ai-announce-prev', 'aria-label': 'Previous announcement', onClick: function () { set((i - 1 + msgs.length) % msgs.length); } }, h(Icon, { name: 'Left', size: 12 })) : null,
-      msgs.length > 1 ? h('button', { type: 'button', className: 'ai-icon-btn ai-announce-next', 'aria-label': 'Next announcement', onClick: function () { set((i + 1) % msgs.length); } }, h(Icon, { name: 'Right', size: 12 })) : null,
+      msgs.length > 1 ? h('button', { type: 'button', className: 'ai-icon-btn ai-announce-prev', 'aria-label': 'Previous announcement', onClick: function () { go(i - 1); } }, h(Icon, { name: 'Left', size: 12 })) : null,
+      msgs.length > 1 ? h('button', { type: 'button', className: 'ai-icon-btn ai-announce-next', 'aria-label': 'Next announcement', onClick: function () { go(i + 1); } }, h(Icon, { name: 'Right', size: 12 })) : null,
       h('button', { type: 'button', className: 'ai-icon-btn ai-announce-close', 'aria-label': 'Dismiss announcements', onClick: function () { setOpen(false); } }, h(Icon, { name: 'Close', size: 12 })));
   }
 
