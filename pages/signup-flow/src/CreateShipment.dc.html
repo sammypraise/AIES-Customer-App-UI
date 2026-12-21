@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create shipment</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/aies/tokens.css">
+<link rel="stylesheet" href="ds/aies/components/bundle.css">
+<script src="ds/aies/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.c-skip-foot{display:flex;gap:8px;justify-content:flex-end}
+.c-modeline{margin:-12px 0 0;color:var(--text-secondary)}.c-modechange{padding:0;height:auto;font-weight:500;text-decoration:underline;text-underline-offset:3px}.c-gedit{align-self:flex-start;padding:0;height:auto;font-weight:500;text-decoration:underline;text-underline-offset:3px}.c-skip{display:flex;justify-content:center;margin-top:24px}.c-skip .ai-btn,.c-skip-top .ai-btn{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:575px){.c-skip-foot{flex-direction:column-reverse;align-items:stretch;width:100%}.c-skip-foot .ai-btn{width:100%}}
+body{margin:0}
+.c-shell{display:flex;min-height:100vh}
+.c-sider{flex:0 0 248px;position:sticky;top:0;align-self:flex-start;height:100vh}
+.c-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.c-content{flex:1;width:100%;max-width:1080px;box-sizing:border-box;padding:24px 32px 48px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.c-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.c-title{margin:0;font-size:24px;line-height:32px;font-weight:600}
+.c-panel{background:var(--bg-container);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:20px}
+.c-h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.c-lead{margin:4px 0 0;color:var(--text-secondary)}
+.c-section{display:flex;flex-direction:column;gap:12px}
+.c-h3{margin:0;font-size:14px;line-height:22px;font-weight:600}
+.c-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.c-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.c-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.c-span2{grid-column:span 2}.c-req{color:var(--error);margin-left:2px}.c-field-err{margin:-4px 0 0;color:var(--error);font-size:13px;line-height:20px}.c-mob-only{display:none}.c-additem{display:flex;justify-content:center}.c-icards{display:flex;flex-direction:column;gap:12px}.c-icard{border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg-container)}.c-icard-top{display:flex;justify-content:space-between;gap:12px;font-size:16px;line-height:24px}.c-icard-top strong:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.c-icard-meta{color:var(--text-secondary);font-size:13px;line-height:20px;margin-top:-6px}.c-icard-details{background:var(--bg-layout);border-radius:var(--radius-md);padding:12px}.c-icard-details .ai-desc-list.is-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.c-icard-actions{display:flex;gap:8px}.c-icard-actions .ai-btn-danger{border-color:var(--error-border,#ffccc7)}.c-icard-actions>:first-child{flex:1}.c-pay .c-inline{align-items:flex-start}.c-pay .c-inline>div:last-child{padding-top:26px}.c-divide{border-top:1px solid var(--border-subtle);padding-top:12px}.c-pay .ai-radio-group-noind .ai-radio-card{padding:10px 12px}.c-pay .ai-radio-group-noind .ai-radio-card.is-checked{padding:9px 11px}.c-pay .ai-radio-group-h .ai-radio-options{gap:8px}.c-sumcard{border:1px solid var(--border-subtle);border-radius:var(--radius-lg);background:var(--bg-container);overflow:hidden}.c-sumcard-title{margin:0;font-size:16px;line-height:24px;font-weight:600}.c-sumcard-pad{padding:16px 24px;border-bottom:1px solid var(--border-subtle)}.c-ins{padding:20px 24px;display:flex;flex-direction:column;gap:16px}.c-ins-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.c-boxname{display:block;margin:0 0 4px}.c-paid{display:flex;flex-direction:column;gap:16px;width:100%;max-width:560px;margin:0 auto;text-align:left}.c-gsearch{display:flex;flex-direction:column;gap:8px}.c-gresults{border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-container);box-shadow:0 6px 16px rgba(16,24,40,.08);overflow:hidden}.c-gresults .ai-list{margin:0}.c-gfoot{padding:6px 12px;font-size:12px;line-height:20px;color:var(--text-secondary);border-top:1px solid var(--border-subtle);text-align:right}.c-gnone{padding:12px;color:var(--text-secondary)}.c-gpicked{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--primary);background:var(--primary-bg);border-radius:var(--radius-md)}.c-gpicked-text{display:flex;gap:10px;align-items:flex-start;color:var(--text)}.c-gpicked-text svg{color:var(--primary);margin-top:3px;flex:none}.c-points{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:2px}.c-points strong{color:var(--text)}.c-kyc{max-width:640px;margin:0 auto;width:100%;box-sizing:border-box}.c-kyc-head{display:flex;gap:16px;align-items:flex-start}.c-kyc-head .c-lead{margin-top:4px}.c-kyc-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:var(--radius-lg);background:var(--primary-bg);color:var(--primary)}.c-kyc-intro{margin:0 0 12px;color:var(--text-secondary)}.c-kyc-why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.c-kyc-why li{display:flex;gap:10px;align-items:flex-start;color:var(--text)}.c-kyc-why .ai-icon{color:var(--primary);margin-top:3px}.c-kyc-foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.c-kyc-btns{display:flex;gap:8px;flex-wrap:wrap}.c-kyc-by{margin:0;display:flex;gap:6px;align-items:center;color:var(--text-secondary);font-size:13px;line-height:20px}.c-dojah{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;min-height:220px;padding:24px;border:1px dashed var(--border);border-radius:var(--radius-lg);background:var(--bg-layout);color:var(--text-secondary)}.c-dojah strong{color:var(--text);font-weight:600}.c-dojah-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}@media (max-width:575px){.c-kyc-foot{align-items:stretch}.c-kyc-btns{flex-direction:column}.c-kyc-btns .ai-btn{width:100%}.c-kyc-by{justify-content:center;text-align:center}.c-kyc-head{gap:12px}.c-kyc-icon{width:40px;height:40px}.c-dojah-foot{flex-direction:column-reverse;width:100%}.c-dojah-foot .ai-btn{width:100%}}.c-item-form{display:flex;flex-direction:column;gap:16px;color:var(--text)}.c-tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding:12px 16px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);background:var(--bg-layout)}.c-tot.is-ready{background:var(--success-bg,#f6ffed);border-color:var(--success-border,#b7eb8f)}.c-tot.is-over{background:var(--warning-bg);border-color:var(--warning-border)}.c-tot-cell{display:flex;flex-direction:column;min-width:0}.c-tot-label{font-size:13px;line-height:20px;color:var(--text-secondary)}.c-tot-num{font-size:20px;line-height:28px;font-variant-numeric:tabular-nums;color:var(--text)}.c-tot-note{grid-column:1/-1;font-size:13px;line-height:20px;color:var(--text-secondary)}.c-item-foot{flex:1;width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.c-item-foot-r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.c-car-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.c-car-logo{flex:none;width:24px;height:24px;object-fit:contain}.c-car-head{display:flex;align-items:center;gap:12px;font-weight:600}.c-car-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--text-secondary);line-height:28px}.c-car-row strong{color:var(--text);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.c-car-total{margin-top:8px;padding-top:12px;border-top:1px solid var(--border-subtle);align-items:center;line-height:20px;font-size:13px}.c-car-total span{max-width:120px}.c-car-total strong{font-size:18px;line-height:26px}.c-car-ic{flex:none;width:40px;height:40px;border-radius:var(--radius-md);background:var(--primary-bg);color:var(--primary);display:grid;place-content:center}.c-car-sub{display:block;color:var(--text-secondary);font-weight:400;font-size:13px;line-height:20px}.c-car-rows{display:block;margin-top:8px}.c-car-est{display:flex;flex-direction:column;margin-top:12px}.c-car-est strong{font-size:20px;line-height:28px;color:var(--text);font-variant-numeric:tabular-nums}.c-pay .ai-radio-group-h .ai-radio-options{grid-template-columns:repeat(2,minmax(0,1fr))}.c-empty-box{border:1px dashed var(--border);border-radius:var(--radius-md)}.c-issues{margin:4px 0 0;padding-left:18px}.c-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.c-split.c-split-stack{grid-template-columns:minmax(0,1fr)}.c-grid3{align-items:start}.c-sub{display:flex;flex-direction:column;gap:16px;padding:20px;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);background:var(--bg-container);min-width:0}.c-sub .c-h3{margin:0}.c-sub .c-muted{margin:4px 0 0}.c-wh-name{font-size:16px;line-height:24px}.c-span4{grid-column:1/-1}.c-car-logo-wide{width:40px !important;height:auto !important;border-radius:0 !important;object-fit:contain}.ai-radio-card:has(.c-other){border-style:dashed;border-color:var(--primary)}.ai-radio-card:has(.c-other):not(.is-checked){background:var(--bg-container)}.c-other{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:500}.c-titlerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.c-route{display:inline-flex;align-items:center;gap:6px}.c-flagl{display:inline-flex;align-items:center;gap:8px}.c-route-wait{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.c-route-legend{padding:0;font-weight:500;margin-bottom:8px}.c-inv-miss{color:var(--error)!important;font-size:13px;line-height:20px}@media (max-width:959px){.c-grid3.c-item-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.c-item-nums>:last-child{grid-column:1/-1}}.c-disc{color:var(--success);font-weight:500}.c-coupon-on{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid var(--success-border,#b7eb8f);background:var(--success-bg,#f6ffed);border-radius:var(--radius-md)}.c-coupon-msg{display:flex;align-items:center;gap:8px;color:var(--text)}.c-coupon-msg svg{color:var(--success);flex:none}.c-ilist{display:flex;flex-direction:column}.c-irow{display:flex;align-items:flex-start;gap:8px;padding:12px 0;border-bottom:1px solid var(--border-subtle)}.c-irow:first-child{padding-top:0}.c-irow-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.c-irow-text strong{font-weight:600;line-height:24px}.c-irow-text span{color:var(--text-secondary);font-size:13px;line-height:20px}.c-irow-act{display:flex;flex:none;margin-right:-8px}.c-irow-act .ai-btn{padding-left:8px;padding-right:8px}.c-irow-total{display:flex;justify-content:space-between;padding-top:12px;font-variant-numeric:tabular-nums}
+.c-box{background:var(--bg-layout);border-radius:var(--radius-md);padding:16px}
+.c-foot{display:flex;justify-content:space-between;gap:12px;padding-top:4px}
+.c-foot-r{margin-left:auto}
+.c-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.c-inline{display:flex;gap:8px;align-items:flex-end}
+.c-inline > :first-child{flex:1;min-width:0}
+.c-muted{color:var(--text-secondary);margin:0}
+.c-addr-pick{max-width:720px}.c-addr{display:flex;flex-direction:column;gap:12px}.c-addr-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.c-addr-name{font-size:16px;line-height:24px}.c-addr-actions{display:flex;gap:8px;flex-wrap:wrap}.c-addr-contact{display:flex;gap:8px 24px;flex-wrap:wrap;color:var(--text)}.c-addr-ic{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}.c-addr-ic .ai-icon,.c-addr-ic svg{color:var(--text-secondary);flex:none}
+.c-pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.c-stack{display:flex;flex-direction:column;gap:12px}
+.c-total{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;line-height:26px;font-weight:600}
+.c-crumb{display:flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:13px}
+.c-logo{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:28px;padding:0 8px;border:1px dashed var(--border);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:11px;line-height:14px}
+.c-proto{display:flex;justify-content:center;padding:8px 12px;border:1px dashed var(--border);border-radius:var(--radius-md)}
+.c-bottom{display:none}
+.c-focused .ai-header{gap:16px}@media (min-width:576px){.c-focused .ai-header-logo{display:inline-flex}}
+.c-gw{display:flex;align-items:center;justify-content:center;height:44px;min-width:96px}.c-gw img{display:block;max-width:120px;object-fit:contain}
+.c-fab{position:fixed;right:24px;bottom:24px;z-index:5}
+.c-modal{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column}
+.c-drawer{position:fixed;inset:0;z-index:30;display:flex;background:var(--mask)}
+.c-drawer .ai-sider{width:288px;height:100vh;overflow:auto}
+@media (max-width:959px){.c-split{grid-template-columns:minmax(0,1fr)}.c-grid3{grid-template-columns:minmax(0,1fr)}.c-sider{display:none}.c-content{padding:20px 24px 32px}.c-addr{display:flex;flex-direction:column;gap:12px}.c-addr-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.c-addr-name{font-size:16px;line-height:24px}.c-addr-actions{display:flex;gap:8px;flex-wrap:wrap}.c-addr-contact{display:flex;gap:8px 24px;flex-wrap:wrap;color:var(--text)}.c-addr-ic{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}.c-addr-ic .ai-icon,.c-addr-ic svg{color:var(--text-secondary);flex:none}
+.c-pay{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.c-addr-grid{grid-template-columns:minmax(0,1fr)!important}.c-addr-grid>.c-span2,.c-addr-grid>.c-span4{grid-column:auto}.c-panel .ai-seg{display:flex;width:100%;box-sizing:border-box}.c-panel .ai-seg button{flex:1;line-height:18px;padding:7px 6px}.c-desk-only{display:none!important}.c-mob-only{display:block}.c-additem .ai-btn{width:100%;height:40px}.ai-collapse-card-icon{display:none}.c-sumcard-pad{padding:14px 16px}.c-ins{padding:16px}.c-item-foot{flex-direction:column-reverse;align-items:stretch}.c-item-foot-r{margin-left:0;flex-direction:column-reverse}.c-item-foot .ai-btn{width:100%}.c-content{padding:16px 16px 32px;gap:16px}.c-panel{padding:16px;gap:16px}.c-grid2,.c-grid3{grid-template-columns:minmax(0,1fr)}.c-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.c-span2{grid-column:auto}.c-foot{flex-direction:row;gap:8px}.c-foot>.ai-btn{flex:none}.c-foot-r{margin-left:0;flex:1;min-width:0}.c-foot-r .ai-btn{width:100%}.c-foot .ai-btn svg{display:none}.c-title{font-size:20px;line-height:28px}.c-sub{padding:16px}.c-fab{bottom:16px;right:16px}}
+.c-carx{display:grid;grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:'logo name price' '. meta price';column-gap:12px;row-gap:2px;align-items:center;width:100%}.c-carx-logo{grid-area:logo;width:24px;height:24px;object-fit:contain}.c-carx-logo-wide{width:24px;height:auto}.c-carx-name{grid-area:name;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:600;min-width:0}.c-carx-meta span{white-space:nowrap}.c-carx-meta{grid-area:meta;color:var(--text-secondary);font-weight:400;font-size:13px;line-height:20px}.c-carx-price{grid-area:price;font-size:16px;line-height:24px;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ai-radio-title:has(.c-carx){flex:1 1 100%}@media (max-width:575px){.c-carx{grid-template-columns:24px minmax(0,1fr);grid-template-areas:'logo name' '. meta' '. price'}.c-carx-price{text-align:left;margin-top:4px}}
+</style>
+</helmet>
+<div data-theme="{{theme}}" class="{{shellClass}}" style="background: var(--bg-layout); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 22px">
+<sc-if value="{{showSider}}" hint-placeholder-val="{{ true }}">
+<div class="c-sider">
+<x-import component-from-global-scope="AIES.AppSider" active="shipments" mode="{{theme}}" logo-src="../assets/aies-logo.png" on-mode-change="{{setTheme}}" on-navigate="{{nav}}" hide-mode="{{isSingle}}"></x-import>
+</div>
+</sc-if>
+<div class="c-main">
+<sc-if value="{{showSider}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.AppHeader" hide-search="{{yes}}" name="Planez J Cole" unit-number="AIES-000001" logo-src="../assets/aies-logo.png" mark-src="../assets/aies-mark.png" on-menu="{{openMenu}}"></x-import>
+</sc-if>
+<sc-if value="{{focused}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.AppHeader" hide-search="{{yes}}" name="Planez J Cole" unit-number="AIES-000001" logo-src="../assets/aies-logo.png" mark-src="../assets/aies-mark.png"></x-import>
+</sc-if>
+<main class="c-content">
+
+<sc-if value="{{showWizardHead}}" hint-placeholder-val="{{ true }}">
+<div class="c-head">
+<div class="c-titlerow"><h1 class="c-title">{{pageTitle}}</h1><sc-if value="{{routeTag}}" hint-placeholder-val="{{ false }}">{{routeTag}}</sc-if></div>
+<sc-if value="{{showSider}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.Button" type="text" danger="{{yes}}" on-click="{{askCancel}}">Cancel shipment</x-import>
+</sc-if>
+<sc-if value="{{showSkipFoot}}" hint-placeholder-val="{{ false }}">
+<span class="c-skip-top"><x-import component-from-global-scope="AIES.Button" type="text" danger="{{yes}}" on-click="{{skipFocused}}">Skip for now to Dashboard</x-import></span>
+</sc-if>
+</div>
+<sc-if value="{{showModeLine}}" hint-placeholder-val="{{ false }}">
+<p class="c-modeline">{{modeLabel}} · <button type="button" class="ai-btn ai-btn-link c-modechange" aria-label="Change shipping mode" onClick="{{askMode}}">Change</button></p>
+</sc-if>
+<x-import component-from-global-scope="AIES.Steps" direction="horizontal" label="Create shipment steps" current="{{step}}" items="{{stepItems}}" on-change="{{goStep}}"></x-import>
+</sc-if>
+
+<sc-if value="{{isRoute}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel" aria-labelledby="sr">
+<div>
+<h2 id="sr" class="c-h2">Where is your shipment going?</h2>
+<p class="c-lead">Choose where it’s coming from and where it’s going. We’ll then show the right addresses, prices and carriers for that route.</p>
+</div>
+<div class="c-grid2">
+<div>{{fromSelect}}</div>
+<div>{{toSelect}}</div>
+</div>
+<sc-if value="{{routeLine}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="{{routeUnits}}" description="{{routeDhl}}"></x-import>
+</sc-if>
+<div class="c-foot">
+<div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" icon="ArrowRight" icon-position="end" on-click="{{routeNext}}">Continue</x-import></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{is0}}" hint-placeholder-val="{{ true }}">
+<section class="c-panel" aria-labelledby="s0">
+<div>
+<h2 id="s0" class="c-h2">{{s0Title}}</h2>
+<p class="c-lead">{{s0Lead}}</p>
+</div>
+<sc-if value="{{isSingle}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{showWh}}" hint-placeholder-val="{{ false }}">
+<div class="c-split c-split-stack">
+<div class="c-sub">
+<div class="c-grid3">
+<x-import component-from-global-scope="AIES.Select" label="Delivery type" required="{{yes}}" placeholder="Select delivery type" error="{{mErr.recv}}" options="{{recvSelect}}" default-value="{{recvVal}}" on-change="{{setRecv}}" help="{{recvHelp}}"></x-import>
+<x-import component-from-global-scope="AIES.Select" label="What are you sending?" required="{{yes}}" placeholder="Select what you’re sending" error="{{mErr.nature}}" options="{{natureSelect}}" default-value="{{nature}}" on-change="{{setNature}}" help="{{natureHelp}}"></x-import>
+<x-import component-from-global-scope="AIES.Select" label="Closest warehouse to you" required="{{yes}}" placeholder="Select a warehouse" error="{{mErr.wh}}" options="{{whSelect}}" default-value="{{whVal}}" on-change="{{setWh}}" help="{{whHelp}}" key="{{whSelKey}}"></x-import>
+</div>
+</div>
+<sc-if value="{{whPicked}}" hint-placeholder-val="{{ true }}">
+<div class="c-sub">
+<div>
+<h3 class="c-h3">Warehouse details</h3>
+<p class="c-muted">Where your items should go.</p>
+</div>
+<strong class="c-wh-name">{{whPicked.title}}</strong>
+<x-import component-from-global-scope="AIES.Descriptions" layout="row" bordered="{{yes}}" items="{{whPicked.items}}"></x-import>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{whPicked}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="{{whPicked.confirm}}" description="{{whPicked.tip}}"></x-import>
+</sc-if>
+</sc-if>
+<sc-if value="{{isDhl}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="How DHL Express works">
+<div style="margin-top: 8px">
+<x-import component-from-global-scope="AIES.Steps" items="{{dhlSteps}}"></x-import>
+</div>
+</x-import>
+<div class="c-grid3">
+<x-import component-from-global-scope="AIES.Select" label="What are you sending?" required="{{yes}}" placeholder="Select what you’re sending" error="{{mErr.nature}}" options="{{natureSelect}}" default-value="{{nature}}" on-change="{{setNature}}" help="{{natureHelp}}"></x-import>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{isClassic}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{noAiesHere}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="{{noAiesTitle}}" description="AfricanIES ships from our warehouses in the United States and China, so we’ve picked DHL Express for you. You’ll pay online, print the label and take your box to any DHL location."></x-import>
+</sc-if>
+<sc-if value="{{isImport}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.RadioGroup" direction="horizontal" label="Shipping service" name="method" options="{{methodOptions}}" value="{{method}}" on-change="{{setMethod}}"></x-import>
+<sc-if value="{{mErr.method}}" hint-placeholder-val="{{ false }}"><p class="c-field-err" role="alert">{{mErr.method}}</p></sc-if>
+</sc-if>
+<sc-if value="{{isDhl}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="How DHL Express works">
+<div style="margin-top: 8px">
+<x-import component-from-global-scope="AIES.Steps" items="{{dhlSteps}}"></x-import>
+</div>
+</x-import>
+<x-import component-from-global-scope="AIES.RadioGroup" direction="horizontal" label="Nature of item(s)" name="nature" options="{{natureSelectLive}}" value="{{nature}}" on-change="{{setNature}}"></x-import>
+<sc-if value="{{mErr.nature}}" hint-placeholder-val="{{ false }}"><p class="c-field-err" role="alert">{{mErr.nature}}</p></sc-if>
+</sc-if>
+<sc-if value="{{isAies}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{isImport}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="Lower-cost shipping for any size of shipment, by air or sea" description="Tell us what you’re shipping, pay and send your items to any of our warehouses. We do the rest and deliver your items by the shipping method you choose."></x-import>
+</sc-if>
+<div class="c-split c-split-stack">
+<div class="c-sub">
+<div class="c-grid3">
+<x-import component-from-global-scope="AIES.Select" label="How do we receive your package?" required="{{yes}}" placeholder="Select delivery type" error="{{mErr.delivery}}" options="{{deliverySelect}}" default-value="{{delivery}}" on-change="{{setDelivery}}"></x-import>
+<x-import component-from-global-scope="AIES.Select" label="Nature of item(s)" required="{{yes}}" placeholder="Select the nature of your item(s)" error="{{mErr.nature}}" options="{{natureSelectLive}}" default-value="{{nature}}" on-change="{{setNature}}"></x-import>
+<x-import component-from-global-scope="AIES.Select" label="Closest AIES warehouse to you" required="{{yes}}" placeholder="Select a warehouse" error="{{mErr.warehouse}}" options="{{warehouseOptions}}" default-value="{{warehouseId}}" on-change="{{setWarehouse}}" key="{{whKey}}"></x-import>
+</div>
+</div>
+<sc-if value="{{warehouse}}" hint-placeholder-val="{{ true }}">
+<div class="c-sub">
+<div>
+<h3 class="c-h3">Warehouse details</h3>
+<p class="c-muted">{{whLead}}</p>
+</div>
+<strong class="c-wh-name">{{whName}}</strong>
+<x-import component-from-global-scope="AIES.Descriptions" layout="row" bordered="{{yes}}" items="{{warehouseItems}}"></x-import>
+<x-import component-from-global-scope="AIES.Alert" type="info" title="{{whConfirm}}" description="{{unitTip}}"></x-import>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+<div class="c-foot">
+<x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowLeft" on-click="{{back}}">Back</x-import>
+<div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" icon="ArrowRight" icon-position="end" disabled="{{s0Disabled}}" on-click="{{methodNext}}">Continue</x-import></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isAddr}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel" aria-labelledby="sa">
+<div>
+<h2 id="sa" class="c-h2">{{addr.title}}</h2>
+<p class="c-lead">{{addr.lead}}</p>
+</div>
+<sc-if value="{{addr.showTabs}}" hint-placeholder-val="{{ true }}">
+<div><x-import component-from-global-scope="AIES.Segmented" label="Address source" options="{{addr.tabOptions}}" value="{{addr.tabLabel}}" on-change="{{addr.setTab}}"></x-import></div>
+</sc-if>
+<sc-if value="{{addr.saved}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{addr.savedMsg}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="success" title="{{addr.savedMsg}}"></x-import>
+</sc-if>
+<div class="c-addr-pick">
+<x-import component-from-global-scope="AIES.Select" label="{{addr.selectLabel}}" required="{{yes}}" placeholder="Select a saved address" options="{{addr.options}}" default-value="{{addr.pickId}}" on-change="{{addr.pick}}" help="{{addr.selectHelp}}" error="{{af.err.pick}}" key="{{addr.selectKey}}"></x-import>
+</div>
+<sc-if value="{{addr.check}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="{{addr.check.type}}" title="{{addr.check.title}}" description="{{addr.check.desc}}" action="{{addr.check.action}}"></x-import>
+</sc-if>
+<sc-if value="{{addr.hasPick}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.AddressCard" name="{{addr.current.name}}" badge="{{addr.badge}}" email="{{addr.current.email}}" phone="{{addr.current.phone}}" items="{{addr.currentItems}}" actions="{{addr.actions}}"></x-import>
+</sc-if>
+</sc-if>
+<sc-if value="{{addr.editing}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="You can only change the landmark" description="To change anything else, add a new address and pick it instead."></x-import>
+<div class="c-section">
+<h3 class="c-h3">Address</h3>
+<div class="c-grid4 c-addr-grid">
+<x-import component-from-global-scope="AIES.Input" label="House number" disabled="{{yes}}" default-value="{{addr.ed.house}}"></x-import>
+<div class="c-span2"><x-import component-from-global-scope="AIES.Input" label="Street" disabled="{{yes}}" default-value="{{addr.ed.street}}"></x-import></div>
+<x-import component-from-global-scope="AIES.Input" label="Apartment or unit" disabled="{{yes}}" placeholder="—"></x-import>
+<x-import component-from-global-scope="AIES.CountrySelect" label="Country" disabled="{{yes}}" default-value="{{addr.current.cc}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="State" disabled="{{yes}}" default-value="{{addr.ed.state}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="City" disabled="{{yes}}" default-value="{{addr.ed.city}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="ZIP or postal code" disabled="{{yes}}" default-value="{{addr.ed.zip}}"></x-import>
+<div class="c-span4"><x-import component-from-global-scope="AIES.Input" label="Landmark (optional)" placeholder="e.g. Opposite the bus stop" default-value="{{addr.current.landmark}}" help="Anything that helps the driver find the place." on-change="{{addr.setLandmark}}"></x-import></div>
+</div>
+</div>
+<div class="c-section">
+<h3 class="c-h3">{{addr.contactTitle}}</h3>
+<div class="c-grid2">
+<x-import component-from-global-scope="AIES.Input" label="First name" disabled="{{yes}}" default-value="{{addr.ed.first}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Last name" disabled="{{yes}}" default-value="{{addr.ed.last}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Email" disabled="{{yes}}" default-value="{{addr.current.email}}"></x-import>
+<x-import component-from-global-scope="AIES.PhoneInput" label="Phone number" disabled="{{yes}}" default-value="{{addr.ed.phone}}" default-country="{{addr.current.cc}}"></x-import>
+</div>
+</div>
+<x-import component-from-global-scope="AIES.Checkbox" label="{{addr.defaultCheck}}" default-checked="{{addr.isDefault}}" on-change="{{addr.setEdDefault}}"></x-import>
+</sc-if>
+<sc-if value="{{addr.isNew}}" hint-placeholder-val="{{ false }}">
+<div class="c-section">
+<h3 class="c-h3">Address</h3>
+<div class="c-gsearch">
+<x-import component-from-global-scope="AIES.Input" label="Find the address" default-value="{{g.pickText}}" required="{{yes}}" required-message="Search for the address and pick it from the list" placeholder="{{g.hint}}" help="{{addr.findHelp}}" on-change="{{g.onType}}" key="gq-{{g.key}}" error="{{af.err.gq}}"></x-import>
+<sc-if value="{{g.hasResults}}" hint-placeholder-val="{{ false }}">
+<div class="c-gresults"><x-import component-from-global-scope="AIES.List" label="Address suggestions" items="{{g.results}}"></x-import><div class="c-gfoot">Powered by Google Maps</div></div>
+</sc-if>
+<sc-if value="{{g.noResults}}" hint-placeholder-val="{{ false }}">
+<div class="c-gresults c-gnone">No matching addresses. Check the spelling and try again.</div>
+</sc-if>
+</div>
+<sc-if value="{{g.picked}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="ai-btn ai-btn-link c-gedit" aria-expanded="{{g.open}}" onClick="{{g.toggleOpen}}">{{g.editLabel}}</button>
+</sc-if>
+<sc-if value="{{g.showFields}}" hint-placeholder-val="{{ false }}">
+<p class="c-muted" style="margin: 0">Filled in from Google Maps. Check it, and add anything that’s missing.</p>
+<div class="c-grid4 c-addr-grid" key="gf-{{g.key}}">
+<x-import component-from-global-scope="AIES.Input" label="House number" required="{{yes}}" required-message="Enter the house number" placeholder="e.g. 4A" default-value="{{g.f.house}}" disabled="{{g.locked}}" on-change="{{af.set.house}}" error="{{af.err.house}}"></x-import>
+<div class="c-span2"><x-import component-from-global-scope="AIES.Input" label="Street" required="{{yes}}" required-message="Enter the street" placeholder="Street name" default-value="{{g.f.street}}" disabled="{{g.locked}}" on-change="{{af.set.street}}" error="{{af.err.street}}"></x-import></div>
+<x-import component-from-global-scope="AIES.Input" label="Apartment or unit (optional)" placeholder="e.g. Flat 3B"></x-import>
+<x-import component-from-global-scope="AIES.CountrySelect" label="Country" required="{{yes}}" default-value="{{addr.countryCode}}" on-change="{{addr.setCountry}}" disabled="{{g.countryLocked}}" help="{{addr.countryHelp}}" key="{{addr.countryCode}}"></x-import>
+<x-import component-from-global-scope="AIES.Select" label="State" required="{{yes}}" placeholder="Select a state" options="{{addr.states}}" default-value="{{g.f.state}}" disabled="{{g.locked}}" on-change="{{af.set.state}}" error="{{af.err.state}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="City" required="{{yes}}" required-message="Enter the city" placeholder="City" default-value="{{g.f.city}}" disabled="{{g.locked}}" on-change="{{af.set.city}}" error="{{af.err.city}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="ZIP or postal code" required="{{yes}}" required-message="Enter the ZIP or postal code" placeholder="e.g. 102214" help="{{g.zipHelp}}" default-value="{{g.f.zip}}" disabled="{{g.locked}}" on-change="{{af.set.zip}}" error="{{af.err.zip}}"></x-import>
+<div class="c-span2"><x-import component-from-global-scope="AIES.Input" label="Landmark (optional)" placeholder="e.g. Opposite the bus stop"></x-import></div>
+</div>
+</sc-if>
+</div>
+<div class="c-section">
+<h3 class="c-h3">{{addr.contactTitle}}</h3>
+<div class="c-grid2">
+<x-import component-from-global-scope="AIES.Input" label="First name" required="{{yes}}" placeholder="First name" default-value="{{addr.first}}" auto-complete="given-name" on-change="{{af.set.first}}" error="{{af.err.first}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Last name" required="{{yes}}" placeholder="Last name" default-value="{{addr.last}}" auto-complete="family-name" on-change="{{af.set.last}}" error="{{af.err.last}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Email" type="email" required="{{yes}}" placeholder="name@example.com" default-value="{{addr.email}}" auto-complete="email" on-change="{{af.set.email}}" error="{{af.err.email}}"></x-import>
+<x-import component-from-global-scope="AIES.PhoneInput" label="Phone number" required="{{yes}}" placeholder="803 555 0192" default-country="{{addr.phoneCountry}}" on-change="{{af.set.phone}}" error="{{af.err.phone}}"></x-import>
+</div>
+</div>
+<x-import component-from-global-scope="AIES.Checkbox" label="{{addr.defaultCheck}}"></x-import>
+</sc-if>
+
+<sc-if value="{{addr.whMode}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{whNote}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="{{whNote}}"></x-import>
+</sc-if>
+<div class="c-section">
+<h3 class="c-h3">{{whWho}}</h3>
+<div class="c-grid2">
+<x-import component-from-global-scope="AIES.Input" label="First name" required="{{yes}}" placeholder="First name" default-value="{{whFirst}}" required-message="Enter their first name" on-change="{{af.set.wfirst}}" error="{{af.err.wfirst}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Last name" required="{{yes}}" placeholder="Last name" default-value="{{whLast}}" required-message="Enter their last name" on-change="{{af.set.wlast}}" error="{{af.err.wlast}}"></x-import>
+<x-import component-from-global-scope="AIES.PhoneInput" label="Phone number" required="{{yes}}" placeholder="803 555 0192" default-country="{{whPhoneCc}}" on-change="{{af.set.wphone}}" error="{{af.err.wphone}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Email" type="email" required="{{yes}}" placeholder="name@example.com" on-change="{{af.set.wemail}}" error="{{af.err.wemail}}"></x-import>
+</div>
+</div>
+<div class="c-section">
+<h3 class="c-h3">Choose a warehouse<span class="c-req" aria-hidden="true">*</span></h3>
+<div class="c-grid2">
+<x-import component-from-global-scope="AIES.Input" label="Search warehouses" placeholder="Name or area" on-change="{{whSearch}}"></x-import>
+<x-import component-from-global-scope="AIES.Select" label="{{whFilterLabel}}" placeholder="{{whFilterAll}}" options="{{ngStates}}" on-change="{{whState}}"></x-import>
+</div>
+<x-import component-from-global-scope="AIES.RadioGroup" direction="horizontal" label="{{whListLabel}}" name="ng-wh" options="{{ngWarehouseOptions}}" value="{{receiverWh}}" on-change="{{setReceiverWh}}" key="whr-{{whSide}}"></x-import>
+<sc-if value="{{whErr}}" hint-placeholder-val="{{ false }}">
+<p class="c-field-err" role="alert">{{whErr}}</p>
+</sc-if>
+<sc-if value="{{noWh}}" hint-placeholder-val="{{ false }}">
+<p class="c-muted">No warehouses match. Try another name, or clear the filter.</p>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{af.summary}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="correction" title="{{af.summary}}"></x-import>
+</sc-if>
+<sc-if value="{{addr.editing}}" hint-placeholder-val="{{ false }}">
+<div class="c-foot">
+<x-import component-from-global-scope="AIES.Button" size="large" on-click="{{addr.cancelEdit}}">Cancel</x-import>
+<div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" on-click="{{addr.saveEdit}}">Save changes</x-import></div>
+</div>
+</sc-if>
+<sc-if value="{{addr.notEditing}}" hint-placeholder-val="{{ true }}">
+<div class="c-foot">
+<sc-if value="{{addr.hasBack}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowLeft" on-click="{{back}}">Back</x-import>
+</sc-if>
+<div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" icon="ArrowRight" icon-position="end" disabled="{{addr.blocked}}" on-click="{{addr.next}}">{{addr.cta}}</x-import></div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{is3}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel" aria-labelledby="s3">
+<div class="c-row" style="align-items: flex-start">
+<div>
+<h2 id="s3" class="c-h2">What are you shipping?</h2>
+<p class="c-lead">Add each box, what’s inside it, and its weight and size.</p>
+</div>
+<div style="display: flex; gap: 4px; flex-wrap: wrap">
+<x-import component-from-global-scope="AIES.Button" type="link" icon="QuestionCircle">How to pack your items</x-import>
+<x-import component-from-global-scope="AIES.Button" type="link" icon="Message">Need help?</x-import>
+</div>
+</div>
+<div class="c-mob-only"><x-import component-from-global-scope="AIES.Alert" type="info" title="Put each item in a box, then give the box size and weight. Box weight must cover all the items inside."></x-import></div>
+<sc-for list="{{boxes}}" as="box" hint-placeholder-count="1">
+<x-import component-from-global-scope="AIES.Collapse" variant="card" icon="CodeSandbox" label="{{box.title}}" description="{{box.desc}}" extra="{{box.tag}}" default-open="{{yes}}" key="{{box.key}}">
+<x-import component-from-global-scope="AIES.ItemsTable" items="{{box.itemsData}}" weight-unit="{{box.unit}}" summary="{{box.summary}}" on-add="{{box.add}}" on-edit="{{box.editItem}}" on-remove="{{box.removeItem}}" empty-description="Add what you’re packing. The box weight has to be at least the weight of all the items in it."></x-import>
+<sc-if value="{{showDims}}" hint-placeholder-val="{{ true }}">
+<div class="c-section">
+<h3 class="c-h3">{{box.dimsTitle}}</h3>
+<div class="c-grid4">
+<x-import component-from-global-scope="AIES.Input" label="{{u.length}}" required-message="Enter the length" input-mode="decimal" placeholder="0" default-value="{{box.l}}" required="{{sizeRequired}}" error="{{box.lErr}}" on-change="{{box.setL}}" on-blur="{{box.blurDim}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="{{u.width}}" required-message="Enter the width" input-mode="decimal" placeholder="0" default-value="{{box.w}}" required="{{sizeRequired}}" error="{{box.wErr}}" on-change="{{box.setW}}" on-blur="{{box.blurDim}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="{{u.height}}" required-message="Enter the height" input-mode="decimal" placeholder="0" default-value="{{box.ht}}" required="{{sizeRequired}}" error="{{box.hErr}}" on-change="{{box.setH}}" on-blur="{{box.blurDim}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="{{u.weight}}" required-message="Enter the box weight" input-mode="decimal" placeholder="0" default-value="{{box.wt}}" required="{{sizeRequired}}" error="{{box.wtError}}" help="{{box.wtHelp}}" on-change="{{box.setWt}}" on-blur="{{box.blurWt}}"></x-import>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{box.remove}}" hint-placeholder-val="{{ false }}">
+<div>{{box.remove}}</div>
+</sc-if>
+</x-import>
+</sc-for>
+<x-import component-from-global-scope="AIES.Button" type="dashed" block="{{yes}}" size="large" icon="Plus" disabled="{{boxesFull}}" on-click="{{addBox}}">{{addBoxLabel}}</x-import>
+<sc-if value="{{itemsIssues}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="warning" title="To continue, fix these:" description="{{itemsIssues}}"></x-import>
+</sc-if>
+<sc-if value="{{itemsReady}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="success" title="{{itemsReady}}"></x-import>
+</sc-if>
+<div class="c-foot">
+<x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowLeft" on-click="{{back}}">Back</x-import>
+<div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" icon="ArrowRight" icon-position="end" on-click="{{itemsNext}}">Continue</x-import></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isCheck}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel" aria-labelledby="sk">
+<div>
+<h2 id="sk" class="c-h2">We check every box</h2>
+<p class="c-lead">When your boxes reach our warehouse, we weigh and measure them before they ship. Here’s what happens if they don’t match what you entered.</p>
+</div>
+<div class="c-split">
+<div class="c-sub">
+<h3 class="c-h3">How it works</h3>
+<x-import component-from-global-scope="AIES.Steps" items="{{checkSteps}}"></x-import>
+</div>
+<div class="c-sub">
+<div>
+<h3 class="c-h3">What you entered</h3>
+<p class="c-muted">We’ll compare your boxes with this.</p>
+</div>
+<x-import component-from-global-scope="AIES.Descriptions" layout="row" bordered="{{yes}}" items="{{checkBoxes}}"></x-import>
+<x-import component-from-global-scope="AIES.Button" type="link" icon="Edit" on-click="{{toItems}}">Change sizes or weights</x-import>
+</div>
+</div>
+<x-import component-from-global-scope="AIES.Checkbox" checked="{{checkAgree}}" on-change="{{setCheckAgree}}" error="{{checkError}}" label="{{checkLabel}}"></x-import>
+<div class="c-foot">
+<x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowLeft" on-click="{{back}}">Back</x-import>
+<div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" icon="ArrowRight" icon-position="end" on-click="{{checkNext}}">I agree, continue</x-import></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{is4}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel" aria-labelledby="s4">
+<div>
+<h2 id="s4" class="c-h2">Check your shipment</h2>
+<p class="c-lead">Make sure everything is right before you pay.</p>
+</div>
+<sc-if value="{{summaryError}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="error" title="{{summaryError.title}}" description="{{summaryError.desc}}" action="{{summaryError.action}}"></x-import>
+</sc-if>
+<div class="c-desk-only"><div class="c-stack">
+<div class="c-grid2">
+<x-import component-from-global-scope="AIES.Card" title="{{sum.fromTitle}}" extra="{{edit1}}"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.from}}"></x-import></x-import>
+<x-import component-from-global-scope="AIES.Card" title="{{sum.toTitle}}" extra="{{edit2}}"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.to}}"></x-import></x-import>
+</div>
+<x-import component-from-global-scope="AIES.Card" title="{{sum.methodTitle}}" extra="{{edit0}}"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.method}}"></x-import></x-import>
+<x-import component-from-global-scope="AIES.Card" title="Boxes" extra="{{edit3}}">
+<div class="c-stack">
+<sc-for list="{{sum.boxes}}" as="b" hint-placeholder-count="1">
+<x-import component-from-global-scope="AIES.Collapse" label="{{b.label}}"><x-import component-from-global-scope="AIES.Descriptions" items="{{b.items}}"></x-import></x-import>
+</sc-for>
+<div style="border-top: 1px solid var(--border-subtle); padding-top: 12px"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.boxesTotal}}"></x-import></div>
+</div>
+</x-import>
+</div></div>
+<div class="c-mob-only"><div class="c-stack">
+<x-import component-from-global-scope="AIES.Card" title="Sender" extra="{{edit1}}"><x-import component-from-global-scope="AIES.Descriptions" layout="stacked" items="{{sum.fromM}}"></x-import></x-import>
+<x-import component-from-global-scope="AIES.Card" title="Receiver" extra="{{edit2}}"><x-import component-from-global-scope="AIES.Descriptions" layout="stacked" items="{{sum.toM}}"></x-import></x-import>
+<x-import component-from-global-scope="AIES.Card" title="Items" extra="{{edit3}}">
+<div class="c-stack" style="gap: 12px">
+<p class="c-muted" style="margin: 0">{{sum.itemsLine}}</p>
+<sc-for list="{{sum.boxes}}" as="b" hint-placeholder-count="1">
+<div class="c-divide"><strong>{{b.name}}</strong><p style="margin: 2px 0 0">{{b.mLine}}</p></div>
+</sc-for>
+</div>
+</x-import>
+<x-import component-from-global-scope="AIES.Card" title="{{sum.methodTitle}}" extra="{{edit0}}"><x-import component-from-global-scope="AIES.Descriptions" layout="stacked" items="{{sum.method}}"></x-import></x-import>
+</div></div>
+<x-import component-from-global-scope="AIES.Checkbox" checked="{{terms}}" on-change="{{setTerms}}" error="{{termsError}}" label="{{termsLabel}}"></x-import>
+<div class="c-foot">
+<x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowLeft" on-click="{{back}}">Back</x-import>
+<div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" loading="{{busy}}" icon="ArrowRight" icon-position="end" on-click="{{create}}">Continue to payment</x-import></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isBooked}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel">
+<x-import component-from-global-scope="AIES.Result" status="success" title="Shipment booked" sub-title="{{booked.sub}}" extra="{{booked.actions}}">
+<x-import component-from-global-scope="AIES.Card" title="What happens next">
+<x-import component-from-global-scope="AIES.Steps" items="{{booked.steps}}"></x-import>
+</x-import>
+</x-import>
+<div class="c-proto"><x-import component-from-global-scope="AIES.Button" type="text" size="small" icon="Eye" on-click="{{skipToPay}}">Prototype only: the warehouse has your box, choose a carrier and pay</x-import></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isCarrier}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel" aria-labelledby="sc">
+<div class="c-row" style="align-items: flex-start">
+<div>
+<h2 id="sc" class="c-h2">Choose how to ship</h2>
+<p class="c-lead">Pick how your shipment travels.</p>
+</div>
+<div class="c-car-tools">
+<x-import component-from-global-scope="AIES.Segmented" label="Carrier view" options="{{carrierViews}}" value="{{carrierView}}" on-change="{{setCarrierView}}"></x-import>
+<x-import component-from-global-scope="AIES.Button" type="link" icon="Reload" on-click="{{refresh}}">Refresh prices</x-import>
+</div>
+</div>
+<sc-if value="{{carrierCards}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.RadioGroup" direction="horizontal" label="Carrier" name="carrier" hide-indicator="{{yes}}" options="{{carrierCardOptions}}" value="{{carrier}}" on-change="{{setCarrier}}"></x-import>
+<sc-if value="{{carrierErr}}" hint-placeholder-val="{{ false }}"><p class="c-field-err" role="alert">{{carrierErr}}</p></sc-if>
+<p class="c-muted" style="margin: 0; font-size: 13px">{{carrierNote}}</p>
+</sc-if>
+<sc-if value="{{carrierList}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.RadioGroup" label="Carrier" name="carrier" options="{{carrierOptions}}" value="{{carrier}}" on-change="{{setCarrier}}"></x-import>
+<sc-if value="{{carrierErr}}" hint-placeholder-val="{{ false }}"><p class="c-field-err" role="alert">{{carrierErr}}</p></sc-if>
+</sc-if>
+<div class="c-foot">
+<x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowLeft" on-click="{{toSummary}}">Back</x-import>
+<div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" icon="ArrowRight" icon-position="end" on-click="{{toPayment}}">Continue to payment</x-import></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isPayment}}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="margin-bottom: 8px"><x-import component-from-global-scope="AIES.Button" icon="ArrowLeft" on-click="{{payBack}}">{{payBackLabel}}</x-import></div>
+<h2 class="c-h2">Review and pay</h2>
+<p class="c-lead">Check the cost, then pay. You’ll finish on the payment provider’s page.</p>
+</div>
+<div class="c-pay">
+<div class="c-stack">
+<section class="c-sumcard" aria-labelledby="sum-t">
+<h3 id="sum-t" class="c-sumcard-title c-sumcard-pad">Shipment summary</h3>
+<div class="c-sumrows">
+<x-import component-from-global-scope="AIES.Collapse" variant="list" label="Carrier" description="{{pay.carrierLine}}"><div class="c-stack"><x-import component-from-global-scope="AIES.Descriptions" items="{{pay.shipment}}"></x-import><div>{{changeCarrier}}</div></div></x-import>
+<x-import component-from-global-scope="AIES.Collapse" variant="list" label="Customer information"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.customer}}"></x-import></x-import>
+<x-import component-from-global-scope="AIES.Collapse" variant="list" label="Ship from" description="{{sum.fromName}}"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.from}}"></x-import></x-import>
+<x-import component-from-global-scope="AIES.Collapse" variant="list" label="Ship to" description="{{sum.toName}}"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.to}}"></x-import></x-import>
+<x-import component-from-global-scope="AIES.Collapse" variant="list" label="{{sum.methodRowTitle}}"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.method}}"></x-import></x-import>
+<x-import component-from-global-scope="AIES.Collapse" variant="list" label="Boxes" description="{{sum.boxesLine}}">
+<div class="c-stack">
+<sc-for list="{{sum.boxes}}" as="b" hint-placeholder-count="1">
+<div><strong class="c-boxname">{{b.name}}</strong><x-import component-from-global-scope="AIES.Descriptions" items="{{b.items}}"></x-import></div>
+</sc-for>
+<div style="border-top: 1px solid var(--border-subtle); padding-top: 12px"><x-import component-from-global-scope="AIES.Descriptions" items="{{sum.boxesTotal}}"></x-import></div>
+</div>
+</x-import>
+</div>
+</section>
+</div>
+<div class="c-stack">
+<sc-if value="{{isAiesSummary}}" hint-placeholder-val="{{ true }}">
+<section class="c-sumcard c-ins" aria-labelledby="ins-t">
+<div class="c-ins-head">
+<div>
+<h3 id="ins-t" class="c-sumcard-title">Insurance</h3>
+<p class="c-muted" style="margin: 2px 0 0">1.5% of item value plus shipping · {{pay.insFee}}</p>
+</div>
+{{insureSwitch}}
+</div>
+<x-import component-from-global-scope="AIES.Alert" type="{{insAlert.type}}" title="{{insAlert.title}}"></x-import>
+</section>
+</sc-if>
+<section class="c-sumcard c-ins" aria-labelledby="cost-t">
+<h3 id="cost-t" class="c-sumcard-title">Cost breakdown</h3>
+<x-import component-from-global-scope="AIES.PriceBreakdown" basis="{{pay.basis}}" rows="{{pay.rows}}" total="{{pay.total}}"></x-import>
+<sc-if value="{{couponOn}}" hint-placeholder-val="{{ false }}">
+<div class="c-coupon-on"><span class="c-coupon-msg"><x-import component-from-global-scope="AIES.Icon" name="CheckCircleFilled" size="{{16}}"></x-import><span><strong>AIES5</strong> applied. You save {{couponSaved}}.</span></span><x-import component-from-global-scope="AIES.Button" type="link" on-click="{{removeCoupon}}">Remove</x-import></div>
+</sc-if>
+<sc-if value="{{couponOff}}" hint-placeholder-val="{{ true }}">
+<div class="c-inline">
+<x-import component-from-global-scope="AIES.Input" label="Coupon code" placeholder="Enter code" default-value="{{couponDefault}}" on-change="{{setCoupon}}" error="{{couponError}}" help="{{couponHelp}}"></x-import>
+<div><x-import component-from-global-scope="AIES.Button" on-click="{{applyCoupon}}">Apply</x-import></div>
+</div>
+</sc-if>
+</section>
+<section class="c-sumcard c-ins" aria-labelledby="payc-t">
+<h3 id="payc-t" class="c-sumcard-title">Payment</h3>
+<x-import component-from-global-scope="AIES.RadioGroup" direction="horizontal" hide-indicator="{{yes}}" label="Who is paying?" name="payer" options="{{payerOptions}}" value="{{payer}}" on-change="{{setPayer}}"></x-import>
+<sc-if value="{{payErr.payer}}" hint-placeholder-val="{{ false }}"><p class="c-field-err" role="alert">{{payErr.payer}}</p></sc-if>
+<sc-if value="{{payMe}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.RadioGroup" direction="horizontal" hide-indicator="{{yes}}" label="Payment gateway" name="gateway" options="{{gatewayOptions}}" value="{{gateway}}" on-change="{{setGateway}}"></x-import>
+<sc-if value="{{payErr.gateway}}" hint-placeholder-val="{{ false }}"><p class="c-field-err" role="alert">{{payErr.gateway}}</p></sc-if>
+<x-import component-from-global-scope="AIES.Select" label="Currency" required="{{yes}}" placeholder="Select a currency" options="{{currencyOptions}}" default-value="{{currency}}" on-change="{{setCurrency}}" error="{{payErr.currency}}"></x-import>
+<sc-if value="{{payReady}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="success" title="{{payReady}}"></x-import>
+</sc-if>
+</sc-if>
+<sc-if value="{{payOther}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Input" label="Their email or phone number" required="{{yes}}" required-message="Enter their email or phone number" placeholder="name@example.com or 803 555 0192" on-change="{{setPayContact}}" error="{{payContactError}}" help="We’ll send them a link to pay. Your shipment moves once they’ve paid."></x-import>
+</sc-if>
+<x-import component-from-global-scope="AIES.Button" type="primary" size="large" block="{{yes}}" icon="{{payIcon}}" loading="{{busy}}" on-click="{{payNow}}">{{payLabel}}</x-import>
+<p class="c-muted" style="margin: 0; text-align: center; font-size: 13px">Your shipment is saved. You can pay later from Shipments.</p>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPaid}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel">
+<x-import component-from-global-scope="AIES.Result" status="success" title="{{paid.title}}" sub-title="{{paid.sub}}" extra="{{paid.actions}}">
+<sc-if value="{{paid.showNext}}" hint-placeholder-val="{{ true }}">
+<div class="c-paid">
+<x-import component-from-global-scope="AIES.Card" title="What to do next">
+<x-import component-from-global-scope="AIES.Steps" items="{{paid.steps}}"></x-import>
+</x-import>
+<x-import component-from-global-scope="AIES.Alert" type="info" title="If anything changes, we’ll contact you" description="{{paid.changeNote}}"></x-import>
+</div>
+</sc-if>
+</x-import>
+</section>
+</sc-if>
+
+<sc-if value="{{isKyc}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel c-kyc" aria-labelledby="skyc">
+<div class="c-kyc-head">
+<span class="c-kyc-icon" aria-hidden="true"><x-import component-from-global-scope="AIES.Icon" name="User" size="24"></x-import></span>
+<div>
+<h2 id="skyc" class="c-h2">Identity verification</h2>
+<p class="c-lead">One more step: verify your identity. You only need to do this once.</p>
+</div>
+</div>
+<x-import component-from-global-scope="AIES.Card" title="Why we need this">
+<p class="c-kyc-intro">By completing your KYC, you enjoy a smoother and more secure shipping experience. It helps us:</p>
+<ul class="c-kyc-why">
+<li><x-import component-from-global-scope="AIES.Icon" name="Check" size="16"></x-import><span>Process your shipments faster with fewer delays</span></li>
+<li><x-import component-from-global-scope="AIES.Icon" name="Check" size="16"></x-import><span>Ensure hassle-free customs clearance</span></li>
+<li><x-import component-from-global-scope="AIES.Icon" name="Check" size="16"></x-import><span>Protect your shipments from fraud or mis-delivery</span></li>
+<li><x-import component-from-global-scope="AIES.Icon" name="Check" size="16"></x-import><span>Keep your transactions safe and traceable</span></li>
+</ul>
+</x-import>
+<sc-if value="{{kyc.failed}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="correction" title="Verification wasn’t completed" description="Your details weren’t verified. Try again."></x-import>
+</sc-if>
+<div class="c-kyc-foot">
+<div class="c-kyc-btns">
+<x-import component-from-global-scope="AIES.Button" type="primary" size="large" icon="User" on-click="{{kyc.open}}">Verify my identity</x-import>
+<x-import component-from-global-scope="AIES.Button" size="large" on-click="{{kyc.exit}}">Go to dashboard</x-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isKycDone}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel">
+<x-import component-from-global-scope="AIES.Result" status="success" title="You’re verified" sub-title="Thanks for verifying your identity. You won’t need to do it again." extra="{{kyc.doneActions}}"></x-import>
+</section>
+</sc-if>
+
+<sc-if value="{{kyc.later}}" hint-placeholder-val="{{ false }}">
+<div class="c-modal">
+<x-import component-from-global-scope="AIES.Modal" size="small" title="Verify your identity later?" footer="{{kyc.laterFoot}}" on-close="{{kyc.laterClose}}">
+<p style="margin: 0">You’ll need to verify your identity to get your waybill. You can do it later from your dashboard.</p>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{kyc.dojah}}" hint-placeholder-val="{{ false }}">
+<div class="c-modal">
+<x-import component-from-global-scope="AIES.Modal" title="Verify your identity" footer="{{kyc.dojahFoot}}" on-close="{{kyc.notDone}}">
+<div class="c-dojah"><strong>Dojah’s verification opens here</strong><span>This is Dojah’s own screen, so it isn’t designed here. In the prototype, choose how it ends below.</span></div>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{isSaved}}" hint-placeholder-val="{{ false }}">
+<section class="c-panel">
+<x-import component-from-global-scope="AIES.Result" status="success" title="Shipment saved" sub-title="{{saved.sub}}" extra="{{saved.actions}}">
+<div class="c-paid"><p class="c-muted" style="margin: 0; text-align: center">Prices can change before you pay. You’ll see the latest price when you pay from Shipments.</p></div>
+</x-import>
+</section>
+</sc-if>
+
+<sc-if value="{{showSkipFoot}}" hint-placeholder-val="{{ false }}">
+<div class="c-skip"><x-import component-from-global-scope="AIES.Button" type="text" danger="{{yes}}" on-click="{{skipFocused}}">Skip for now to Dashboard</x-import></div>
+</sc-if>
+</main>
+</div>
+<div class="c-fab"><x-import component-from-global-scope="AIES.HelpButton"></x-import></div>
+
+<sc-if value="{{itemOpen}}" hint-placeholder-val="{{ false }}">
+<div class="c-modal">
+<x-import component-from-global-scope="AIES.FormModal" title="{{itemTitle}}" description="{{itemDesc}}" submit-label="{{itemSubmit}}" on-submit="{{itemSave}}" on-clear="{{itemClear}}" on-close="{{closeItem}}">
+<div class="c-item-form" key="{{formKey}}">
+<div class="c-grid2">
+<x-import component-from-global-scope="AIES.Input" label="Item name" required-message="Enter the item name" required="{{yes}}" placeholder="e.g. Handbag" default-value="{{draft.name}}" on-change="{{draftSet.name}}" error="{{draftErr.name}}" key="n-{{formKey}}"></x-import>
+<x-import component-from-global-scope="AIES.Select" label="Closest classification" required-message="Select the closest classification" required="{{yes}}" placeholder="Select the closest match" options="{{categories}}" default-value="{{draft.cat}}" on-change="{{draftSet.cat}}" error="{{draftErr.cat}}" key="c-{{formKey}}"></x-import>
+</div>
+<div class="c-grid3 c-item-nums">
+<x-import component-from-global-scope="AIES.Input" label="{{u.itemWeight}}" required-message="Enter the weight of one item" required="{{yes}}" input-mode="decimal" placeholder="e.g. 1.5" default-value="{{draft.wt}}" on-change="{{draftSet.wt}}" error="{{draftErr.wt}}" key="w-{{formKey}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Quantity" required-message="Enter the quantity" required="{{yes}}" input-mode="numeric" placeholder="e.g. 10" default-value="{{draft.qty}}" on-change="{{draftSet.qty}}" error="{{draftErr.qty}}" key="q-{{formKey}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="{{u.value}}" required-message="Enter the value of one item" required="{{yes}}" input-mode="decimal" placeholder="e.g. 5000" default-value="{{draft.val}}" on-change="{{draftSet.val}}" error="{{draftErr.val}}" key="v-{{formKey}}"></x-import>
+</div>
+<x-import component-from-global-scope="AIES.TextArea" label="Description (optional)" rows="{{three}}" placeholder="e.g. Brown leather handbag, new, with shoulder strap" default-value="{{draft.desc}}" on-change="{{draftSet.desc}}" error="{{draftErr.desc}}" key="d-{{formKey}}"></x-import>
+<sc-if value="{{needInvoice}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Upload" label="Invoice" required="{{yes}}" accept=".jpg,.jpeg,.pdf" max-size-mb="{{five}}" hint="JPG or PDF, up to 5MB" help="Needed for shipments to Europe. A receipt or proof of purchase for this item." type-message="Upload a JPG or PDF file" default-file="{{draft.invoice}}" on-change="{{draftSet.invoice}}" error="{{draftErr.invoice}}" key="i-{{formKey}}"></x-import>
+</sc-if>
+<sc-if value="{{itemTotals}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.Alert" type="success" title="{{itemTotals}}"></x-import>
+</sc-if>
+</div>
+</div>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{addr.defConfirmOpen}}" hint-placeholder-val="{{ false }}">
+<div class="c-modal">
+<x-import component-from-global-scope="AIES.Modal" size="small" title="{{addr.defConfirmTitle}}" footer="{{addr.defConfirmFooter}}" on-close="{{addr.closeDefConfirm}}">
+<p style="margin: 0">{{addr.defConfirmText}}</p>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{rmOpen}}" hint-placeholder-val="{{ false }}">
+<div class="c-modal">
+<x-import component-from-global-scope="AIES.Modal" size="small" title="{{rmTitle}}" footer="{{rmFooter}}" on-close="{{rmClose}}">
+<p style="margin: 0">It will be taken out of this box. You can add it again later.</p>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{cancelOpen}}" hint-placeholder-val="{{ false }}">
+<div class="c-modal">
+<x-import component-from-global-scope="AIES.Modal" size="small" title="Cancel this shipment?" footer="{{cancelFooter}}" on-close="{{closeCancel}}">
+<p style="margin: 0">Everything you’ve entered will be lost.</p>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{modeOpen}}" hint-placeholder-val="{{ false }}">
+<div class="c-modal">
+<x-import component-from-global-scope="AIES.Modal" size="small" title="{{modeTitle}}" footer="{{modeFooter}}" on-close="{{closeMode}}">
+<p style="margin: 0">You’ll start again from Sender. What you’ve entered won’t be kept.</p>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{skipOpen}}" hint-placeholder-val="{{ false }}">
+<div class="c-modal">
+<x-import component-from-global-scope="AIES.Modal" size="small" title="Skip your first shipment?" footer="{{skipFooter}}" on-close="{{closeSkip}}">
+<p style="margin: 0">You can create a shipment anytime from your dashboard. What you’ve entered here won’t be saved.</p>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="c-drawer">
+<x-import component-from-global-scope="AIES.AppSider" active="shipments" mode="{{theme}}" logo-src="../assets/aies-logo.png" on-mode-change="{{setTheme}}" on-navigate="{{nav}}" on-close="{{closeMenu}}"></x-import>
+<button type="button" aria-label="Close menu" onClick="{{closeMenu}}" style="flex: 1; border: 0; background: transparent; cursor: pointer"></button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"focused":{"editor":"boolean","default":false},"kyc":{"editor":"enum","options":["none","dojah","failed","later","verified"],"default":"none"},"theme":{"editor":"enum","options":["export","import"],"default":"export"},"flow":{"editor":"enum","options":["classic","single"],"default":"classic"},"from":{"editor":"text","default":""},"to":{"editor":"text","default":""},"screen":{"editor":"enum","options":["route","sender","method","receiver","items","check","summary","carrier","payment","paid","saved"],"default":"sender"},"method":{"editor":"enum","options":["aies","dhl"],"default":"aies"},"delivery":{"editor":"enum","options":["dropoff","pickup"],"default":"dropoff"},"senderPick":{"editor":"enum","options":["default","mismatch","nowarehouse","nigeria"],"default":"default"},"senderTab":{"editor":"enum","options":["saved","new"],"default":"saved"},"receiverMode":{"editor":"enum","options":["address","warehouse"],"default":"address"},"receiverPick":{"editor":"enum","options":["default","tunde"],"default":"default"},"filled":{"editor":"boolean","default":false},"itemOpen":{"editor":"boolean","default":false},"cancelOpen":{"editor":"boolean","default":false},"skipOpen":{"editor":"boolean","default":false},"modeOpen":{"editor":"boolean","default":false},"defConfirm":{"editor":"boolean","default":false},"rmItem":{"editor":"boolean","default":false},"savedMsg":{"editor":null,"default":""},"saveLaterOpen":{"editor":"boolean","default":false},"editing":{"editor":"boolean","default":false},"tryNext":{"editor":null,"default":""},"receiverTab":{"editor":"enum","options":["warehouse","saved","new"],"default":"warehouse"},"senderWh":{"editor":null,"default":""},"payer":{"editor":"enum","options":["","me","other"],"default":""},"coupon":{"editor":"enum","options":["","bad","ok"],"default":""},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+constructor(props) {
+  super(props);
+  const p = props || {};
+  const steps = { sender: 0, method: 1, receiver: 2, items: 3, check: 4, summary: 5 };
+  const ORDER = { sender: 0, method: 1, receiver: 2, items: 3, check: 4, summary: 5, carrier: 6, payment: 7, paid: 8, saved: 8 };
+  const at = ORDER[p.screen] != null ? ORDER[p.screen] : 0, past = (n) => at > n;
+  const single = p.flow === 'single';
+  const onRoute = single && (!p.screen || p.screen === 'route');
+  const impP = p.theme === 'import';
+  const whFirstStep = !p.screen || p.screen === 'sender' || p.screen === 'receiver';
+  const filled = p.filled != null ? !!p.filled : ['items', 'check', 'summary', 'carrier', 'payment', 'paid', 'saved'].indexOf(p.screen) >= 0;
+  this.state = {
+    theme: null, menu: false,
+    screen: onRoute ? 'route' : p.screen === 'route' ? 0 : (steps[p.screen] != null ? steps[p.screen] : (p.screen || 0)),
+    from: p.from || (single && !onRoute ? (impP ? 'United States' : 'Nigeria') : null), to: p.to || (single && !onRoute ? (impP ? 'Nigeria' : 'United States') : null),
+    otherOpen: p.otherOpen || null, routeErr: {}, how: single && past(1) ? 'auto' : null,
+    method: p.method || (past(1) ? 'aies' : null), delivery: p.delivery || (past(1) ? 'dropoff' : null), nature: past(1) ? 'parcel' : null, warehouseId: past(1) ? '__first' : null, mErr: {}, carrierErr: null, payErr: {}, currency: past(7) ? 'auto' : null,
+    senderTab: p.senderTab || 'saved', senderPick: p.senderPick || 'default', receiverTab: p.receiverTab || (p.receiverMode === 'warehouse' || (p.receiverMode == null && whFirstStep) ? 'warehouse' : 'saved'), senderWh: p.senderWh || null, receiverPick: p.receiverPick || 'default', defSender: 'default', defReceiver: 'default', editing: !!p.editing, edLandmark: null, edDefault: null, landmarks: {}, savedMsg: '',
+    receiverMode: p.receiverTab ? (p.receiverTab === 'warehouse' ? 'warehouse' : 'address') : (p.receiverMode || (whFirstStep ? 'warehouse' : 'address')), receiverWh: null, whQ: '', whS: '',
+    google: true, knowSize: 'yes',
+    boxes: filled ? [{ items: [{ name: 'Leather bag', cat: 'Bags and accessories', wt: '1', qty: '10', val: '2000', desc: 'Brown leather handbags, new' }], l: '40', w: '30', ht: '30', wt: '12', wtTouched: false }] : [{ items: [], l: '', w: '', ht: '', wt: '', wtTouched: false }],
+    itemOpen: p.itemOpen ? { box: 0, idx: null } : null, draftErr: {},
+    insure: 'no', terms: !!filled && p.screen !== 'summary', termsError: null, saveLaterOpen: !!p.saveLaterOpen, checkAgree: ['summary', 'carrier', 'payment', 'paid', 'saved'].indexOf(p.screen) >= 0, checkError: null,
+    summaryError: !!p.summaryError, kycFailed: p.kyc === 'failed', dojah: p.kyc === 'dojah', kycLater: p.kyc === 'later', cancelOpen: !!p.cancelOpen, skipOpen: !!p.skipOpen, modeOpen: !!p.modeOpen, busy: false, defConfirm: !!p.defConfirm, editing: !!p.editing, savedMsg: p.savedMsg || '', rmItem: p.rmItem ? { box: 0, idx: 0, name: 'Leather bag' } : null,
+    carrier: past(6) ? 'standard' : null, payer: p.payer === 'me' || p.payer === 'other' ? p.payer : past(7) ? 'me' : null, gateway: past(7) ? 'paystack' : null, coupon: '', couponMsg: p.coupon === 'bad' || p.coupon === 'ok' ? p.coupon : null, refreshed: 0
+  };
+  this.draft = {};
+  if (p.coupon === 'bad') this.coupon = 'HELLO10'; if (p.coupon === 'ok') this.coupon = 'AIES5';
+}
+verified() { return this.props.kyc === 'verified'; }
+componentDidMount() {
+  // Canvas only: tryNext presses the screen's main button once, so its error state shows (e.g. tryNext="itemsNext").
+  const t = this.props.tryNext; if (!t) return;
+  setTimeout(() => {
+    if (t === 'item') { this.saveItem(false); return; }
+    let fn = this.__v; String(t).split('.').forEach((k) => { fn = fn && fn[k]; });
+    if (typeof fn === 'function') fn();
+  }, 60);
+}
+renderVals() {
+  const h = React.createElement, A = window.AIES, s = this.state, self = this;
+  const single = this.props.flow === 'single';
+  /* Route rules (project doc "AIES Route Rules"): from Nigeria to any listed country except Nigeria; from any other listed country only to Nigeria. */
+  const RC = { 'Nigeria': 'NG', 'China': 'CN', 'United States': 'US', 'United Kingdom': 'GB', 'Ghana': 'GH', 'Canada': 'CA', 'Germany': 'DE', 'France': 'FR', 'India': 'IN', 'United Arab Emirates': 'AE', 'South Africa': 'ZA', 'Kenya': 'KE', 'Turkey': 'TR', 'Italy': 'IT', 'Netherlands': 'NL', 'Japan': 'JP', 'Egypt': 'EG', 'Benin Republic': 'BJ', 'Cameroon': 'CM', 'Senegal': 'SN', 'Spain': 'ES', 'Ireland': 'IE' };
+  const RCOUNTRIES = Object.keys(RC), HOME = 'Nigeria';
+  const destinationsFrom = (f) => RCOUNTRIES.indexOf(f) < 0 ? [] : f === HOME ? RCOUNTRIES.filter(c => c !== HOME) : [HOME];
+  const direction = (f, t) => destinationsFrom(f).indexOf(t) >= 0 ? (f === HOME ? 'export' : 'import') : null;
+  const dir = single ? direction(s.from, s.to) : null;
+  const theme = single ? (dir || (s.from && s.from !== HOME ? 'import' : 'export')) : (s.theme || this.props.theme || 'export');
+  const imp = theme === 'import';
+  const fromCC = RC[s.from], toCC = RC[s.to];
+  const set = (o) => this.setState(o);
+  const scr = s.screen;
+  const SND = { US: 1, CN: 1 };
+  /* Test data for every route country: saved addresses (single flow) and Google suggestions. */
+  const AD = [
+    ['US', 'United States', 'Jordan Miles', '+1 919 555 0133', '410 Fayetteville St, Raleigh, NC 27601', 'Raleigh', 'North Carolina', '27601'],
+    ['CN', 'China', 'Shenzhen Brightway Electronics', '+86 755 2690 1188', '1 Keji Rd S, Nanshan, Shenzhen 518057', 'Shenzhen', 'Guangdong', '518057'],
+    ['GB', 'United Kingdom', 'Amara Okoye', '+44 161 555 0170', '12 Deansgate, Manchester M3 2BW', 'Manchester', 'Greater Manchester', 'M3 2BW'],
+    ['GH', 'Ghana', 'Kofi Mensah', '+233 30 255 0456', '3 Ring Rd East, Accra', 'Accra', 'Greater Accra', 'GA-110'],
+    ['CA', 'Canada', 'Chloe Tremblay', '+1 416 555 0199', '100 Queen St W, Toronto, ON M5H 2N2', 'Toronto', 'Ontario', 'M5H 2N2'],
+    ['DE', 'Germany', 'Lena Weber', '+49 30 555 0142', 'Torstraße 52, 10119 Berlin', 'Berlin', 'Berlin', '10119'],
+    ['FR', 'France', 'Camille Martin', '+33 1 55 50 01 22', '18 Rue de Rivoli, 75004 Paris', 'Paris', 'Île-de-France', '75004'],
+    ['IN', 'India', 'Priya Sharma', '+91 22 5550 0184', '22 Marine Dr, Mumbai 400020', 'Mumbai', 'Maharashtra', '400020'],
+    ['AE', 'United Arab Emirates', 'Omar Al Farsi', '+971 4 555 0123', 'Sheikh Zayed Rd, Trade Centre 1, Dubai', 'Dubai', 'Dubai', '00000'],
+    ['ZA', 'South Africa', 'Thabo Nkosi', '+27 21 555 0167', '10 Long St, Cape Town 8001', 'Cape Town', 'Western Cape', '8001'],
+    ['KE', 'Kenya', 'Wanjiru Kamau', '+254 20 555 0110', 'Kenyatta Ave, Nairobi 00100', 'Nairobi', 'Nairobi', '00100'],
+    ['TR', 'Turkey', 'Emre Yılmaz', '+90 212 555 0155', 'İstiklal Cd. 45, Beyoğlu, İstanbul 34430', 'İstanbul', 'İstanbul', '34430'],
+    ['IT', 'Italy', 'Giulia Rossi', '+39 02 5550 1234', 'Via Torino 21, 20123 Milano', 'Milano', 'Lombardia', '20123'],
+    ['NL', 'Netherlands', 'Daan de Vries', '+31 20 555 0178', 'Damrak 70, 1012 LM Amsterdam', 'Amsterdam', 'North Holland', '1012 LM'],
+    ['JP', 'Japan', 'Yuki Tanaka', '+81 3 5550 0123', '1-1 Marunouchi, Chiyoda, Tokyo 100-0005', 'Tokyo', 'Tokyo', '100-0005'],
+    ['EG', 'Egypt', 'Nour Hassan', '+20 2 2555 0190', '26 July St, Zamalek, Cairo', 'Cairo', 'Cairo', '11211'],
+    ['BJ', 'Benin Republic', 'Koffi Agbo', '+229 21 55 01 23', 'Avenue Steinmetz, Cotonou', 'Cotonou', 'Littoral', '01 BP'],
+    ['CM', 'Cameroon', 'Paul Biya Ndi', '+237 2 22 55 01 23', 'Boulevard de la Liberté, Douala', 'Douala', 'Littoral', '00237'],
+    ['SN', 'Senegal', 'Awa Diop', '+221 33 555 0123', 'Avenue Léopold Sédar Senghor, Dakar', 'Dakar', 'Dakar', '10200'],
+    ['ES', 'Spain', 'Lucía García', '+34 91 555 0123', 'Calle Mayor 10, 28013 Madrid', 'Madrid', 'Madrid', '28013'],
+    ['IE', 'Ireland', 'Seán Murphy', '+353 1 555 0123', '25 Grafton St, Dublin 2, D02 X285', 'Dublin', 'Dublin', 'D02 X285']
+  ];
+  const adOf = (a, i) => ({ id: 'x' + a[0] + i, name: a[2], email: a[2].split(' ')[0].toLowerCase() + '@example.com', phone: a[3], address: a[4], country: a[1], cc: a[0], landmark: '' });
+  const GP = {
+    US: [['20 W 34th St', 'New York, NY 10001', 'New York', 'New York', '10001'], ['902 Westheimer Rd', 'Houston, TX 77006', 'Houston', 'Texas', '77006'], ['2 Market St', 'Wilmington, DE 19801', 'Wilmington', 'Delaware', '19801'], ['1200 Peachtree St NE', 'Atlanta, GA 30309', 'Atlanta', 'Georgia', '30309']],
+    NG: [['12 Adeola Odeku Street', 'Victoria Island, Lagos', 'Victoria Island', 'Lagos', '101241'], ['15 Admiralty Way', 'Lekki Phase 1, Lagos', 'Lekki', 'Lagos', '106104'], ['3 Gana Street', 'Maitama, Abuja', 'Maitama', 'FCT', '900271'], ['21 Aba Road', 'Port Harcourt, Rivers', 'Port Harcourt', 'Rivers', '500272']],
+    CN: [['88 Huangpu Ave W', 'Tianhe, Guangzhou, Guangdong', 'Guangzhou', 'Guangdong', '510630'], ['1 Keji Rd S', 'Nanshan, Shenzhen, Guangdong', 'Shenzhen', 'Guangdong', '518057'], ['500 Nanjing Rd W', 'Jing’an, Shanghai', 'Shanghai', 'Shanghai', '200041']],
+    GB: [['25 Camden High St', 'London NW1 7JE', 'London', 'Greater London', 'NW1 7JE'], ['12 Deansgate', 'Manchester M3 2BW', 'Manchester', 'Greater Manchester', 'M3 2BW'], ['5 New St', 'Birmingham B2 4RQ', 'Birmingham', 'West Midlands', 'B2 4RQ']],
+    GH: [['14 Oxford St', 'Osu, Accra', 'Accra', 'Greater Accra', 'GA-018'], ['3 Ring Rd East', 'Accra', 'Accra', 'Greater Accra', 'GA-110'], ['Prempeh II St', 'Kumasi', 'Kumasi', 'Ashanti', 'AK-039']],
+    CA: [['100 Queen St W', 'Toronto, ON M5H 2N2', 'Toronto', 'Ontario', 'M5H 2N2'], ['800 Robson St', 'Vancouver, BC V6Z 3B7', 'Vancouver', 'British Columbia', 'V6Z 3B7']],
+    DE: [['Torstraße 52', '10119 Berlin', 'Berlin', 'Berlin', '10119'], ['Marienplatz 8', '80331 München', 'München', 'Bayern', '80331']],
+    FR: [['18 Rue de Rivoli', '75004 Paris', 'Paris', 'Île-de-France', '75004'], ['12 La Canebière', '13001 Marseille', 'Marseille', 'Provence', '13001']],
+    IN: [['22 Marine Dr', 'Mumbai 400020', 'Mumbai', 'Maharashtra', '400020'], ['14 MG Road', 'Bengaluru 560001', 'Bengaluru', 'Karnataka', '560001']],
+    AE: [['Sheikh Zayed Rd', 'Trade Centre 1, Dubai', 'Dubai', 'Dubai', '00000'], ['Corniche Rd', 'Abu Dhabi', 'Abu Dhabi', 'Abu Dhabi', '00000']],
+    ZA: [['10 Long St', 'Cape Town 8001', 'Cape Town', 'Western Cape', '8001'], ['50 Rivonia Rd', 'Sandton, Johannesburg 2196', 'Johannesburg', 'Gauteng', '2196']],
+    KE: [['Kenyatta Ave', 'Nairobi 00100', 'Nairobi', 'Nairobi', '00100'], ['Moi Ave', 'Mombasa 80100', 'Mombasa', 'Mombasa', '80100']],
+    TR: [['İstiklal Cd. 45', 'Beyoğlu, İstanbul 34430', 'İstanbul', 'İstanbul', '34430'], ['Atatürk Blv. 120', 'Çankaya, Ankara 06680', 'Ankara', 'Ankara', '06680']],
+    IT: [['Via Torino 21', '20123 Milano', 'Milano', 'Lombardia', '20123'], ['Via del Corso 300', '00186 Roma', 'Roma', 'Lazio', '00186']],
+    NL: [['Damrak 70', '1012 LM Amsterdam', 'Amsterdam', 'North Holland', '1012 LM'], ['Coolsingel 40', '3011 AD Rotterdam', 'Rotterdam', 'South Holland', '3011 AD']],
+    JP: [['1-1 Marunouchi', 'Chiyoda, Tokyo 100-0005', 'Tokyo', 'Tokyo', '100-0005'], ['2-1 Namba', 'Chuo, Osaka 542-0076', 'Osaka', 'Osaka', '542-0076']],
+    EG: [['26 July St', 'Zamalek, Cairo', 'Cairo', 'Cairo', '11211'], ['Fouad St', 'Alexandria', 'Alexandria', 'Alexandria', '21519']],
+    BJ: [['Avenue Steinmetz', 'Cotonou', 'Cotonou', 'Littoral', '01 BP'], ['Route de l’Aéroport', 'Cotonou', 'Cotonou', 'Littoral', '01 BP']],
+    CM: [['Boulevard de la Liberté', 'Douala', 'Douala', 'Littoral', '00237'], ['Avenue Kennedy', 'Yaoundé', 'Yaoundé', 'Centre', '00237']],
+    SN: [['Avenue Léopold Sédar Senghor', 'Dakar', 'Dakar', 'Dakar', '10200'], ['Route de Ngor', 'Almadies, Dakar', 'Dakar', 'Dakar', '10200']],
+    ES: [['Calle Mayor 10', '28013 Madrid', 'Madrid', 'Madrid', '28013'], ['La Rambla 120', '08002 Barcelona', 'Barcelona', 'Catalonia', '08002']],
+    IE: [['25 Grafton St', 'Dublin 2, D02 X285', 'Dublin', 'Dublin', 'D02 X285'], ['Patrick St', 'Cork, T12 X25P', 'Cork', 'Cork', 'T12 X25P']]
+  };
+
+  const senderCc0 = s.senderTab === 'new' ? (single ? fromCC : (imp ? 'US' : 'NG')) : null;
+  const fromHasWh = ['NG', 'US', 'CN'].indexOf(fromCC) >= 0;
+  let isDhl = single ? (imp && !!fromCC && !fromHasWh) : (imp && s.method === 'dhl');
+  const cur = imp ? '$' : '₦';
+  const money = (n) => cur + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const u = imp
+    ? { length: 'Length (inches)', width: 'Width (inches)', height: 'Height (inches)', weight: 'Weight (lbs)', itemWeight: 'Weight each (lbs)', value: 'Value each ($)', w: 'lbs', d: 'in' }
+    : { length: 'Length (cm)', width: 'Width (cm)', height: 'Height (cm)', weight: 'Weight (kg)', itemWeight: 'Weight each (kg)', value: 'Value each (₦)', w: 'kg', d: 'cm' };
+
+  /* ---- data ---- */
+  const WH = imp
+    ? [{ id: 'delaware', name: 'Delaware warehouse', address: '310 Cornell Dr, Unit B2, Wilmington, DE 19801', country: 'United States', cc: 'US', state: 'Delaware', city: 'Wilmington', zip: '19801' },
+       { id: 'guangzhou', name: 'Guangzhou warehouse', address: '[Guangzhou warehouse address]', country: 'China', cc: 'CN', state: 'Guangdong', city: 'Guangzhou', zip: '[Postcode]' }]
+    : [{ id: 'ajao', name: 'Ajao Estate', address: '11 Ajibade Oke St, Isolo, Lagos 102214', country: 'Nigeria', cc: 'NG', state: 'Lagos', city: 'Isolo', zip: '102214' },
+       { id: 'abuja', name: 'Abuja', address: '251 Herbert Macaulay Way, Central Business District, Abuja 900103', country: 'Nigeria', cc: 'NG', state: 'FCT', city: 'Abuja', zip: '900103' },
+       { id: 'ibadan', name: 'Ibadan', address: 'MKO Abiola Way, New GRA, Ibadan 200273', country: 'Nigeria', cc: 'NG', state: 'Oyo', city: 'Ibadan', zip: '200273' },
+       { id: 'ph', name: 'Port Harcourt', address: '159 Challenge Plaza, Waterlines Bus Stop, Port Harcourt', country: 'Nigeria', cc: 'NG', state: 'Rivers', city: 'Port Harcourt', zip: '500272' }];
+  const NGWH = [
+    { id: 'abuja', name: 'Abuja', address: '251 Herbert Macaulay Way, Central Business District, Abuja', state: 'FCT' },
+    { id: 'ajao', name: 'Ajao Estate', address: '11 Ajibade Oke St, Isolo, Lagos', state: 'Lagos' },
+    { id: 'alade', name: 'Alade Storage', address: '9 Alade St, Somolu, Lagos', state: 'Lagos' },
+    { id: 'ibadan', name: 'Ibadan', address: 'MKO Abiola Way, New GRA, Ibadan', state: 'Oyo' },
+    { id: 'kalu', name: 'Kalu Warehouse', address: '17 Idowu Oshinfodunrin St, Isaga Tedo, Lagos', state: 'Lagos' },
+    { id: 'ph', name: 'Port Harcourt', address: '159 Challenge Plaza, Waterlines Bus Stop, Port Harcourt', state: 'Rivers' }];
+  const ABWH = [
+    { id: 'delaware', name: 'Delaware', address: '310 Cornell Dr, Unit B2, Wilmington, DE 19801', state: 'United States', country: 'United States', cc: 'US' }];
+  const RWH0 = imp ? NGWH : ABWH;
+  const RWH = single ? RWH0.filter(w => (w.cc || 'NG') === toCC) : RWH0;
+  const me = { first: 'Ayotomiwa', last: 'Cole', email: 'ayotomiwa@example.com' };
+  const SENDERS0 = imp
+    ? { default: { id: 'us', name: 'Ayotomiwa Cole', email: me.email, phone: '+1 302 555 0148', address: '2 Market St, Wilmington, DE 19801', country: 'United States', cc: 'US', landmark: '', isDefault: true },
+        mismatch: { id: 'uk', name: 'Ayotomiwa Cole', email: me.email, phone: '+44 20 7946 0958', address: '25 Camden High St, London NW1 7JE', country: 'United Kingdom', cc: 'GB', landmark: '' },
+        nowarehouse: { id: 'gh', name: 'Ayotomiwa Cole', email: me.email, phone: '+233 30 255 0123', address: '14 Oxford St, Osu, Accra', country: 'Ghana', cc: 'GH', landmark: 'Near the Osu Castle road' } }
+    : { default: { id: 'ng1', name: 'Ayotomiwa Cole', email: me.email, phone: '+234 801 384 2887', address: 'Olamide Ogunnubi St, Ikotun, Lagos 102213', country: 'Nigeria', cc: 'NG', landmark: '', isDefault: true },
+        office: { id: 'ng3', name: 'Chidi Okafor (Office)', email: 'chidi@example.com', phone: '+234 803 555 0192', address: '3 Gana St, Maitama, Abuja 900271', country: 'Nigeria', cc: 'NG', landmark: 'Beside the bank' },
+        nigeria: { id: 'ng2', name: 'Ayotomiwa Cole', email: me.email, phone: '+234 801 384 2887', address: '4 Onafowokan St, Igbobi, Lagos 101245', country: 'Nigeria', cc: 'NG', landmark: 'Igbobi' } };
+  const RECEIVERS0 = imp
+    ? { default: { id: 'r1', name: 'Ayotomiwa Cole', email: me.email, phone: '+234 801 384 2887', address: 'Olamide Ogunnubi St, Ikotun, Lagos 102213', country: 'Nigeria', cc: 'NG', landmark: '' },
+        mum: { id: 'r2', name: 'Funke Cole', email: 'funke@example.com', phone: '+234 803 555 0192', address: '12 Adeola Odeku St, Victoria Island, Lagos 101241', country: 'Nigeria', cc: 'NG', landmark: 'Beside the bank' },
+        abuja: { id: 'r3', name: 'Emeka Obi', email: 'emeka@example.com', phone: '+234 809 555 0110', address: '5 Aminu Kano Cres, Wuse 2, Abuja 904101', country: 'Nigeria', cc: 'NG', landmark: 'Blue gate' },
+        ph: { id: 'r4', name: 'Ngozi Eze', email: 'ngozi@example.com', phone: '+234 806 555 0175', address: '21 Aba Rd, Port Harcourt 500272', country: 'Nigeria', cc: 'NG', landmark: '' } }
+    : { default: { id: 'r1', name: 'Mama Jama', email: 'mama@example.com', phone: '+1 402 384 2221', address: '20 W 34th St, New York, NY 10001', country: 'United States', cc: 'US', landmark: 'Remote location' },
+        ada: { id: 'r2', name: 'Ada Nwosu', email: 'ada@example.com', phone: '+1 713 555 0148', address: '902 Westheimer Rd, Houston, TX 77006', country: 'United States', cc: 'US', landmark: 'Blue front door' },
+        tunde: { id: 'r3', name: 'Tunde Bakare', email: 'tunde@example.com', phone: '+44 20 7946 0321', address: '8 Old Kent Rd, London SE1 5AA', country: 'United Kingdom', cc: 'GB', landmark: '' },
+        kofi: { id: 'r4', name: 'Kofi Mensah', email: 'kofi@example.com', phone: '+233 30 255 0456', address: '3 Ring Rd East, Accra', country: 'Ghana', cc: 'GH', landmark: 'Near the junction' } };
+  if (single && !imp) SENDERS0.kano = { id: 'ng4', name: 'Musa Abdullahi', email: 'musa@example.com', phone: '+234 803 555 0144', address: '12 Murtala Mohammed Way, Kano', country: 'Nigeria', cc: 'NG', landmark: 'Opposite the bank' };
+  if (single && !imp) RECEIVERS0.lena = { id: 'r5', name: 'Lena Weber', email: 'lena@example.com', phone: '+49 30 555 0142', address: 'Torstraße 52, 10119 Berlin', country: 'Germany', cc: 'DE', landmark: '' };
+  if (single && imp) SENDERS0.china = { id: 'cn', name: 'Guangzhou Mei Textiles', email: 'orders@meitex.cn', phone: '+86 20 8721 4410', address: '88 Huangpu Ave W, Tianhe, Guangzhou 510630', country: 'China', cc: 'CN', landmark: '' };
+  if (single) AD.forEach((a, i) => { const k = 'x' + a[0]; if (imp) { if (!SENDERS0[k]) SENDERS0[k] = adOf(a, i); } else { if (!RECEIVERS0[k]) RECEIVERS0[k] = adOf(a, i); } });
+  const byCc = (o, cc) => { const out = {}; Object.keys(o).forEach(k => { if (o[k].cc === cc) out[k] = o[k]; }); if (!out.default) { const k1 = Object.keys(out)[0]; if (k1) { out.default = out[k1]; delete out[k1]; } } return out; };
+  const SENDERS = single ? byCc(SENDERS0, fromCC) : SENDERS0;
+  const RECEIVERS = single ? byCc(RECEIVERS0, toCC) : RECEIVERS0;
+  const blankAddr = (cc, country) => ({ id: 'none', name: '', email: '', phone: '', address: '', country: country || '', cc: cc || '', landmark: '' });
+  const sender = SENDERS[s.senderPick] || SENDERS.default || blankAddr(fromCC, s.from);
+  const sCc = senderCc0 || sender.cc;
+  const noAiesHere = !single && imp && sCc !== 'NG' && !SND[sCc];
+  if (noAiesHere) isDhl = true;
+  const WHS = imp ? WH.filter(w => w.cc === sCc) : WH;
+  const warehouse = isDhl ? null : (WHS.find(w => w.id === s.warehouseId) || (s.warehouseId === '__first' ? (WHS[0] || WH[0]) : null));
+  const receiver = RECEIVERS[s.receiverPick] || RECEIVERS.default || blankAddr(toCC, s.to);
+  const whPicked = !!RWH.find(w => w.id === s.receiverWh);
+  const SWH = WH.map(w => ({ id: w.id, name: w.name.replace(/ warehouse$/, ''), address: w.address, state: imp ? w.country : w.state, city: w.city, country: w.country, cc: w.cc }));
+  const sWh = SWH.find(w => w.id === s.senderWh) || null;
+  const sWhPicked = !!sWh;
+  const senderAtWh = !single && s.senderTab === 'warehouse' && sWhPicked;
+  const ngWh = RWH.find(w => w.id === s.receiverWh) || RWH[0];
+  const EUROPE = 'AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA VA XK'.split(' ');
+  const rCc = s.receiverMode === 'warehouse' ? (whPicked ? ngWh.cc : null) : s.receiverTab === 'new' ? (s.newRcc || (imp ? 'NG' : 'US')) : receiver.cc;
+  const needInvoice = !imp && EUROPE.indexOf(rCc) >= 0;
+  this.needInvoice = needInvoice;
+  const WHX = warehouse || { name: 'the warehouse', address: '', country: '', cc: '' };
+  const the = (c) => (c === 'United States' || c === 'United Kingdom') ? 'the ' + c : c;
+
+  /* ---- sender checks (fix for the warehouse/sender country error) ---- */
+  let check = null;
+  if (!single && s.senderTab === 'saved') {
+    if (imp && sender.cc === 'NG') {
+      check = { type: 'warning', title: 'This address is in Nigeria', desc: 'For shipments to Nigeria, the sender’s address must be outside Nigeria. Choose another address or add a new one.',
+        action: h(A.Button, { size: 'small', onClick: () => set({ senderTab: 'new' }) }, 'Add a new address') };
+    } else if (!imp && sender.cc !== 'NG') {
+      check = { type: 'warning', title: 'This address is in ' + the(sender.country), desc: 'For shipments from Nigeria, the sender’s address must be in Nigeria. Choose another address or add a new one.',
+        action: h(A.Button, { size: 'small', onClick: () => set({ senderTab: 'new' }) }, 'Add a new address') };
+    }
+  }
+
+  /* ---- navigation ---- */
+  const go = (n) => { this.setState({ screen: n, editing: false, savedMsg: '', gPick: null, gq: '', gOpen: false, afErr: {} }); try { window.scrollTo(0, 0); } catch (e) {} };
+  const nav = (key) => { if (window.aiesNav) window.aiesNav(key); };
+  const inWizard = typeof scr === 'number';
+  const isAddr = scr === 0 || scr === 2;
+  /* ---- single flow: route + how it gets to us ---- */
+  const flagLabel = (name) => h('span', { className: 'c-flagl' }, h(A.Flag, { country: RC[name] }), name);
+  const toAllowed = s.from ? destinationsFrom(s.from) : [];
+  const clearLater = { how: null, senderPick: 'default', receiverPick: 'default', senderTab: 'saved', senderWh: null, receiverTab: single ? 'saved' : 'warehouse', receiverMode: single ? 'address' : 'warehouse', receiverWh: null, carrier: null, warehouseId: null, delivery: null, method: null, mErr: {}, afErr: {} };
+  const pickFrom = (v) => {
+    const lastAbroad = s.to && s.to !== HOME ? s.to : s.lastAbroad;
+    const keepTo = v === HOME && lastAbroad && destinationsFrom(HOME).indexOf(lastAbroad) >= 0 ? lastAbroad : null;
+    set(Object.assign({}, clearLater, { from: v, to: v === HOME ? keepTo : HOME, lastAbroad: lastAbroad || null, otherOpen: null, routeErr: {} }));
+  };
+  const pickTo = (v) => set(Object.assign({}, clearLater, { from: s.from, to: v, otherOpen: null, routeErr: Object.assign({}, s.routeErr, { to: null }) }));
+  const isoName = (iso) => RCOUNTRIES.find(c => RC[c] === iso);
+  const fromSelect = h(A.CountrySelect, { key: 'cs-from', label: 'Shipping from', required: true, countries: RCOUNTRIES.map(c => RC[c]), value: s.from ? RC[s.from] : '', placeholder: 'Select a country', emptyText: 'No country matches. We ship to and from the countries listed.', defaultOpen: s.otherOpen === 'from', error: (s.routeErr || {}).from, onChange: (iso) => { const n = isoName(iso); if (n) pickFrom(n); } });
+  const toSelect = h(A.CountrySelect, { key: 'cs-to-' + (s.from || 'none'), label: 'Shipping to', required: true, countries: s.from ? toAllowed.map(c => RC[c]) : [], value: s.to ? RC[s.to] : '', placeholder: s.from ? 'Select a country' : 'Choose where it’s coming from first', disabled: !s.from || s.from !== HOME, emptyText: 'No country matches. We ship to and from the countries listed.', defaultOpen: s.otherOpen === 'to', error: (s.routeErr || {}).to, onChange: (iso) => { const n = isoName(iso); if (n) pickTo(n); } });
+  const SENT = (x) => x === 'United States' || x === 'United Kingdom' || x === 'United Arab Emirates' || x === 'Netherlands' ? 'the ' + x : x;
+  const HOW = !single || fromHasWh ? [] : [{ value: 'dhl', label: 'Take it to a DHL location', description: 'Pay online, print the label and drop the box at any DHL location in ' + SENT(s.from) + '.' }];
+  const STATE_OF = (a) => /Abuja|FCT|Maitama|Wuse/.test(a || '') ? 'FCT' : /Ibadan|Oyo/.test(a || '') ? 'Oyo' : /Port Harcourt|Rivers/.test(a || '') ? 'Rivers' : /Kano/.test(a || '') ? 'Kano' : /Lagos/.test(a || '') ? 'Lagos' : null;
+  const STATE_NAME = { FCT: 'Abuja', Oyo: 'Oyo State', Rivers: 'Rivers State', Kano: 'Kano', Lagos: 'Lagos' };
+  const sState = fromCC === 'NG' ? (s.senderTab === 'new' ? STATE_OF((this.afA && (this.afA.state + ' ' + this.afA.city)) || '') : STATE_OF(sender.address)) : null;
+  const HOURS = 'Mon to Sat, 9am to 5pm';
+  const WHALL = fromCC === 'NG' ? NGWH.map(w => ({ id: w.id, name: w.name, address: w.address, state: w.state, hours: HOURS }))
+    : fromCC === 'US' ? [{ id: 'delaware', name: 'Delaware warehouse', address: '310 Cornell Dr, Unit B2, Wilmington, DE 19801' }, { id: 'nc', name: 'North Carolina warehouse', address: '[North Carolina warehouse address]' }]
+    : fromCC === 'CN' ? [{ id: 'guangzhou', name: 'Guangzhou warehouse', address: '[Guangzhou warehouse address]' }] : [];
+  const inState = fromCC === 'NG' && sState ? WHALL.filter(w => w.state === sState) : [];
+  const whList = inState.length ? inState : WHALL;
+  const whNote = fromCC === 'NG' && !inState.length ? (sState ? 'There’s no AIES warehouse in ' + STATE_NAME[sState] + '. Pick the one that’s easiest for you.' : 'Pick the warehouse that’s easiest for you.') : null;
+  const auto = s.how === 'auto';
+  const recvVal = s.recv || (auto ? 'dropoff' : '');
+  const whSel = whList.find(w => w.id === s.howWh) || (whList.length === 1 || auto ? whList[0] : null);
+  const whFor = whSel ? whSel.id : null;
+  const howVal = isDhl ? 'dhl' : fromCC === 'NG' ? (recvVal && whSel ? recvVal : '') : (whSel ? 'warehouse' : '');
+  const howInfo = whSel && !isDhl ? { type: 'info', title: 'Write your unit number AIES‑000001 on every box', desc: fromCC === 'NG' ? 'So we can match your items to your account when they arrive.' : 'Ask the seller to put it on the label, so we can match your items to your account.' } : null;
+  const howLine = isDhl ? 'DHL Express, dropped at any DHL location in ' + SENT(s.from)
+    : !whSel ? '' : fromCC === 'NG' ? (recvVal === 'walkin' ? 'Walk-in' : 'Drop-off by courier') + ' at AIES ' + whSel.name : 'The seller ships it to the AIES ' + whSel.name;
+  const howWh = whSel;
+  const routeTag = single && dir ? h(A.Tag, null, h('span', { className: 'c-route' }, h(A.Flag, { country: fromCC }), s.from, h(A.Icon, { name: 'ArrowRight', size: 12 }), h(A.Flag, { country: toCC }), s.to)) : null;
+  /* Step order (14 Dec): Sender, Receiver, Drop-off method, Items, Summary, Payment. Screen ids stay 0 sender, 1 method, 2 receiver, 3 items, 4 check, 5 summary. */
+  const BAR_OF = { 0: 0, 2: 1, 1: 2, 3: 3, 4: 3, 5: 4 };
+  const classicStep = inWizard ? BAR_OF[scr] : 5;
+  const classicGo = (i) => go(i === 1 ? 2 : i === 2 ? 1 : i === 4 ? 5 : i === 5 ? (isDhl ? 'payment' : 'carrier') : i);
+
+  const isSender = scr === 0;
+
+  /* ---- address panel ---- */
+  const list = isSender ? SENDERS : RECEIVERS;
+  let tabKeys = !isSender ? ['warehouse', 'saved', 'new'] : (single ? ['saved', 'new'] : ['saved', 'new', 'warehouse']);
+  if (single) tabKeys = tabKeys.filter(k => (k !== 'saved' || Object.keys(list).length) && (k !== 'warehouse' || RWH.length));
+  let narrow = false; try { narrow = window.matchMedia('(max-width: 640px)').matches; } catch (e) {}
+  const nList = Object.keys(list).length;
+  const TABL = narrow ? { saved: 'Use saved address', new: 'Add new address', warehouse: 'AIES warehouse' } : { saved: 'Use a saved address (' + nList + ')', new: 'Add a new address', warehouse: 'Use an AIES warehouse' };
+  const tabLabels = tabKeys.map(k => TABL[k]);
+  const tab0 = isSender ? s.senderTab : s.receiverTab;
+  const tab = tabKeys.indexOf(tab0) >= 0 ? tab0 : tabKeys[0];
+  const whMode = tab === 'warehouse';
+  const currentAddr0 = isSender ? sender : receiver;
+  const lmKey = (isSender ? 's:' : 'r:') + currentAddr0.id;
+  const currentAddr = Object.assign({}, currentAddr0, s.landmarks[lmKey] != null ? { landmark: s.landmarks[lmKey] } : {});
+  const pickKey = isSender ? s.senderPick : s.receiverPick;
+  const defKey = isSender ? s.defSender : s.defReceiver;
+  const addr = {
+    title: s.editing ? 'Edit saved address' : isSender ? 'Sender’s address' : (imp ? 'Delivery in Nigeria' : 'Recipient’s address'),
+    lead: s.editing ? 'Update the landmark for ' + currentAddr.name + '’s address.' : single ? (isSender ? 'Who is sending it from ' + the(s.from) + '?' : 'Who receives it in ' + the(s.to) + '?') : isSender ? 'Where are you shipping from?' : (imp ? 'Your final delivery address in Nigeria.' : 'Who receives the shipment, and where.'),
+    whMode: whMode,
+    editing: !!s.editing, notEditing: !s.editing, showTabs: !s.editing, savedMsg: s.savedMsg ? s.savedMsg : null,
+    ed: (() => { const seg = currentAddr.address.split(',').map(x => x.trim()); const m = /^(\d+[A-Za-z]?)\s+(.*)$/.exec(seg[0] || ''); const last = (seg[2] || seg[1] || '').split(' '); const zip = /\d/.test(last[last.length - 1] || '') ? last.pop() : ''; const nm = currentAddr.name.split(' ');
+      return { house: m ? m[1] : '', street: m ? m[2] : seg[0], city: seg.length > 2 ? seg[1] : '', state: last.join(' '), zip: zip, first: nm[0], last: nm.slice(1).join(' '), phone: currentAddr.phone.replace(/^\+\d+\s*/, '') }; })(),
+    setLandmark: (v) => set({ edLandmark: v && v.target ? v.target.value : v }),
+    setEdDefault: (v) => set({ edDefault: v }),
+    cancelEdit: () => set({ editing: false, edLandmark: null, edDefault: null }),
+    saveEdit: () => { const lm = Object.assign({}, s.landmarks); if (s.edLandmark != null) lm[lmKey] = s.edLandmark; const u = { editing: false, edLandmark: null, edDefault: null, landmarks: lm, savedMsg: 'Address updated' }; if (s.edDefault === true) u[isSender ? 'defSender' : 'defReceiver'] = pickKey; set(u); },
+    tabOptions: tabLabels,
+    tabLabel: tabLabels[Math.max(0, tabKeys.indexOf(tab))],
+    setTab: (v) => { const k = tabKeys[tabLabels.indexOf(v)] || 'saved'; set(Object.assign({ afErr: {}, whQ: '', whS: '' }, isSender ? { senderTab: k } : { receiverTab: k, receiverMode: k === 'warehouse' ? 'warehouse' : 'address' })); },
+    saved: tab === 'saved' && !s.editing, isNew: tab === 'new',
+    selectLabel: isSender ? 'Search saved sender addresses' : 'Search saved addresses',
+    selectHelp: isSender ? null : 'You can pick any saved address. We check the route for you.',
+    options: Object.keys(list).map(k => ({ value: k, label: list[k].name + ' · ' + list[k].address + ', ' + list[k].country })),
+    pickId: pickKey,
+    selectKey: (isSender ? 's-' : 'r-') + (pickKey || 'none'),
+    pick: (v) => set(Object.assign({ savedMsg: '', afErr: {} }, isSender ? { senderPick: v } : { receiverPick: v })),
+    hasPick: !!pickKey,
+    check: isSender && pickKey ? check : null,
+    current: currentAddr,
+    isDefault: pickKey === defKey, notDefault: !!pickKey && pickKey !== defKey,
+    makeDefault: () => set({ defConfirm: true }),
+    defConfirmOpen: !!s.defConfirm,
+    defConfirmTitle: isSender ? 'Make this your default sender address?' : 'Make this your default receiver address?',
+    defConfirmText: currentAddr.name + ', ' + currentAddr.address + ', ' + currentAddr.country + ' will be filled in for you on future shipments, until you change it.',
+    defConfirmFooter: h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' } },
+      h(A.Button, { onClick: () => set({ defConfirm: false }) }, 'Keep current default'),
+      h(A.Button, { type: 'primary', onClick: () => set(Object.assign({ defConfirm: false, savedMsg: isSender ? 'Default sender address updated' : 'Default receiver address updated' }, isSender ? { defSender: pickKey } : { defReceiver: pickKey })) }, 'Make default')),
+    closeDefConfirm: () => set({ defConfirm: false }),
+    edit: () => set({ editing: true, edLandmark: null, edDefault: null, savedMsg: '' }),
+    clear: () => set(isSender ? { senderPick: '' } : { receiverPick: '' }),
+    defaultLabel: isSender ? 'Default sender address' : 'Default receiver address',
+    badge: pickKey === defKey ? (isSender ? 'Default sender address' : 'Default receiver address') : null,
+    actions: h(React.Fragment, null,
+      pickKey && pickKey !== defKey ? h(A.Button, { size: 'small', icon: 'Check', onClick: () => set({ defConfirm: true }) }, isSender ? 'Make this my default sender address' : 'Make this my default receiver address') : null,
+      h(A.Button, { size: 'small', icon: 'Edit', onClick: () => set({ editing: true, edLandmark: null, edDefault: null, savedMsg: '' }) }, 'Edit address'),
+      h(A.Button, { size: 'small', danger: true, onClick: () => set(isSender ? { senderPick: '' } : { receiverPick: '' }) }, 'Clear selection')),
+    setDefaultLabel: isSender ? 'Make this my default sender address' : 'Make this my default receiver address',
+    currentItems: [{ label: 'Address', value: currentAddr.address + ', ' + currentAddr.country }, { label: 'Landmark', value: currentAddr.landmark }],
+    countryCode: single ? (isSender ? fromCC : toCC) : isSender ? (imp ? 'US' : 'NG') : (s.newRcc || (imp ? 'NG' : 'US')),
+    setCountry: isSender || single ? null : (iso) => set({ newRcc: iso }),
+    countryLocked: single || (isSender && !imp),
+    findHelp: isSender && !imp ? 'We look it up with Google Maps and only show addresses in Nigeria.' : 'We look it up with Google Maps.',
+    countryHelp: isSender && !imp ? 'You’re shipping from Nigeria, so the sender’s address must be in Nigeria.' : null,
+    phoneCountry: isSender ? (imp ? 'US' : 'NG') : (imp ? 'NG' : 'US'),
+    states: isSender === !imp ? ['Lagos', 'FCT', 'Oyo', 'Rivers', 'Kano', 'Enugu'] : ['Delaware', 'New York', 'Texas', 'California', 'Georgia', 'Maryland'],
+    zipHelp: (isSender === !imp) ? 'Not sure? Use 100001.' : null,
+    contactTitle: isSender ? 'Sender’s contact details' : 'Recipient’s contact details',
+    first: isSender ? me.first : '', last: isSender ? me.last : '', email: isSender ? me.email : '',
+    defaultCheck: isSender ? 'Save as my default sender address' : 'Save as my default delivery address',
+    blocked: isSender && !!check && tab === 'saved', hasBack: !isSender || single,
+    cta: tab === 'new' && !whMode ? 'Save and continue' : 'Continue',
+    next: () => {
+      const e = {}, C = this.afC || {}, Ad = this.afA || {}, blank = (v) => !String(v || '').trim();
+      const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim());
+      const phoneOk = (v) => { const d = String(v).replace(/\D/g, '').replace(/^0/, ''); return d.length >= 7 && d.length <= 11; };
+      if (tab === 'saved' && !whMode) { if (!pickKey) e.pick = isSender ? 'Select a saved sender address' : 'Select a saved address'; }
+      else if (whMode) {
+        if (blank(C.wfirst)) e.wfirst = 'Enter their first name';
+        if (blank(C.wlast)) e.wlast = 'Enter their last name';
+        if (blank(C.wphone)) e.wphone = 'Enter their phone number'; else if (!phoneOk(C.wphone)) e.wphone = 'Enter a valid phone number';
+        if (blank(C.wemail)) e.wemail = 'Enter their email'; else if (!emailOk(C.wemail)) e.wemail = 'Enter a valid email address';
+        if (isSender ? !sWhPicked : !whPicked) e.wh = isSender ? 'Choose the warehouse where your items are' : 'Choose the warehouse where they’ll collect it';
+      } else {
+        const gOn = s.google !== false;
+        if (!s.gPick) e.gq = 'Pick an address from the list';
+        else {
+          if (blank(Ad.house)) e.house = 'Enter the house number';
+          if (blank(Ad.street)) e.street = 'Enter the street';
+          if (blank(Ad.state)) e.state = 'Select the state';
+          if (blank(Ad.city)) e.city = 'Enter the city';
+          if (blank(Ad.zip)) e.zip = 'Enter the ZIP or postal code';
+        }
+        if (blank(C.first)) e.first = 'Enter the first name';
+        if (blank(C.last)) e.last = 'Enter the last name';
+        if (blank(C.email)) e.email = 'Enter the email'; else if (!emailOk(C.email)) e.email = 'Enter a valid email address';
+        if (blank(C.phone)) e.phone = 'Enter the phone number'; else if (!phoneOk(C.phone)) e.phone = 'Enter a valid phone number';
+      }
+      if (Object.keys(e).length) { set({ afErr: e }); return; }
+      set({ afErr: {} }); go(scr === 0 ? 2 : 1);
+    }
+  };
+  const q = (s.whQ || '').toLowerCase();
+  const SIDEWH = scr === 0 ? SWH : RWH;
+  const ngWarehouseOptions = SIDEWH.filter(w => (!s.whS || w.state === s.whS) && (!q || (w.name + ' ' + w.address).toLowerCase().indexOf(q) >= 0)).map(w => ({ value: w.id, label: w.name, description: w.address }));
+
+  /* ---- items ---- */
+  const sizeRequired = true;
+  const showDims = sizeRequired || s.knowSize === 'yes';
+  const boxes = s.boxes.map((b, bi) => {
+    const items = b.items;
+    const itemWt = items.reduce((t, it) => t + (Number(it.wt) || 0) * (Number(it.qty) || 0), 0);
+    const val = items.reduce((t, it) => t + (Number(it.val) || 0) * (Number(it.qty) || 0), 0);
+    const wtLow = b.wtTouched && b.wt !== '' && Number(b.wt) < itemWt;
+    const upd = (o) => { const nb = s.boxes.slice(); nb[bi] = Object.assign({}, b, o); this.setState({ boxes: nb }); };
+    const missDims = showDims ? ['l', 'w', 'ht'].filter(k => !String(b[k] || '').trim()) : [];
+    const missWt = showDims && !String(b.wt || '').trim();
+    const wtUnder = showDims && !missWt && Number(b.wt) < itemWt;
+    const complete = items.length > 0 && !missDims.length && !missWt && !wtUnder && !(needInvoice && items.some(it => !it.invoice));
+    const dimTxt = showDims ? ((missWt ? 'No weight yet' : b.wt + ' ' + u.w) + ' · ' + (missDims.length ? 'No size yet' : b.l + ' × ' + b.w + ' × ' + b.ht + ' ' + u.d) + ' · ') : '';
+    const issues = [];
+    if (!items.length) issues.push('Box ' + (bi + 1) + ': add at least one item');
+    if (missDims.length) issues.push('Box ' + (bi + 1) + ': enter the ' + missDims.map(k => ({ l: 'length', w: 'width', ht: 'height' })[k]).join(', ').replace(/, ([^,]*)$/, ' and $1'));
+    if (missWt) issues.push('Box ' + (bi + 1) + ': enter the box weight');
+    const noInv = needInvoice ? items.filter(it => !it.invoice) : [];
+    noInv.forEach(it => issues.push('Box ' + (bi + 1) + ': upload the invoice for ' + it.name));
+    if (wtUnder) issues.push('Box ' + (bi + 1) + ': the box weight must be at least ' + itemWt + ' ' + u.w);
+    const err = (k, t) => (s.itemsTried && missDims.indexOf(k) >= 0) ? 'Enter the ' + t : null;
+    return {
+      issues: issues, complete: complete, nItems: items.length,
+      desc: dimTxt + items.length + (items.length === 1 ? ' item' : ' items'),
+      tag: h(A.Tag, { status: complete ? 'success' : 'warning' }, complete ? 'Complete' : 'Incomplete'),
+      lErr: err('l', 'length'), wErr: err('w', 'width'), hErr: err('ht', 'height'),
+      setL: (e) => { b.l = e.target.value; if (s.itemsTried) upd({}); }, setW: (e) => { b.w = e.target.value; if (s.itemsTried) upd({}); }, setH: (e) => { b.ht = e.target.value; if (s.itemsTried) upd({}); },
+      blurDim: () => upd({}),
+      key: 'b' + bi, title: 'Box ' + (bi + 1),
+      remove: s.boxes.length > 1 ? h(A.Button, { type: 'text', danger: true, icon: 'Delete', onClick: () => { const nb = s.boxes.slice(); nb.splice(bi, 1); this.setState({ boxes: nb }); } }, 'Remove box') : null,
+      hasItems: items.length > 0, empty: items.length === 0,
+      rows: items.map((it, ii) => Object.assign({ key: ii, box: bi, idx: ii }, it)),
+      footer: h('div', { style: { display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' } }, h('span', null, items.length + (items.length === 1 ? ' item' : ' items') + (itemWt ? ' · ' + itemWt + ' ' + u.w : '')), h('strong', null, 'Box value ' + money(val))),
+      add: () => this.openItem(bi, null),
+      unit: u.w,
+      itemsData: items.map((it, ii) => ({ key: ii, idx: ii, name: it.name, category: it.cat, qty: Number(it.qty) || 0, weight: it.wt, value: money(Number(it.val) || 0), total: money((Number(it.val) || 0) * (Number(it.qty) || 0)) })),
+      summary: { count: items.length + (items.length === 1 ? ' item' : ' items') + (itemWt ? ' · ' + itemWt + ' ' + u.w : ''), value: money(val) },
+      editItem: (it) => this.openItem(bi, it.idx),
+      removeItem: (it) => { const nb = this.state.boxes.slice(); const its = nb[bi].items.slice(); its.splice(it.idx, 1); nb[bi] = Object.assign({}, nb[bi], { items: its }); this.setState({ boxes: nb }); },
+      addPrimary: h(A.Button, { type: 'primary', icon: 'Plus', onClick: () => this.openItem(bi, null) }, 'Add item'),
+      addBlock: h(A.Button, { type: 'primary', size: 'large', block: true, icon: 'Plus', onClick: () => this.openItem(bi, null) }, 'Add item'),
+      cards: items.map((it, ii) => { const q = Number(it.qty) || 0;
+        return h('div', { key: bi + '-' + ii, className: 'c-irow' },
+          h('div', { className: 'c-irow-text' }, h('strong', null, it.name), h('span', null, q + ' × ' + money(Number(it.val) || 0) + ' · ' + it.wt + ' ' + u.w + ' each' + (it.cat ? ' · ' + it.cat : ''))),
+          h('div', { className: 'c-irow-act' }, h(A.Button, { type: 'link', ariaLabel: 'Edit ' + it.name, onClick: () => this.openItem(bi, ii) }, 'Edit'), h(A.Button, { type: 'link', danger: true, ariaLabel: 'Remove ' + it.name, onClick: () => set({ rmItem: { box: bi, idx: ii, name: it.name } }) }, 'Remove'))); }),
+      mobTotal: h('div', { className: 'c-irow-total' }, h('span', null, 'Box value'), h('strong', null, money(val))),
+      dimsTitle: sizeRequired ? 'Box weight and size' : 'Box weight and size',
+      l: b.l, w: b.w, ht: b.ht, wt: b.wt,
+      wtError: (s.itemsTried && missWt) ? 'Enter the box weight' : wtLow ? 'Must be at least ' + itemWt + ' ' + u.w + ', the weight of the items in it.' : null,
+      wtHelp: !wtLow && itemWt ? 'The items weigh ' + itemWt + ' ' + u.w + ' in total.' : null,
+      setWt: (e) => { b.wt = e.target.value; if (b.wtTouched || s.itemsTried) upd({ wt: e.target.value }); },
+      blurWt: (e) => upd({ wt: e.target.value, wtTouched: true })
+    };
+  });
+  const noItems = !s.boxes.some(b => b.items.length);
+  const allIssues = [].concat.apply([], boxes.map(b => b.issues));
+  const nItemsAll = boxes.reduce((t, b) => t + b.nItems, 0);
+  const itemColumns = [
+    { key: 'name', title: 'Item', render: (r) => h('div', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { style: { fontWeight: 500 } }, r.name), h('span', { style: { fontSize: 12, lineHeight: '20px', color: 'var(--text-secondary)' } }, r.cat)) },
+    { key: 'qty', title: 'Qty', align: 'right', render: (r) => r.qty },
+    { key: 'wt', title: 'Weight', align: 'right', render: (r) => (r.wt || '–') + ' ' + u.w },
+    { key: 'val', title: 'Value each', align: 'right', render: (r) => money(r.val) },
+    { key: 'tot', title: 'Total', align: 'right', render: (r) => money((Number(r.val) || 0) * (Number(r.qty) || 0)) },
+    { key: 'act', title: '', align: 'right', render: (r) => h('span', { style: { display: 'inline-flex', gap: 4 } }, h(A.Button, { type: 'link', onClick: () => this.openItem(r.box, r.idx) }, 'Edit'), h(A.Button, { type: 'link', danger: true, onClick: () => set({ rmItem: { box: r.box, idx: r.idx, name: r.name } }) }, 'Remove')) }
+  ];
+
+  /* ---- summary ---- */
+  const fromA = senderAtWh ? { name: me.first + ' ' + me.last, email: me.email, phone: imp ? '+1 302 555 0148' : '+234 801 384 2887', address: 'AIES ' + sWh.name + ', ' + sWh.address, country: sWh.country } : sender, toA = (s.receiverMode === 'warehouse') ? { name: ((this.afC && (this.afC.wfirst + ' ' + this.afC.wlast).trim()) || (imp ? 'Ayotomiwa Cole' : 'Not entered yet')), email: (this.afC && this.afC.wemail) || (imp ? me.email : ''), phone: (this.afC && this.afC.wphone) || (imp ? '+234 801 384 2887' : ''), address: 'Collect from AIES ' + ngWh.name + ', ' + ngWh.address, country: imp ? 'Nigeria' : ngWh.country } : receiver;
+  const dl = (a) => [{ label: 'Name', value: a.name }, { label: 'Email', value: a.email }, { label: 'Phone', value: a.phone }, { label: 'Address', value: a.address + ', ' + a.country }];
+  const totalVal = s.boxes.reduce((t, b) => t + b.items.reduce((x, it) => x + (Number(it.val) || 0) * (Number(it.qty) || 0), 0), 0);
+  const sum = {
+    fromTitle: 'Ship from', toTitle: 'Ship to', fromName: fromA.name + ', ' + fromA.country, toName: toA.name + ', ' + toA.country,
+    from: dl(fromA), to: dl(toA),
+    fromM: [{ label: 'Name', value: fromA.name }, { label: 'Address', value: fromA.address + ', ' + fromA.country }, { label: 'Contact', value: [fromA.email, fromA.phone].filter(Boolean).join(' · ') }],
+    toM: [{ label: 'Name', value: toA.name }, { label: 'Address', value: toA.address + ', ' + toA.country }, { label: 'Contact', value: [toA.email, toA.phone].filter(Boolean).join(' · ') }],
+    itemsLine: (() => { const n = s.boxes.reduce((t, b) => t + b.items.length, 0); return n + (n === 1 ? ' item' : ' items') + ' in ' + s.boxes.length + (s.boxes.length === 1 ? ' box' : ' boxes') + ' · declared value ' + money(totalVal); })(),
+    methodTitle: single ? 'How it gets to us' : isDhl ? 'Shipping service' : 'Drop-off',
+    methodRowTitle: single ? 'How it gets to us' : isDhl ? 'Shipping service' : 'Drop-off details',
+    methodLine: single ? howLine : isDhl ? 'DHL Express' : (s.delivery === 'pickup' ? 'Pick-up' : s.delivery === 'walkin' ? 'Walk-in' : 'Drop-off') + ' · AIES ' + WHX.name,
+    customer: [{ label: 'Name', value: 'Planez J Cole' }, { label: 'Unit number', value: 'AIES-000001' }, { label: 'Email', value: me.email }, { label: 'Phone', value: '+234 801 384 2887' }],
+    boxesLine: s.boxes.length + (s.boxes.length === 1 ? ' box' : ' boxes') + ' · ' + money(totalVal),
+    method: single ? [{ label: 'Route', value: (s.from || '') + ' to ' + SENT(s.to || '') }, { label: 'How it gets to us', value: howLine }, { label: 'What you’re sending', value: s.nature === 'document' ? 'Documents' : 'Parcel or box' }].concat(howVal !== 'pickup' && howWh ? [{ label: 'Address', value: howWh.address }] : []) : isDhl
+      ? [{ label: 'Service', value: 'DHL Express' }, { label: 'What you’re sending', value: s.nature === 'document' ? 'Documents' : 'Parcel or box' }, { label: 'Drop-off', value: 'Any DHL service centre' }]
+      : [{ label: 'Service', value: imp ? 'AfricanIES' : 'AfricanIES' }, { label: 'Delivery to warehouse', value: s.delivery === 'pickup' ? 'Pick-up from the sender' : s.delivery === 'walkin' ? 'Walk-in (in person)' : 'Drop-off by courier' }, { label: 'What you’re sending', value: s.nature === 'document' ? 'Documents' : 'Parcel or box' }, { label: 'Warehouse', value: WHX.name + ', ' + WHX.address }, { label: 'Units', value: imp ? 'lbs and inches' : 'kg and cm' }],
+    boxes: s.boxes.map((b, bi) => { const bv = b.items.reduce((t, it) => t + (Number(it.val) || 0) * (Number(it.qty) || 0), 0); return { key: bi, name: 'Box ' + (bi + 1), mLine: b.items.length + (b.items.length === 1 ? ' item' : ' items') + (b.l ? ' · ' + b.l + ' × ' + b.w + ' × ' + b.ht + ' ' + u.d : '') + (b.wt ? ' · ' + b.wt + ' ' + u.w : '') + ' · ' + money(bv), label: 'Box ' + (bi + 1) + ' · ' + b.items.length + (b.items.length === 1 ? ' item' : ' items') + (b.wt ? ' · ' + b.wt + ' ' + u.w : '') + ' · ' + money(bv),
+      items: b.items.map((it, ii) => ({ key: ii, label: it.qty + ' × ' + it.name, value: money((Number(it.val) || 0) * (Number(it.qty) || 0)) })).concat(b.l ? [{ label: 'Size', value: b.l + ' × ' + b.w + ' × ' + b.ht + ' ' + u.d }] : []).concat([{ label: 'Box value', value: money(bv), strong: true }]) }; }),
+    boxesTotal: [{ label: 'Total value of all boxes', value: money(s.boxes.reduce((t, b) => t + b.items.reduce((x, it) => x + (Number(it.val) || 0) * (Number(it.qty) || 0), 0), 0)), strong: true }]
+  };
+  const editBtn = (n) => h(A.Button, { type: 'link', icon: 'Edit', onClick: () => go(n) }, 'Edit');
+
+  /* ---- carriers & payment ---- */
+  const totalValAll = s.boxes.reduce((t, b) => t + b.items.reduce((x, it) => x + (Number(it.val) || 0) * (Number(it.qty) || 0), 0), 0);
+  const CARRIERS = single ? (imp
+    ? [{ id: 'ocean', name: 'AfricanIES Ocean', sub: 'Sea freight', days: '6–8 weeks', date: '27 Jan 2027', price: 64.50, tag: 'Cheapest' },
+       { id: 'standard', name: 'AfricanIES Air Standard', sub: 'Air freight', days: '7–10 business days', date: '16 Dec 2026', price: 112.00, tag: 'Best value' },
+       { id: 'express', name: 'AfricanIES Air Express', sub: 'Air freight', days: '3–5 business days', date: '9 Dec 2026', price: 178.00, tag: 'Fastest' }]
+    : [{ id: 'standard', name: 'AfricanIES Air Standard', sub: 'Air freight', days: '7–10 business days', date: '16 Dec 2026', price: 98000.00, tag: 'Cheapest' },
+       { id: 'expedited', name: 'AfricanIES Air Expedited', sub: 'Air freight', days: '5–7 business days', date: '11 Dec 2026', price: 124500.00, tag: 'Best value' },
+       { id: 'express', name: 'AfricanIES Air Express', sub: 'Air freight', days: '3–5 business days', date: '9 Dec 2026', price: 165800.00, tag: 'Fastest' }])
+    : imp
+    ? [{ id: 'standard', name: 'AfricanIES Air Standard', days: '7–14 business days', date: '21 Dec 2026', price: 148.00, tag: 'Best value' },
+       { id: 'ocean', name: 'AfricanIES Ocean Basic', days: '30–40 business days', date: '26 Jan 2027', price: 96.50, tag: 'Cheapest' },
+       { id: 'express', name: 'AfricanIES Air Express', days: '3–5 business days', date: '8 Dec 2026', price: 312.00, tag: 'Fastest' }]
+    : [{ id: 'standard', name: 'AfricanIES Air Standard', days: '7–14 business days', date: '21 Dec 2026', price: 112875.00, tag: 'Best value' },
+       { id: 'ocean', name: 'AfricanIES Ocean Basic', days: '30–40 business days', date: '26 Jan 2027', price: 91966.25, tag: 'Cheapest' },
+       { id: 'express', name: 'AfricanIES Air Express', days: '3–5 business days', date: '8 Dec 2026', price: 311448.72, tag: 'Fastest' }];
+  const DHL = { id: 'dhl', name: 'DHL Express', days: '2–5 business days', date: '5 Dec 2026', price: imp ? 79.00 : 0 };
+  const carrierObj = isDhl ? DHL : (CARRIERS.find(c => c.id === s.carrier) || CARRIERS[0]);
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const shipCost = (c) => r2(c.price / 1.075);
+  const shipping = shipCost(carrierObj);
+  const insOn = !isDhl && s.insure !== 'no';
+  const insFee = r2((totalValAll + shipping) * 0.015);
+  const insurance = insOn ? insFee : 0;
+  const vat = r2((shipping + insurance) * 0.075);
+  const extraCost = 0;
+  const subtotal = r2(shipping + insurance + vat + extraCost);
+  const discount = s.couponMsg === 'ok' ? r2(subtotal * 0.05) : 0;
+  const total = r2(subtotal - discount);
+  const shipmentNo = (imp ? 'IM' : 'EX') + '-AIES-000001-001782';
+
+  /* ---- item modal ---- */
+  const d = this.draft || (this.draft = { name: "", cat: "", wt: "", qty: "", val: "", desc: "" });
+  const draftSet = {};
+  ['name', 'cat', 'wt', 'qty', 'val', 'desc', 'invoice'].forEach(k => { draftSet[k] = (e) => { this.draft[k] = e && e.target ? e.target.value : e; const de = this.state.draftErr || {}; if (de[k] || k === 'wt' || k === 'qty' || k === 'val') this.setState({ draftTick: (this.state.draftTick || 0) + 1, draftErr: de[k] ? Object.assign({}, de, { [k]: null }) : de }); }; });
+
+  const __v = {
+    theme: single ? 'export' : theme, isSingle: single, isClassic: !single, yes: true, one: 1, two: 2, three: 3, fourteen: 14,
+    setTheme: (m) => set({ theme: m }), nav: nav,
+    shellClass: this.props.focused ? 'c-shell c-focused' : 'c-shell', focused: !!this.props.focused, showSider: !this.props.focused,
+    pageTitle: this.props.focused ? 'Create your first shipment' : 'Create shipment',
+    showModeLine: !!this.props.focused && !single && inWizard,
+    modeLabel: imp ? 'Shipping to Nigeria' : 'Shipping from Nigeria',
+    askMode: () => { if (scr === 0) { set({ theme: imp ? 'export' : 'import' }); return; } set({ modeOpen: true }); },
+    modeLabel: imp ? 'Shipping to Nigeria' : 'Shipping from Nigeria',
+    askMode: () => { if (scr === 0) { set({ theme: imp ? 'export' : 'import' }); return; } set({ modeOpen: true }); },
+    modeOpen: !!s.modeOpen, closeMode: () => set({ modeOpen: false }),
+    modeTitle: imp ? 'Switch to Ship from Nigeria?' : 'Switch to Ship to Nigeria?',
+    modeFooter: h('div', { className: 'c-skip-foot' },
+      h(A.Button, { onClick: () => set({ modeOpen: false }) }, 'Cancel'),
+      h(A.Button, { type: 'primary', onClick: () => { set({ modeOpen: false, theme: imp ? 'export' : 'import' }); go(0); } }, 'Switch')),
+    skipFocused: () => set({ skipOpen: true }), skipOpen: !!s.skipOpen, closeSkip: () => set({ skipOpen: false }),
+    skipFooter: h('div', { className: 'c-skip-foot' },
+      h(A.Button, { onClick: () => { set({ skipOpen: false }); nav('dashboard-new'); } }, 'Go to dashboard'),
+      h(A.Button, { type: 'primary', onClick: () => set({ skipOpen: false }) }, 'Continue shipment')),
+    menuOpen: s.menu, openMenu: () => set({ menu: true }), closeMenu: () => set({ menu: false }),
+    isImport: imp, isDhl: isDhl, isAies: !isDhl && (!imp || s.method === 'aies'), u: u,
+    inWizard: inWizard, step: single ? (scr === 'route' ? 0 : classicStep + 1) : classicStep,
+    stepItems: single ? [{ title: 'Route' }, { title: 'Sender' }, { title: 'Receiver' }, { title: 'How it gets to us' }, { title: 'Items' }, { title: 'Summary' }, { title: 'Payment' }]
+      : [{ title: 'Sender' }, { title: 'Receiver' }, { title: isDhl ? 'Service' : 'Drop-off method' }, { title: 'Items' }, { title: 'Summary' }, { title: 'Payment' }],
+    goStep: (i) => single ? (i === 0 ? go('route') : classicGo(i - 1)) : classicGo(i),
+    isRoute: scr === 'route', routeTag: routeTag, routeErr: s.routeErr || {},
+    fromSelect: fromSelect, toSelect: toSelect,
+    routeLine: dir ? s.from + ' to ' + SENT(s.to) : null,
+    routeUnits: dir === 'export' ? 'Prices are in naira (₦), and weights are in kilograms and centimetres.' : 'Prices are in US dollars ($), and weights are in pounds and inches.',
+    routeDhl: dir === 'import' && !fromHasWh ? 'We don’t have a warehouse in ' + SENT(s.from) + ', so you’ll drop your package at a DHL location and it comes by DHL Express.' : null,
+    routeNext: () => { const e = {}; if (!s.from) e.from = 'Choose where it’s coming from'; if (!s.to) e.to = 'Choose where it’s going'; if (Object.keys(e).length) { set({ routeErr: e }); return; } set({ routeErr: {} }); go(0); },
+    howOptions: HOW, howVal: howVal, howInfo: howInfo,
+    recvSelect: [{ value: 'dropoff', label: 'Drop-off - I will use a courier to deliver to your warehouse' }, { value: 'walkin', label: 'Walk-in - I will bring it in person to your warehouse' }],
+    recvHelp: recvVal === 'walkin' ? 'You bring the items to the warehouse yourself during receiving hours.' : recvVal === 'dropoff' ? (fromCC === 'NG' ? 'A courier delivers the items to the warehouse for you.' : 'The seller or a courier sends the items to the warehouse.') : null,
+    whSelect: whList.map(w => ({ value: w.id, label: w.name.replace(/ warehouse$/, '') + ' · ' + (w.address.split(',').slice(-2).join(',').trim() || SENT(s.from)) })),
+    whSelKey: 'whs-' + fromCC + '-' + (sState || ''),
+    whHelp: fromCC === 'NG' ? (inState.length ? 'Showing ' + inState.length + (inState.length === 1 ? ' warehouse' : ' warehouses') + ' in ' + STATE_NAME[sState] + ', because your sender is there.' : (sState ? 'There’s no AIES warehouse in ' + STATE_NAME[sState] + ', so we’re showing all ' + whList.length + ' in Nigeria.' : 'Showing all ' + whList.length + ' warehouses in Nigeria.')) : 'Showing ' + whList.length + (whList.length === 1 ? ' warehouse' : ' warehouses') + ' in ' + SENT(s.from) + ', because your sender is there.',
+    whPicked: whSel && !isDhl ? {
+      title: 'AIES ' + whSel.name.replace(/ warehouse$/, ''),
+      items: [{ label: 'Address', value: whSel.address }].concat(whSel.state && fromCC === 'NG' ? [{ label: 'State', value: whSel.state }] : []).concat([{ label: 'Receiving hours', value: whSel.hours || (fromCC === 'NG' ? 'Mon to Sat, 9am to 5pm' : 'Mon to Fri, 9am to 5pm') }]),
+      tip: (fromCC === 'NG' ? 'Write your unit number AIES\u2011000001 on every parcel.' : 'Ask the seller to put your unit number AIES\u2011000001 on the label.') + ' Next, add your items.',
+      confirm: 'Got it. ' + (recvVal === 'walkin' ? 'You’ll bring your items to AIES ' : 'Your items will go to AIES ') + whSel.name.replace(/ warehouse$/, '') + '.' } : null,
+    showRecv: single && fromCC === 'NG', recvOptions: [{ value: 'dropoff', label: 'Drop-off', description: 'I will use a courier to deliver to your warehouse' }, { value: 'walkin', label: 'Walk-in', description: 'I will bring it in person to your warehouse' }],
+    recvVal: recvVal, setRecv: (v) => set({ recv: v, how: null, howWh: whSel ? whSel.id : s.howWh, mErr: Object.assign({}, s.mErr, { recv: null }) }),
+    showWh: single && fromHasWh, whOpts: whList.map(w => ({ value: w.id, label: h(A.WarehouseOption, { name: 'AIES ' + w.name, address: w.address, hours: w.hours }) })), whVal: whSel ? whSel.id : '',
+    whLabel: fromCC === 'NG' ? (inState.length ? 'AIES warehouses in ' + STATE_NAME[sState] : 'AIES warehouses in Nigeria') : 'Your AIES warehouse' + (whList.length > 1 ? 's' : '') + ' in ' + SENT(s.from),
+    whNote: whNote, setWh: (v) => set({ howWh: v, how: null, recv: recvVal || s.recv, mErr: Object.assign({}, s.mErr, { wh: null }) }),
+    setHow: (v) => set({ how: v, delivery: v === 'pickup' ? 'pickup' : 'dropoff', method: v === 'dhl' ? 'dhl' : 'aies', nature: v === 'dhl' ? s.nature : 'parcel', warehouseId: v === 'pickup' && !whFor ? null : whFor, mErr: Object.assign({}, s.mErr, { how: null }) }),
+
+    is0: scr === 1, isAddr: isAddr, is3: scr === 3, isCheck: scr === 4 && !imp, is4: scr === 5,
+    isBooked: scr === 'booked', isCarrier: scr === 'carrier', isPayment: scr === 'payment', isPaid: scr === 'paid', isKyc: scr === 'kyc', isKycDone: scr === 'kycdone', isSaved: scr === 'saved',
+    next: () => go(scr === 0 ? 2 : scr === 2 ? 1 : scr === 1 ? 3 : scr + 1), back: () => go(single && scr === 0 ? 'route' : ({ 2: 0, 1: 2, 3: 1, 4: 3, 5: imp ? 3 : 4 })[scr]),
+    askCancel: () => set({ cancelOpen: true }), cancelOpen: s.cancelOpen, closeCancel: () => set({ cancelOpen: false }),
+    cancelFooter: h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' } },
+      h(A.Button, { onClick: () => set({ cancelOpen: false }) }, 'Keep my shipment'),
+      h(A.Button, { type: 'primary', danger: true, onClick: () => { set({ cancelOpen: false }); nav('dashboard'); } }, 'Cancel shipment')),
+
+    s0Title: single ? 'How will your items reach us?' : imp ? 'How should we ship it?' : 'How will your items reach us?',
+    s0Lead: single ? (isDhl ? 'We don’t have a warehouse in ' + SENT(s.from) + ', so your shipment goes by DHL Express.' : fromCC === 'NG' ? 'Tell us how your items will get to our warehouse, then pick the closest one.' : 'Tell us how your items will get to our warehouse, then pick the closest one.') : isDhl ? 'DHL Express is the fastest way to get your items to Nigeria.' : (imp ? 'Choose a service, then tell us how your items will get to our warehouse.' : 'Tell us how your items will get to our warehouse, then pick the closest one.'),
+    method: isDhl ? 'dhl' : (s.method || ''), setMethod: (v) => set({ method: v, mErr: Object.assign({}, s.mErr, { method: null }) }),
+    methodOptions: [
+      { value: 'aies', label: 'AfricanIES', media: h('img', { src: '../assets/aies-logo.png', alt: '' }), disabled: noAiesHere, description: noAiesHere ? 'Not available from ' + sender.country + '. We ship from the USA and UK.' : h('ul', { className: 'c-points' }, h('li', null, 'Delivery: 7–12 business days by air, 6–8 weeks by ocean'), h('li', null, 'Available for shipments from the USA and UK'), h('li', null, 'Send your package to our warehouse and we handle the rest')), extra: h(A.Tag, { status: 'success' }, 'Lower cost') },
+      { value: 'dhl', label: 'DHL Express', media: h('img', { src: '../assets/dhl.png', alt: '' }), description: h('ul', { className: 'c-points' }, h('li', null, 'Express delivery to Nigeria in 2–5 business days'), h('li', null, 'Over 50% off normal DHL rates'), h('li', null, 'Ideal for urgent items: from ', h('strong', null, '$79'), ', compared with over $250 at normal rates'), h('li', null, 'Drop off at any DHL location')), extra: h(A.Tag, { status: 'warning' }, 'Fastest') }],
+    dhlSteps: [{ title: 'Tell us what you’re sending and pay online' }, { title: 'Print 2 copies of the invoice and the shipping label' }, { title: 'Pack your box and take it to any DHL service centre' }, { title: 'It’s delivered in 2–5 business days' }],
+    delivery: s.delivery || '', setDelivery: (v) => set({ delivery: v, mErr: Object.assign({}, s.mErr, { delivery: null }) }), mErr: s.mErr || {},
+    deliveryOptions: [
+      { value: 'dropoff', label: 'Drop-off', description: 'You or a courier bring the items to our warehouse.' },
+      { value: 'pickup', label: 'Pick-up', description: 'We collect them from the sender. You’ll need each box’s weight and size.' }],
+    nature: s.nature || '', setNature: (v) => set({ nature: v, mErr: Object.assign({}, s.mErr, { nature: null }) }),
+    natureOptions: [{ value: 'parcel', label: 'Parcel or box' }, { value: 'document', label: 'Documents' }],
+    noAiesHere: noAiesHere, noAiesTitle: 'We don’t have an AfricanIES warehouse in ' + (noAiesHere ? the(sender.country) : ''),
+    warehouseOptions: WHS.map(w => ({ value: w.id, label: w.name + ' · ' + w.city + ', ' + w.country })),
+    warehouseId: warehouse ? warehouse.id : '', setWarehouse: (v) => set({ warehouseId: v, mErr: Object.assign({}, s.mErr, { warehouse: null }) }),
+    warehouseHelp: 'Showing ' + WHS.length + (WHS.length === 1 ? ' warehouse' : ' warehouses') + ' in ' + the(WHS[0] ? WHS[0].country : '') + ', because your sender is in ' + the(sender.country) + '.',
+    warehouse: !!warehouse,
+    warehouseItems: warehouse ? [{ label: 'Address', value: warehouse.address }, { label: 'City', value: warehouse.city }, { label: imp ? 'State or county' : 'State', value: warehouse.state }, { label: imp ? 'ZIP or postcode' : 'Postal code', value: warehouse.zip }, { label: 'Receiving hours', value: imp ? 'Mon to Fri, 9am to 5pm' : 'Mon to Sat, 9am to 5pm' }] : [],
+    deliverySelect: [{ value: 'dropoff', label: 'Drop-off - I will use a courier to deliver to your warehouse' }, { value: 'walkin', label: 'Walk-in - I will bring it in person to your warehouse' }],
+    deliveryHelp: !s.delivery ? null : s.delivery === 'pickup' ? 'We collect from the sender’s address. You’ll need each box’s weight and size.' : s.delivery === 'walkin' ? 'You bring the items to the warehouse yourself during receiving hours.' : 'A courier delivers the items to the warehouse for you during receiving hours.',
+    natureSelect: [{ value: 'parcel', label: 'Parcel or box' }, { value: 'document', label: 'Documents' }],
+    natureSelectLive: [{ value: 'parcel', label: 'Parcel/Box' }, { value: 'document', label: 'Documents' }],
+    natureHelp: !s.nature ? null : s.nature === 'document' ? 'Papers and envelopes only. Charged by weight.' : 'Boxes, bags and loose items. Charged by weight or size, whichever is higher.',
+    whKey: 'wh-' + sCc,
+    whName: warehouse ? 'AIES ' + warehouse.name + ', ' + (warehouse.city || warehouse.country) : '',
+    whLead: s.delivery === 'pickup' ? 'Where we’ll bring your items after pick-up.' : s.delivery === 'walkin' ? 'Where you’ll bring your items.' : 'Where your items should go.',
+    unitTip: (imp ? 'Ask the seller to put your unit number AIES\u2011000001 on the label.' : 'Write your unit number AIES\u2011000001 on every parcel.') + ' Next, add your items.',
+    whConfirm: warehouse ? (s.delivery === 'pickup' ? 'Got it. We’ll pick up from the sender and bring the items to AIES ' + warehouse.name + '.' : (s.delivery === 'walkin' ? 'Got it. You’ll bring your items to AIES ' + warehouse.name.replace(/ warehouse$/, '') + ', ' + (warehouse.city || warehouse.country) + '.' : imp ? 'Got it. Your items will go to AIES ' + warehouse.name.replace(/ warehouse$/, '') + ', ' + (warehouse.city || warehouse.country) + '.' : 'Got it. You’ll drop off at AIES ' + warehouse.name + ', ' + (warehouse.city || warehouse.country) + '.')) : '',
+    s0Disabled: false,
+    methodNext: () => {
+      if (single) { const e = {}; if (isDhl) { if (!s.nature) e.nature = 'Select what you’re sending'; } else { if (!recvVal) e.recv = 'Select a delivery type'; if (!s.nature) e.nature = 'Select what you’re sending'; if (!whSel) e.wh = 'Select the closest warehouse'; } if (Object.keys(e).length) { set({ mErr: e }); return; } set({ mErr: {}, recv: recvVal || null, howWh: whFor, delivery: 'dropoff', method: isDhl ? 'dhl' : 'aies', warehouseId: whFor }); go(3); return; }
+      const e = {};
+      if (imp && !noAiesHere && !s.method) e.method = 'Choose a shipping service';
+      if (isDhl) { if (!s.nature) e.nature = 'Choose what you’re sending'; }
+      else if (!imp || s.method === 'aies') {
+        if (!s.delivery) e.delivery = 'Select a delivery type';
+        if (!s.nature) e.nature = 'Select what you’re sending';
+        if (!warehouse) e.warehouse = 'Select the closest warehouse';
+      }
+      if (Object.keys(e).length) { set({ mErr: e }); return; }
+      set({ mErr: {} }); go(3);
+    },
+
+    addr: addr, tabOptions: tabLabels,
+    whereOptions: [{ value: 'address', label: 'To an address', description: 'We deliver to the door.' }, { value: 'warehouse', label: 'To an AfricanIES warehouse', description: 'You collect it yourself.' }],
+    receiverMode: s.receiverMode, setReceiverMode: (v) => set({ receiverMode: v }),
+    sixteen: 16,
+    af: (() => {
+      const k = scr + '-' + tab;
+      if (this.afKey !== k) { this.afKey = k; this.afC = { first: addr.first || '', last: addr.last || '', email: addr.email || '', phone: '', wfirst: imp ? 'Ayotomiwa' : '', wlast: imp ? 'Cole' : '', wphone: '', wemail: '' }; }
+      const gk = k + '-' + (s.gKey || 0);
+      if (this.afAKey !== gk) { this.afAKey = gk; const f = s.gPick || {}; this.afA = { house: f.house || '', street: f.street || '', state: f.state || '', city: f.city || '', zip: f.zip || '' }; }
+      const err = s.afErr || {};
+      const mk = (key, store) => (e) => { (store === 'C' ? this.afC : this.afA)[key] = e && e.target ? e.target.value : e; if (err[key]) { const ne = Object.assign({}, err); delete ne[key]; set({ afErr: ne }); } };
+      const st = {};
+      ['first', 'last', 'email', 'phone', 'wfirst', 'wlast', 'wphone', 'wemail'].forEach(x => { st[x] = mk(x, 'C'); });
+      ['house', 'street', 'state', 'city', 'zip'].forEach(x => { st[x] = mk(x, 'A'); });
+      const n = Object.keys(err).length;
+      return { set: st, err: err, summary: n > 1 ? 'Fill in the ' + n + ' highlighted fields to continue.' : n === 1 && !err.pick ? 'Fill in the highlighted field to continue.' : null };
+    })(),
+    g: (() => {
+      const cc = addr.countryCode;
+      const POOL = (GP[cc] || GP.US).map(a => ({ main: a[0], sec: a[1] + ', ' + (RCOUNTRIES.find(n => RC[n] === cc) || 'United States'), house: (a[0].match(/^[\d-]+/) || [''])[0], street: a[0].replace(/^[\d-]+\s*/, ''), city: a[2], state: a[3], zip: a[4] }));
+      const on = true, pick = s.gPick, fieldsOpen = !!s.gOpen || ['house', 'street', 'state', 'city', 'zip'].some(x => (s.afErr || {})[x]), q = (s.gq || '').trim().toLowerCase();
+      const words = q.split(/\s+/).filter(Boolean);
+      const res = q.length >= 2 && !pick ? POOL.filter(a => words.every(w => (a.main + ' ' + a.sec).toLowerCase().indexOf(w) >= 0)) : [];
+      const empty = { house: '', street: '', city: '', state: '', zip: '' };
+      return {
+        open: !!pick && fieldsOpen, editLabel: fieldsOpen ? 'Hide address details' : 'Edit address details',
+        toggleOpen: () => set({ gOpen: !s.gOpen }),
+        key: s.gKey || 0, hint: 'Start typing the street or city, e.g. ' + (GP[cc] || GP.US)[0][0],
+        picked: !!pick, pick: pick || {}, pickText: pick ? pick.main + ', ' + pick.sec : '',
+        showFields: !!pick && fieldsOpen, locked: false, countryLocked: !!pick || addr.countryLocked,
+        f: pick ? Object.assign({}, this.afA || {}) : empty,
+        zipHelp: addr.zipHelp,
+        onType: (e) => { const ne = Object.assign({}, s.afErr); delete ne.gq; set({ gq: e && e.target ? e.target.value : e, afErr: ne, gPick: null }); },
+        hasResults: res.length > 0, noResults: on && !pick && q.length >= 2 && !res.length,
+        results: res.map((a, i) => ({ key: i, icon: 'Environment', title: a.main, description: a.sec, onClick: () => { const ne = Object.assign({}, s.afErr); delete ne.gq; set({ gPick: a, gq: '', gKey: (s.gKey || 0) + 1, gOpen: false, afErr: ne }); } })),
+        clear: () => set({ gPick: null, gq: '', gOpen: false, gKey: (s.gKey || 0) + 1 })
+      };
+    })(),
+    ngStates: (scr === 0 ? !imp : imp) ? Array.from(new Set(SIDEWH.map(w => w.state))).sort() : Array.from(new Set(SIDEWH.map(w => w.state || w.country))), whFilterLabel: (scr === 0 ? !imp : imp) ? 'State' : 'Country', whFilterAll: (scr === 0 ? !imp : imp) ? 'All states' : 'All countries', whListLabel: scr === 0 ? (imp ? 'AfricanIES warehouses abroad' : 'AfricanIES warehouses in Nigeria') : (imp ? 'AfricanIES warehouses in Nigeria' : 'AfricanIES warehouses abroad'), whPhoneCc: (scr === 0 ? !imp : imp) ? 'NG' : 'US', whSide: scr === 0 ? 's' : 'r', whWho: scr === 0 ? 'Who is sending it?' : 'Who is collecting it?', whNote: scr === 0 ? null : 'The receiver picks it up from the warehouse you choose.', whFirst: imp ? 'Ayotomiwa' : '', whLast: imp ? 'Cole' : '', whState: (v) => set({ whS: v }), whSearch: (e) => set({ whQ: e.target.value }),
+    ngWarehouseOptions: ngWarehouseOptions, noWh: ngWarehouseOptions.length === 0, receiverWh: scr === 0 ? (sWhPicked ? s.senderWh : '') : (whPicked ? s.receiverWh : ''), setReceiverWh: (v) => { const ne = Object.assign({}, s.afErr); delete ne.wh; set(Object.assign({ afErr: ne }, scr === 0 ? { senderWh: v } : { receiverWh: v })); }, whErr: (s.afErr || {}).wh || null,
+
+    sizeRequired: sizeRequired, sizeOptional: !sizeRequired,
+    sizeRequiredTitle: isDhl ? 'DHL needs each box’s weight and size' : 'We need each box’s weight and size to pick it up',
+    sizeRequiredDesc: isDhl ? 'Weigh and measure each box before you continue.' : 'Don’t know them? Go back and choose Drop-off instead.',
+    knowSize: s.knowSize, setKnow: (v) => set({ knowSize: v }),
+    knowOptions: [{ value: 'yes', label: 'Yes', description: 'Enter them below.' }, { value: 'no', label: 'No', description: 'No problem. We’ll weigh and measure at the warehouse.' }],
+    showDims: showDims, boxes: boxes, itemColumns: itemColumns, noItems: noItems,
+    addBox: () => { this.setState({ boxes: s.boxes.concat([{ items: [], l: '', w: '', ht: '', wt: '', wtTouched: false }]) }); },
+    boxesFull: false,
+    addBoxLabel: 'Add new box',
+    itemsIssues: s.itemsTried && allIssues.length ? h('ul', { className: 'c-issues' }, allIssues.map((t, i) => h('li', { key: i }, t))) : null,
+    itemsReady: !allIssues.length ? s.boxes.length + (s.boxes.length === 1 ? ' box, ' : ' boxes, ') + nItemsAll + (nItemsAll === 1 ? ' item' : ' items') + '. Next, review your shipment.' : null,
+    itemsNext: () => { if (allIssues.length) { set({ itemsTried: true }); } else { set({ itemsTried: false }); go(imp ? 5 : 4); } },
+
+    summaryError: null,
+    checkSteps: [
+      { title: 'We weigh and measure each box', description: 'At ' + WHX.name + ', as soon as your boxes arrive.' },
+      { title: 'If it’s bigger or heavier, we update it', description: 'We correct the size and weight on your shipment and work out the extra shipping cost.' },
+      { title: 'You pay an invoice for the difference', description: 'We email and text it to you. Your shipment ships as soon as it’s paid.' }],
+    checkBoxes: s.boxes.map((b, bi) => ({ key: bi, label: 'Box ' + (bi + 1), value: (b.l ? b.l + ' × ' + b.w + ' × ' + b.ht + ' ' + u.d : 'size not set') + ' · ' + (b.wt ? b.wt + ' ' + u.w : 'weight not set') })),
+    toItems: () => go(3),
+    checkAgree: !!s.checkAgree, setCheckAgree: (v) => set({ checkAgree: v, checkError: null }), checkError: s.checkError || null,
+    checkLabel: 'I understand that if my boxes are bigger or heavier than I entered, AfricanIES will update them and invoice me for the difference before shipping.',
+    checkNext: () => { if (!s.checkAgree) { set({ checkError: 'Tick the box to agree before you continue.' }); return; } go(5); },
+    sum: sum, edit0: editBtn(1), edit1: editBtn(0), edit2: editBtn(2), edit3: editBtn(3),
+    isAiesSummary: !isDhl, insure: s.insure, setInsure: (v) => set({ insure: v }), noInsure: s.insure === 'no',
+    insureSwitch: h('span', { 'aria-label': 'Insurance' }, h(A.Switch, { checked: insOn, onChange: (v) => set({ insure: v ? 'yes' : 'no' }) })),
+    insAlert: insOn ? { type: 'success', title: 'If your shipment is lost or damaged, we refund up to ' + money(r2(totalValAll + shipping)) + ' (item value plus shipping cost).' } : { type: 'warning', title: h('span', { style: { fontWeight: 400 } }, h('strong', null, 'You are not covered. '), 'If this shipment is lost or damaged, we can’t take responsibility and you won’t get a refund. Adding insurance costs ' + money(r2(insFee * 1.075)) + ' more.') },
+    insureOptions: [{ value: 'yes', label: 'Yes, insure it', description: 'Recommended' }, { value: 'no', label: 'No thanks' }],
+    terms: s.terms, setTerms: (v) => set({ terms: v, termsError: null }), termsError: s.termsError,
+    termsLabel: h('span', null, 'I agree to the ', h('a', { href: '#terms' }, 'terms of use'), ' and ', h('a', { href: '#privacy' }, 'privacy policy'), '.'),
+    busy: s.busy,
+    create: () => {
+      if (!s.terms) { set({ termsError: 'Agree to the terms to continue.' }); return; }
+      go(isDhl ? 'payment' : 'carrier');
+    },
+
+    booked: {
+      sub: 'Booking number ' + shipmentNo + '. We’ll email you a copy.',
+      steps: s.delivery === 'pickup'
+        ? [{ title: 'We’ll contact you to arrange the pick-up', description: 'Usually within 1 business day.' }, { title: 'We weigh and check your boxes at ' + WHX.name }, { title: 'You choose a carrier and pay', description: 'We’ll send you the final prices by email.' }]
+        : [{ title: 'Print the booking receipt and put it in the box' }, { title: 'Drop the box at ' + WHX.name, description: WHX.address }, { title: 'We weigh it and send you the final prices', description: 'Then you choose a carrier and pay.' }],
+      actions: [h(A.Button, { key: 'p', icon: 'Printer' }, 'Print booking receipt'), h(A.Button, { key: 'g', type: 'primary', onClick: () => nav('dashboard') }, 'Go to shipments')]
+    },
+    skipToPay: () => go('carrier'), shipmentNo: shipmentNo, toShipments: () => nav('dashboard'),
+    chargeable: imp ? '22 lbs' : '10 kg',
+    refresh: () => set({ refreshed: s.refreshed + 1 }),
+    carrier: s.carrier || '', setCarrier: (v) => set({ carrier: v, carrierErr: null }), carrierErr: s.carrierErr || null,
+    carrierViews: ['Cards', 'List'], carrierView: s.carrierView === 'cards' ? 'Cards' : 'List', setCarrierView: (v) => set({ carrierView: v === 'List' ? 'list' : 'cards' }),
+    carrierCards: s.carrierView === 'cards', carrierList: s.carrierView !== 'cards',
+    carrierNote: 'Prices include ' + (imp ? '22 lbs' : '10 kg') + ' chargeable weight and 7.5% VAT. You can add insurance on the next page.',
+    carrierCardOptions: CARRIERS.map(c => ({ value: c.id, label: h(A.CarrierOption, { variant: 'card', logo: c.logo || '../assets/aies-mark.png', logoAlt: c.logo ? 'DHL' : '', logoWide: !!c.logo, name: c.name.replace('AfricanIES', 'AIES'), sub: c.sub || (c.id === 'ocean' ? 'Sea freight' : 'Air freight'), tag: c.tag && c.tag !== 'Best value' ? c.tag : null, tagStatus: c.tag === 'Fastest' ? 'warning' : 'processing', days: c.days, date: c.date, price: money(c.price), total: money(r2(shipCost(c) * 1.075)) }) })),
+    carrierOptions: CARRIERS.map(c => ({ value: c.id, label: h(A.CarrierOption, { logo: c.logo || '../assets/aies-mark.png', logoAlt: c.logo ? 'DHL' : '', logoWide: !!c.logo, name: c.name.replace('AfricanIES', 'AIES'), tag: c.tag && c.tag !== 'Best value' ? c.tag : null, tagStatus: c.tag === 'Fastest' ? 'warning' : 'processing', days: c.days, date: c.date.replace(/ 2026$/, ''), price: money(c.price) }) })),
+    toPayment: () => { if (!s.carrier) { set({ carrierErr: 'Choose a carrier to continue' }); return; } go('payment'); },
+    payBack: () => go(isDhl ? 5 : 'carrier'), payBackLabel: isDhl ? 'Back to summary' : 'Back to carriers',
+    toSummary: () => go(5),
+    showWizardHead: inWizard || scr === 'route' || scr === 'carrier' || scr === 'payment',
+    showSkipFoot: !!this.props.focused && (inWizard || scr === 'carrier' || scr === 'payment'),
+    changeCarrier: isDhl ? null : h(A.Button, { type: 'link', icon: 'Swap', onClick: () => go('carrier') }, 'Change carrier'),
+    pay: {
+      carrierLine: carrierObj.name.replace('AfricanIES', 'AIES') + ' · ' + carrierObj.days,
+      shipment: [{ label: 'Shipment number', value: shipmentNo }, { label: 'Carrier', value: carrierObj.name }, { label: 'Delivery time', value: carrierObj.days + ' · arrives by ' + carrierObj.date }],
+      basis: [{ label: 'Chargeable weight', value: imp ? '22 lbs' : '10 kg' }, { label: 'Declared item value', value: money(totalValAll) }],
+      rows: [{ label: 'Shipping cost', value: money(shipping) }].concat(isDhl ? [] : [{ label: 'Insurance', value: money(insurance) }]).concat([{ label: 'VAT (7.5%)', value: money(vat) }, { label: 'Additional cost', value: money(extraCost) }, { label: 'Subtotal', value: money(subtotal), strong: true }]).concat(discount ? [{ label: 'Coupon AIES5 (5% off)', value: '−' + money(discount), discount: true }] : []),
+      costs: [{ label: 'Shipping cost', value: money(shipping) }].concat(isDhl ? [] : [{ label: 'Insurance', value: money(insurance) }]).concat([{ label: 'VAT (7.5%)', value: money(vat) }, { label: 'Additional cost', value: money(extraCost) }, { label: 'Subtotal', value: money(subtotal), strong: true }]).concat(discount ? [{ label: h('span', { className: 'c-disc' }, 'Coupon AIES5 (5% off)'), value: h('span', { className: 'c-disc' }, '−' + money(discount)) }] : []),
+      insFee: money(insFee),
+      total: money(total)
+    },
+    setCoupon: (e) => { this.coupon = e.target.value; if (s.couponMsg === 'bad' || s.couponMsg === 'empty') set({ couponMsg: null }); },
+    applyCoupon: () => { const c = (this.coupon || '').trim(); set({ couponMsg: !c ? 'empty' : c.toUpperCase() === 'AIES5' ? 'ok' : 'bad' }); },
+    couponDefault: this.props.coupon === 'bad' ? 'HELLO10' : this.props.coupon === 'ok' ? 'AIES5' : '',
+    couponError: s.couponMsg === 'bad' ? 'This code isn’t valid. Check it and try again.' : s.couponMsg === 'empty' ? 'Enter a coupon code first' : null,
+    couponHelp: 'Demo code: AIES5',
+    couponOn: s.couponMsg === 'ok', couponOff: s.couponMsg !== 'ok', couponSaved: money(discount),
+    removeCoupon: () => { this.coupon = ''; set({ couponMsg: null }); },
+    payer: s.payer || '', setPayer: (v) => set({ payer: v, payErr: Object.assign({}, s.payErr, { payer: null }) }), payMe: s.payer === 'me', payOther: s.payer === 'other', showSaveLater: s.payer !== 'other',
+    payerOptions: [{ value: 'me', label: 'I’ll pay myself', description: 'Pay now with a card or bank' }, { value: 'other', label: 'Someone else will pay', description: 'We make a link you can send' }],
+    gateway: s.gateway || '', setGateway: (v) => set({ gateway: v, payErr: Object.assign({}, s.payErr, { gateway: null }) }),
+    gatewayOptions: [['Paystack', '../assets/pay-paystack.png', 22], ['Squad', '../assets/pay-squad.png', 40], ['Stripe', '../assets/pay-stripe.png', 26], ['Fincra', '../assets/pay-fincra.png', 26]]
+      .map(g => ({ value: g[0].toLowerCase(), label: h('span', { className: 'c-gw' }, h('img', { src: g[1], alt: g[0], style: { height: g[2] + 'px', width: 'auto' } })) })),
+    payReady: s.gateway && s.currency ? 'You’re ready to pay ' + money(total) + ' with ' + ({ paystack: 'Paystack', squad: 'Squad', stripe: 'Stripe', fincra: 'Fincra' })[s.gateway] + '. We’ll take you to a secure page to finish.' : null,
+    currencyOptions: imp ? [{ value: 'USD', label: 'US dollar (USD)' }, { value: 'NGN', label: 'Naira (NGN)' }] : [{ value: 'NGN', label: 'Naira (NGN)' }, { value: 'USD', label: 'US dollar (USD)' }],
+    currency: s.currency === 'auto' ? (imp ? 'USD' : 'NGN') : (s.currency || ''), setCurrency: (v) => set({ currency: v, payErr: Object.assign({}, s.payErr, { currency: null }) }), payErr: s.payErr || {},
+    payIcon: s.payer === 'other' ? 'Link' : 'Lock',
+    payLabel: s.payer === 'other' ? 'Send payment link' : 'Pay ' + money(total),
+    setPayContact: (e) => { this.payContact = e && e.target ? e.target.value : e; if (s.payContactError) set({ payContactError: null }); },
+    payContactError: s.payContactError || null,
+    payNow: () => { const pe = {}; if (!s.payer) pe.payer = 'Choose who’s paying'; else if (s.payer === 'me') { if (!s.gateway) pe.gateway = 'Choose a payment gateway'; if (!s.currency) pe.currency = 'Select a currency'; } if (Object.keys(pe).length) { set({ payErr: pe }); return; } if (s.payer === 'other') { const v = (this.payContact || '').trim(), d = v.replace(/\D/g, ''); const err = !v ? 'Enter their email or phone number' : (v.indexOf('@') >= 0 ? (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? null : 'Enter a valid email address') : (d.length >= 7 && d.length <= 14 && /^[+\d\s()-]+$/.test(v) ? null : 'Enter a valid email address or phone number')); if (err) { set({ payContactError: err }); return; } } set({ busy: true }); setTimeout(() => this.setState({ busy: false, screen: 'paid' }), 900); },
+    rmOpen: !!s.rmItem, rmTitle: s.rmItem ? 'Remove ' + s.rmItem.name + '?' : '', rmClose: () => set({ rmItem: null }),
+    rmFooter: h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' } },
+      h(A.Button, { onClick: () => set({ rmItem: null }) }, 'Cancel'),
+      h(A.Button, { type: 'primary', danger: true, onClick: () => { const r = s.rmItem; const nb = s.boxes.slice(); const its = nb[r.box].items.slice(); its.splice(r.idx, 1); nb[r.box] = Object.assign({}, nb[r.box], { items: its }); this.setState({ boxes: nb, rmItem: null }); } }, 'Remove')),
+    saved: {
+      items: [{ label: 'Shipment number', value: shipmentNo }, { label: 'Carrier', value: carrierObj.name }, { label: 'Amount to pay today', value: money(total), strong: true }],
+      sub: shipmentNo + ' is waiting for payment of ' + money(total) + '. Pay from Shipments when you’re ready, or send someone a payment link.',
+      actions: [h(A.Button, { key: 'p', onClick: () => go('payment') }, 'Pay now'), h(A.Button, { key: 'g', type: 'primary', onClick: () => nav('dashboard') }, 'Go to shipments')]
+    },
+    kyc: {
+      failed: !!s.kycFailed, dojah: !!s.dojah,
+      open: () => set({ dojah: true }),
+      notDone: () => set({ dojah: false, kycFailed: true }),
+      exit: () => set({ kycLater: true }), later: !!s.kycLater, laterClose: () => set({ kycLater: false }),
+      laterFoot: h('div', { className: 'c-skip-foot' },
+        h(A.Button, { onClick: () => { set({ kycLater: false }); nav(this.props.focused ? 'dashboard-new' : 'dashboard'); } }, 'Do it later'),
+        h(A.Button, { type: 'primary', onClick: () => set({ kycLater: false, dojah: true }) }, 'Verify now')),
+      doneActions: [h(A.Button, { key: 'd', type: 'primary', onClick: () => nav(this.props.focused ? 'dashboard-new-verified' : 'dashboard-verified') }, 'Go to dashboard')],
+      dojahFoot: h('div', { className: 'c-dojah-foot' },
+        h(A.Button, { onClick: () => set({ dojah: false, kycFailed: true }) }, 'Prototype: not completed'),
+        h(A.Button, { type: 'primary', onClick: () => { this.setState({ dojah: false, kycFailed: false, screen: 'kycdone' }); try { window.scrollTo(0, 0); } catch (e) {} } }, 'Prototype: completed'))
+    },
+    paid: {
+      title: s.payer === 'me' ? 'Payment received' : 'Payment link sent',
+      sub: s.payer === 'me'
+        ? 'Thank you for shipping with AfricanIES. We received ' + money(total) + ' for shipment ' + shipmentNo + '.'
+        : 'We’ve sent them a link to pay ' + money(total) + '. We’ll let you know when they’ve paid.',
+      showNext: s.payer === 'me',
+      steps: isDhl
+        ? [{ title: 'Print 2 copies of the invoice and the shipping label' }, { title: 'Put one invoice in the box and stick the label on it' }, { title: 'Take your box to any DHL service centre', description: 'It’s delivered in 2–5 business days.' }]
+        : s.delivery === 'pickup'
+          ? [{ title: 'Print 2 copies of the invoice', description: 'Put one in the box.' }, { title: 'We’ll contact you to arrange the pick-up', description: 'Usually within 1 business day.' }, { title: 'We pack it and send it with the next batch', description: 'We’ll update you as it moves.' }]
+          : [{ title: 'Print the drop-off label and 2 copies of the invoice', description: 'Put one invoice in the box and stick the label on it.' }, { title: 'Drop the box at AIES ' + WHX.name, description: WHX.address + ' · ' + (imp ? 'Mon to Fri' : 'Mon to Sat') + ', 9am to 5pm' }, { title: 'We pack it and send it with the next batch', description: 'We’ll update you as it moves.' }],
+      changeNote: isDhl ? 'For example, if DHL finds your box is heavier than you entered. We’ll email and text you before anything happens.' : 'For example, if your boxes are bigger or heavier than you entered. We’ll email and text you before we ship.',
+      actions: (s.payer === 'me' ? [h(A.Button, { key: 'l', icon: 'Printer' }, isDhl ? 'Print shipping label' : 'Print drop-off label'), h(A.Button, { key: 'i', icon: 'Printer' }, 'Print invoice')] : []).concat([this.verified() ? h(A.Button, { key: 'g', type: 'primary', onClick: () => nav('dashboard') }, 'Go to shipments') : h(A.Button, { key: 'v', type: 'primary', icon: 'User', onClick: () => go('kyc') }, 'Verify identity')])
+    },
+
+    itemOpen: !!s.itemOpen,
+    itemTitle: s.itemOpen && s.itemOpen.idx != null ? 'Edit item in Box ' + (s.itemOpen.box + 1) : 'Add item to Box ' + ((s.itemOpen && s.itemOpen.box || 0) + 1),
+    itemDesc: 'Tell us about this item.',
+    itemSubmit: s.itemOpen && s.itemOpen.idx != null ? 'Save changes' : 'Add item',
+    itemSave: () => this.saveItem(false), itemClear: () => this.clearItem(),
+    formKey: 'f' + (s.formKey || 0), descMax: 200,
+    itemTotals: (() => { const q = Number(d.qty) || 0, w = Number(d.wt) || 0, v = Number(d.val) || 0; return q > 0 && w > 0 && v > 0 ? 'Total value ' + money(q * v) + ' · Total weight ' + (Math.round(q * w * 100) / 100) + ' ' + u.w : null; })(),
+    draft: d, draftSet: draftSet, draftErr: s.draftErr, needInvoice: needInvoice, five: 5,
+    categories: ['Bags and accessories', 'Clothing and shoes', 'Cosmetics and personal care', 'Documents', 'Electronics', 'Food (packaged)', 'Household items', 'Other'],
+    closeItem: () => set({ itemOpen: null, draftErr: {} }),
+    itemFooter: h('div', { className: 'c-item-foot' },
+      h(A.Button, { type: 'link', onClick: () => this.clearItem() }, 'Clear form'),
+      h('div', { className: 'c-item-foot-r' },
+        h(A.Button, { onClick: () => set({ itemOpen: null, draftErr: {}, justAdded: null }) }, 'Cancel'),
+        h(A.Button, { type: 'primary', onClick: () => this.saveItem(false) }, s.itemOpen && s.itemOpen.idx != null ? 'Save changes' : 'Add item')))
+  };
+  this.__v = __v;
+  return __v;
+}
+openItem(box, idx) {
+  const it = idx != null ? this.state.boxes[box].items[idx] : {};
+  this.draft = Object.assign({ name: '', cat: '', wt: '', qty: '', val: '', desc: '', invoice: null }, it);
+  this.setState({ itemOpen: { box: box, idx: idx }, draftErr: {}, justAdded: null, formKey: (this.state.formKey || 0) + 1 });
+}
+clearItem() {
+  this.draft = { name: '', cat: '', wt: '', qty: '', val: '', desc: '', invoice: null };
+  this.setState({ draftErr: {}, justAdded: null, formKey: (this.state.formKey || 0) + 1 });
+}
+saveItem(again) {
+  const d = this.draft, err = {};
+  if (!String(d.name || '').trim()) err.name = 'Enter the item name';
+  if (!d.cat) err.cat = 'Select the closest classification';
+  if (!String(d.wt || '').trim()) err.wt = 'Enter the weight of one item'; else if (!(Number(d.wt) > 0)) err.wt = 'Enter a number above 0, for example 1.5';
+  if (!String(d.qty || '').trim()) err.qty = 'Enter the quantity'; else if (!(Number(d.qty) >= 1) || Math.floor(Number(d.qty)) !== Number(d.qty)) err.qty = 'Enter a whole number, 1 or more';
+  if (!String(d.val || '').trim()) err.val = 'Enter the value of one item'; else if (!(Number(String(d.val).replace(/,/g, '')) > 0)) err.val = 'Enter an amount above 0, for example 5000';
+  if (this.needInvoice && !d.invoice) err.invoice = 'Upload the invoice for this item';
+  if (Object.keys(err).length) { this.setState({ draftErr: err }); return; }
+  const o = this.state.itemOpen, nb = this.state.boxes.slice(), its = nb[o.box].items.slice();
+  const item = { name: d.name, cat: d.cat, wt: d.wt, qty: d.qty, val: d.val, desc: d.desc, invoice: d.invoice || null };
+  if (o.idx != null) its[o.idx] = item; else its.push(item);
+  nb[o.box] = Object.assign({}, nb[o.box], { items: its });
+  if (again) {
+    this.draft = { name: '', cat: '', wt: '', qty: '', val: '', desc: '', invoice: null };
+    this.setState({ boxes: nb, draftErr: {}, justAdded: d.name + ' added to Box ' + (o.box + 1) + '. Add the next item.', formKey: (this.state.formKey || 0) + 1 });
+  } else this.setState({ boxes: nb, itemOpen: null, draftErr: {}, justAdded: null });
+}
+}
+</script>
+</body>
+</html>

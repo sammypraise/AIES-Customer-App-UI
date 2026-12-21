@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AIES onboarding — new passwordless flow</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/aies/tokens.css">
+<link rel="stylesheet" href="ds/aies/components/bundle.css">
+<script src="ds/aies/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.brand-col{flex:0 0 600px;display:flex}
+.mobile-logo{display:none}
+.o-head{display:flex;flex-direction:column;gap:4px;text-align:center}
+.o-h1{margin:0;font-size:24px;line-height:32px;font-weight:600}
+.o-sub{margin:0;color:var(--text-secondary)}
+.o-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.o-sec{display:flex;flex-direction:column;gap:16px}
+.o-gedit{align-self:flex-start;padding:0;height:auto;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.o-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.o-h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.o-gsearch{display:flex;flex-direction:column;gap:8px}
+.o-gresults{border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-container);box-shadow:0 6px 16px rgba(16,24,40,.08);overflow:hidden}
+.o-gresults .ai-list{margin:0}
+.o-gfoot{padding:6px 12px;font-size:12px;line-height:20px;color:var(--text-secondary);border-top:1px solid var(--border-subtle);text-align:right}
+.o-gnone{padding:12px;color:var(--text-secondary)}
+.o-modal{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column}
+.o-chg-foot{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:575px){.o-chg-foot{flex-direction:column-reverse;align-items:stretch;width:100%}.o-chg-foot .ai-btn{width:100%}}
+.o-change{align-self:center;padding:0;height:auto;font-weight:500}
+.o-fine{margin:0;text-align:center;color:var(--text-secondary);font-size:12px;line-height:20px}
+.o-fine a{color:var(--primary-hover);font-weight:500}
+.o-have{margin:0;text-align:center;color:var(--text-secondary)}
+.o-creds{margin:0;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);background:var(--bg-layout)}.o-cred{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}.o-cred+.o-cred{border-top:1px solid var(--border-subtle)}.o-cred dt{color:var(--text-secondary);font-size:14px}.o-cred dd{margin:0;display:flex;align-items:center;gap:6px}.o-cred-value{font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}.o-creds-note{margin:8px 0 0;text-align:center}
+.o-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.o-first{display:flex;flex-direction:column;gap:8px;text-align:left}
+.o-first .ai-list{margin:0;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden}
+.o-first li:first-child .ai-list-icon{background:#e7f6ec;color:#148642}.o-first li:nth-child(2) .ai-list-icon{background:#fff4e6;color:#ae5b00}
+@media (max-width: 960px){.brand-col{display:none}.mobile-logo{display:block}main{align-items:flex-start !important;padding:32px 20px 40px !important}}
+@media (max-width: 520px){.o-two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="min-height: 100vh; display: flex; background: var(--bg-container); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 22px">
+<div class="brand-col">
+<x-import component-from-global-scope="AIES.AuthBrandPanel" heading="{{panelHeading}}" subtitle="{{panelSub}}" logo-src="../assets/aies-logo.png" style="flex-grow: 1"></x-import>
+</div>
+<main style="flex: 999 1 480px; min-width: 0; display: flex; justify-content: center; align-items: center; padding: 48px 24px; box-sizing: border-box">
+<form style="width: 100%; max-width: {{formWidth}}; display: flex; flex-direction: column; gap: 24px" onSubmit="{{prevent}}" novalidate="{{yes}}">
+<img class="mobile-logo" src="../assets/aies-logo.png" alt="African Import Export Solutions" style="width: 180px; height: auto; margin-bottom: 8px">
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="o-head">
+<h1 class="o-h1">Create your account</h1>
+<p class="o-sub">Use your phone number or email. We’ll send you a code to confirm it.</p>
+</div>
+<x-import component-from-global-scope="AIES.Tabs" items="{{tabs}}" active="{{tab}}" block="{{yes}}" on-change="{{setTab}}"></x-import>
+<sc-if value="{{isPhone}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.PhoneInput" default-country="NG" label="Phone number" required="{{yes}}" placeholder="803 555 0192" default-value="{{prefillPhone}}" help="We’ll text a 5-digit code to this number." on-blur="{{f.phone.blur}}" on-change="{{f.phone.change}}" error="{{f.phone.error}}" key="ph-{{tab}}"></x-import>
+</sc-if>
+<sc-if value="{{isEmail}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Input" label="Email" type="email" required="{{yes}}" placeholder="name@example.com" auto-complete="email" default-value="{{prefillEmail}}" help="We’ll email a 5-digit code to this address." on-blur="{{f.email.blur}}" on-change="{{f.email.change}}" error="{{f.email.error}}" key="em-{{tab}}"></x-import>
+</sc-if>
+<sc-if value="{{startAlert}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="correction" title="{{startAlert}}" description="Log in to your account instead." action="{{loginAction}}"></x-import>
+</sc-if>
+<x-import component-from-global-scope="AIES.Button" type="primary" size="large" block="{{yes}}" loading="{{busy}}" on-click="{{submitStart}}">Continue</x-import>
+<p class="o-fine">By continuing, you agree to our <a href="#" onClick="{{prevent}}">Terms of Service</a> and <a href="#" onClick="{{prevent}}">Privacy Policy</a>.</p>
+<p class="o-have">Already have an account? <button type="button" class="ai-btn ai-btn-link" onClick="{{goLogin}}">Log in</button></p>
+</div>
+</sc-if>
+
+<sc-if value="{{isCode}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px; max-width: 440px; width: 100%; align-self: center">
+<x-import component-from-global-scope="AIES.Button" type="text" icon="ArrowLeft" on-click="{{back}}" style="align-self: flex-start">Back</x-import>
+<div class="o-head">
+<h1 class="o-h1">Enter your code</h1>
+<p class="o-sub">{{codeSentTo}}</p>
+<p style="margin: 0; font-weight: 500">{{destination}}</p>
+<button type="button" class="ai-btn ai-btn-link o-change" onClick="{{openChange}}">{{changeLabel}}</button>
+</div>
+<sc-if value="{{codeAlert}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="{{codeAlert.type}}" title="{{codeAlert.title}}" description="{{codeAlert.desc}}"></x-import>
+</sc-if>
+<div style="display: flex; justify-content: center">
+<x-import key="{{otpKey}}" component-from-global-scope="AIES.OTPInput" length="{{six}}" label="5-digit code" auto-focus="{{yes}}" error="{{otpError}}" disabled="{{otpLocked}}" on-complete="{{codeEntered}}"></x-import>
+</div>
+<x-import component-from-global-scope="AIES.Button" type="primary" size="large" block="{{yes}}" loading="{{busy}}" disabled="{{otpLocked}}" on-click="{{submitCode}}">Continue</x-import>
+<sc-if value="{{showCodeHelp}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<p class="o-sub">The code expires in 10 minutes.</p>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
+<p class="o-sub">Didn’t get it? Resend code in {{countdown}}</p>
+</sc-if>
+<sc-if value="{{canResend}}" hint-placeholder-val="{{ false }}">
+<p class="o-sub">Didn’t get it? <button type="button" class="ai-btn ai-btn-link" onClick="{{resend}}">Resend code</button></p>
+</sc-if>
+<button type="button" class="ai-btn ai-btn-link" onClick="{{openSwitch}}">{{switchLabel}}</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isDetails}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="o-head">
+<h1 class="o-h1">Set up your account</h1>
+<p class="o-sub">This is your default address. We use it as the sender when you ship from it and the receiver when you ship to it. You can change it any time.</p>
+</div>
+<div class="o-sec">
+<h2 class="o-h3">About you</h2>
+<div class="o-two">
+<x-import component-from-global-scope="AIES.Input" label="First name" required="{{yes}}" placeholder="First name" auto-complete="given-name" default-value="{{v.first}}" on-blur="{{f.first.blur}}" on-change="{{f.first.change}}" error="{{f.first.error}}" key="first-{{formKey}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Last name" required="{{yes}}" placeholder="Last name" auto-complete="family-name" default-value="{{v.last}}" on-blur="{{f.last.blur}}" on-change="{{f.last.change}}" error="{{f.last.error}}" key="last-{{formKey}}"></x-import>
+</div>
+<sc-if value="{{askEmail}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Input" label="Email (optional)" type="email" placeholder="name@example.com" auto-complete="email" default-value="{{v.email2}}" help="For receipts and shipment updates." on-blur="{{f.email2.blur}}" on-change="{{f.email2.change}}" error="{{f.email2.error}}" key="em2-{{formKey}}"></x-import>
+</sc-if>
+<sc-if value="{{askPhone}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.PhoneInput" default-country="NG" label="Phone number" required="{{yes}}" placeholder="803 555 0192" default-value="{{v.phone2}}" help="Couriers call this number about pickups and deliveries." on-blur="{{f.phone2.blur}}" on-change="{{f.phone2.change}}" error="{{f.phone2.error}}" key="ph2-{{formKey}}"></x-import>
+</sc-if>
+</div>
+<div class="o-sec">
+<h2 class="o-h3">Your address</h2>
+<div class="o-gsearch">
+<x-import component-from-global-scope="AIES.Input" label="Find your address" default-value="{{g.pickText}}" required="{{yes}}" placeholder="{{g.hint}}" help="We look it up with Google Maps." on-change="{{g.onType}}" key="gq-{{g.key}}" error="{{f.gq.error}}"></x-import>
+<sc-if value="{{g.hasResults}}" hint-placeholder-val="{{ false }}">
+<div class="o-gresults"><x-import component-from-global-scope="AIES.List" label="Address suggestions" items="{{g.results}}"></x-import><div class="o-gfoot">Powered by Google Maps</div></div>
+</sc-if>
+<sc-if value="{{g.noResults}}" hint-placeholder-val="{{ false }}">
+<div class="o-gresults o-gnone">No matching addresses. Check the spelling and try again.</div>
+</sc-if>
+</div>
+<sc-if value="{{g.picked}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="ai-btn ai-btn-link o-gedit" aria-expanded="{{g.open}}" onClick="{{g.toggleOpen}}">{{g.editLabel}}</button>
+</sc-if>
+<sc-if value="{{g.showFields}}" hint-placeholder-val="{{ false }}">
+<p class="o-sub">Filled in from Google Maps. Check it, and add anything that’s missing.</p>
+<div class="o-two" key="gf-{{g.key}}">
+<x-import component-from-global-scope="AIES.Input" label="House number" required="{{yes}}" placeholder="e.g. 4A" default-value="{{g.f.house}}" on-blur="{{f.house.blur}}" on-change="{{f.house.change}}" error="{{f.house.error}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Street" required="{{yes}}" placeholder="Street name" default-value="{{g.f.street}}" on-blur="{{f.street.blur}}" on-change="{{f.street.change}}" error="{{f.street.error}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Apartment or unit (optional)" placeholder="e.g. Flat 3B"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="City" required="{{yes}}" placeholder="City" default-value="{{g.f.city}}" on-blur="{{f.city.blur}}" on-change="{{f.city.change}}" error="{{f.city.error}}"></x-import>
+<x-import component-from-global-scope="AIES.Select" label="State" required="{{yes}}" placeholder="Select a state" options="{{states}}" default-value="{{g.f.state}}" on-change="{{f.state.pick}}" error="{{f.state.error}}" help="We use it to show your nearest warehouses."></x-import>
+<x-import component-from-global-scope="AIES.Input" label="ZIP or postal code" required="{{yes}}" placeholder="e.g. 101241" default-value="{{g.f.zip}}" on-blur="{{f.zip.blur}}" on-change="{{f.zip.change}}" error="{{f.zip.error}}"></x-import>
+</div>
+<x-import component-from-global-scope="AIES.Input" label="Landmark (optional)" placeholder="e.g. Opposite the bus stop" help="Anything that helps the driver find the place."></x-import>
+</sc-if>
+</div>
+<div class="o-sec">
+<x-import component-from-global-scope="AIES.Select" label="How did you hear about us? (optional)" placeholder="Select" options="{{sources}}"></x-import>
+<sc-if value="{{showReferral}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Input" label="Referral code (optional)" placeholder="e.g. AIES-1234" default-value="{{v.referral}}" on-blur="{{f.referral.blur}}" on-change="{{f.referral.change}}" error="{{f.referral.error}}"></x-import>
+</sc-if>
+<sc-if value="{{hideReferral}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="ai-btn ai-btn-link" style="align-self: flex-start" onClick="{{openReferral}}">I have a referral code</button>
+</sc-if>
+</div>
+<sc-if value="{{detailsAlert}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="correction" title="{{detailsAlert}}"></x-import>
+</sc-if>
+<x-import component-from-global-scope="AIES.Button" type="primary" size="large" block="{{yes}}" loading="{{busy}}" on-click="{{submitDetails}}">Save and continue</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px; max-width: 440px; width: 100%; align-self: center">
+<x-import component-from-global-scope="AIES.Result" status="success" title="{{doneTitle}}" sub-title="Your account is ready."></x-import>
+<div>
+<dl class="o-creds">
+<div class="o-cred"><dt>Unit number</dt><dd><span class="o-cred-value">AIES-000001</span><x-import component-from-global-scope="AIES.CopyButton" value="AIES-000001" label="Copy unit number" size="small"></x-import></dd></div>
+<div class="o-cred"><dt>Default password</dt><dd><span class="o-cred-value">Aies@4821</span><x-import component-from-global-scope="AIES.CopyButton" value="Aies@4821" label="Copy password" size="small"></x-import></dd></div>
+</dl>
+<p class="o-sub o-creds-note">Write your unit number on every parcel. We’ve also sent your password to your email. You can change it in Settings.</p>
+</div>
+<div class="o-actions">
+<div class="o-first">
+<h2 class="o-h3">Create your first shipment</h2>
+<x-import component-from-global-scope="AIES.List" label="Choose how to ship" items="{{firstOptions}}"></x-import>
+</div>
+<x-import component-from-global-scope="AIES.Button" type="link" on-click="{{goDashboard}}">Skip for now and go to the dashboard</x-import>
+</div>
+</div>
+</sc-if>
+</form>
+<sc-if value="{{chgOpen}}" hint-placeholder-val="{{ false }}">
+<div class="o-modal">
+<x-import component-from-global-scope="AIES.Modal" size="small" title="{{chgTitle}}" footer="{{chgFooter}}" on-close="{{closeChange}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: var(--text-secondary)">{{chgLead}}</p>
+<sc-if value="{{chgPhone}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.PhoneInput" default-country="NG" label="Phone number" required="{{yes}}" placeholder="803 555 0192" default-value="{{chgValue}}" on-change="{{chgSet}}" error="{{chgErr}}" key="chg-p-{{chgKey}}"></x-import>
+</sc-if>
+<sc-if value="{{chgEmail}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Input" label="Email" type="email" required="{{yes}}" placeholder="name@example.com" auto-complete="email" default-value="{{chgValue}}" on-change="{{chgSet}}" error="{{chgErr}}" key="chg-e-{{chgKey}}"></x-import>
+</sc-if>
+</div>
+</x-import>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["export","import"],"default":"export"},"screen":{"editor":"enum","options":["start","code","details","done"],"default":"start"},"tab":{"editor":"enum","options":["email","phone"],"default":"email"},"demo":{"editor":"enum","options":["","invalid","wrongcode","locked","toomanycodes","resent","resend","existing","filled","errors","manual","noresults","referral"],"default":""},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.vals = {};
+const p = props || {};
+if (p.demo === 'filled') Object.assign(this.vals, { first: 'Ada', last: 'Okafor', phone2: '803 555 0123' });
+this.state = { screen: p.screen || 'start', tab: p.tab === 'phone' ? 'phone' : 'email', touched: {}, errors: {}, busy: false,
+  codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, otpKey: 1, sent: 1,
+  country: 'NG', google: true, gq: p.gq || '', gPick: null, gKey: 1, formKey: 1, referral: false, detailsAlert: null };
+if (p.demo === 'filled') this.state.gPick = this.pool('NG')[0];
+if (p.demo === 'errors') { const e = {}; ['first', 'last', 'phone2', 'gq'].forEach((n) => { e[n] = this.rule(n, ''); }); this.state.errors = e; this.state.touched = { first: true, last: true, phone2: true, gq: true }; this.state.detailsAlert = 'Fill in the 4 highlighted fields to continue.'; }
+if (p.demo === 'wrongcode') { this.state.codeTries = 1; this.state.otpError = 'That code is incorrect. You have 4 tries left.'; }
+if (p.demo === 'invalid') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'ada@gmail' : '803 55'; this.state.errors = { [isE ? 'email' : 'phone']: isE ? 'Enter a valid email address' : 'Enter a valid phone number' }; this.state.touched = { [isE ? 'email' : 'phone']: true }; }
+if (p.demo === 'locked') { this.state.codeTries = 5; this.state.otpLocked = true; this.state.codeAlert = { type: 'warning', title: 'Too many attempts', desc: 'For your security, wait 10 minutes before you try again or request a new code.' }; }
+if (p.demo === 'toomanycodes') { this.state.sent = 6; this.state.otpLocked = true; this.state.codeAlert = { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' }; }
+if (p.demo === 'resent') { this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' }; }
+if (p.demo === 'resend') { this.state.left = 0; }
+if (p.demo === 'change' || p.demo === 'changeerr') { this.state.chgOpen = this.state.tab; this.state.chgKey = 1; this.chg = this.state.tab === 'email' ? 'ada@gmail' : '803 55'; if (p.demo === 'changeerr') this.state.chgErr = this.state.tab === 'email' ? 'Enter a valid email address' : 'Enter a valid phone number'; else this.chg = this.state.tab === 'email' ? 'ada.okafor@gmail.com' : '803 555 0123'; }
+if (p.demo === 'switch') { this.state.chgOpen = this.state.tab === 'email' ? 'phone' : 'email'; this.state.chgKey = 1; this.chg = ''; }
+if (p.demo === 'existing') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'samuel@aies.com' : '803 555 0192'; this.state.startAlert = isE ? 'This email already has an account.' : 'This phone number already has an account.'; }
+if (p.demo === 'manual' || p.demo === 'edit') { this.state.gPick = this.pool('NG')[0]; this.state.gOpen = true; }
+if (p.demo === 'noresults') { this.state.gq = 'Plot 77 Zzz'; }
+if (p.demo === 'referral') { Object.assign(this.vals, { first: 'Ada', last: 'Okafor', phone2: '803 555 0123', referral: 'AIES12' }); this.state.gPick = this.pool('NG')[0]; this.state.referral = true; this.state.errors = { referral: 'This referral code isn’t valid. Check it or leave it empty.' }; this.state.touched = { referral: true }; }
+}
+componentDidMount() { this.timer = setInterval(() => { if (this.state.screen === 'code' && this.state.left > 0) this.setState({ left: this.state.left - 1 }); }, 1000); }
+componentWillUnmount() { clearInterval(this.timer); }
+pool(cc) {
+  const GP = {
+    NG: [['12 Adeola Odeku Street', 'Victoria Island, Lagos', 'Victoria Island', 'Lagos', '101241'], ['15 Admiralty Way', 'Lekki Phase 1, Lagos', 'Lekki', 'Lagos', '106104'], ['3 Gana Street', 'Maitama, Abuja', 'Maitama', 'FCT', '900271'], ['21 Aba Road', 'Port Harcourt, Rivers', 'Port Harcourt', 'Rivers', '500272'], ['8 Ring Road', 'Ibadan, Oyo', 'Ibadan', 'Oyo', '200221']],
+    US: [['2 Market Street', 'Wilmington, DE', 'Wilmington', 'Delaware', '19801'], ['350 5th Avenue', 'New York, NY', 'New York', 'New York', '10118'], ['1600 Main Street', 'Houston, TX', 'Houston', 'Texas', '77002']]
+  };
+  const name = cc === 'US' ? 'United States' : 'Nigeria';
+  return (GP[cc] || []).map((a) => ({ main: a[0], sec: a[1] + ', ' + name, house: (a[0].match(/^[\d-]+/) || [''])[0], street: a[0].replace(/^[\d-]+\s*/, ''), city: a[2], state: a[3], zip: a[4] }));
+}
+digits(v) { return String(v || '').replace(/\D/g, '').replace(/^0/, ''); }
+rule(name, v) {
+  v = (v || '').trim();
+  switch (name) {
+    case 'phone': case 'phone2': { const d = this.digits(v); if (!d) return 'Enter your phone number'; return d.length >= 7 && d.length <= 11 ? null : 'Enter a valid phone number'; }
+    case 'email': if (!v) return 'Enter your email address'; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? null : 'Enter a valid email address';
+    case 'email2': return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? null : 'Enter a valid email address, or leave it empty';
+    case 'first': return v ? null : 'Enter your first name';
+    case 'last': return v ? null : 'Enter your last name';
+    case 'gq': return v ? null : 'Search for your address and pick it from the list, or turn off Google search';
+    case 'house': return v ? null : 'Enter the house number';
+    case 'street': return v ? null : 'Enter the street';
+    case 'city': return v ? null : 'Enter the city';
+    case 'state': return v ? null : 'Select a state';
+    case 'zip': return v ? null : 'Enter the ZIP or postal code';
+    case 'referral': return !v || /^AIES-[A-Z0-9]{4,}$/i.test(v) ? null : 'This referral code isn’t valid. Check it or leave it empty.';
+  }
+  return null;
+}
+setVal(name, v, touch) {
+  this.vals[name] = v;
+  const touched = Object.assign({}, this.state.touched); if (touch) touched[name] = true;
+  const errors = Object.assign({}, this.state.errors);
+  if (touched[name]) errors[name] = this.rule(name, v);
+  this.setState({ touched: touched, errors: errors });
+}
+field(name) {
+  return {
+    error: this.state.errors[name] || null,
+    blur: (e) => this.setVal(name, e.target.value, true),
+    change: (e) => { this.vals[name] = e.target.value; if (this.state.touched[name]) this.setVal(name, e.target.value, false); },
+    pick: (v) => this.setVal(name, v, true)
+  };
+}
+checkAll(names) {
+  const errors = Object.assign({}, this.state.errors), touched = Object.assign({}, this.state.touched);
+  let bad = 0;
+  names.forEach((n) => { touched[n] = true; errors[n] = this.rule(n, this.vals[n]); if (errors[n]) bad++; });
+  this.setState({ errors: errors, touched: touched });
+  return bad;
+}
+later(fn) { this.setState({ busy: true }); setTimeout(() => { this.setState({ busy: false }); fn(); }, 900); }
+contact() { return this.state.tab === 'phone' ? this.digits(this.vals.phone) : (this.vals.email || '').trim().toLowerCase(); }
+known() { const c = this.contact(); return c === '8035550192' || c === 'samuel@aies.com'; }
+destination() { return this.state.tab === 'phone' ? '+234 ' + (this.vals.phone || '803 555 0192') : (this.vals.email || 'name@example.com'); }
+go(screen, extra) { this.setState(Object.assign({ screen: screen, errors: {}, touched: {}, detailsAlert: null }, extra || {})); try { window.scrollTo(0, 0); } catch (e) {} }
+renderVals() {
+  const s = this.state, h = React.createElement, A = window.AIES;
+  const isPhone = s.tab === 'phone';
+  const f = {}; ['phone', 'email', 'first', 'last', 'email2', 'phone2', 'gq', 'house', 'street', 'city', 'state', 'zip', 'referral'].forEach((n) => { f[n] = this.field(n); });
+  const set = (o) => this.setState(o);
+  const left = s.left;
+  const NG_STATES = ['Abia', 'Akwa Ibom', 'Anambra', 'Delta', 'Edo', 'Enugu', 'FCT', 'Kaduna', 'Kano', 'Kwara', 'Lagos', 'Ogun', 'Ondo', 'Osun', 'Oyo', 'Plateau', 'Rivers'];
+  const US_STATES = ['California', 'Delaware', 'Florida', 'Georgia', 'Maryland', 'New Jersey', 'New York', 'North Carolina', 'Texas'];
+  const g = (() => {
+    const cc = s.country, POOL = this.pool(cc);
+    const on = true, pick = s.gPick, fieldsOpen = !!s.gOpen || ['house', 'street', 'city', 'state', 'zip'].some((k) => s.errors[k]), q = (s.gq || '').trim().toLowerCase();
+    const words = q.split(/\s+/).filter(Boolean);
+    const res = q.length >= 2 && !pick ? POOL.filter((a) => words.every((w) => (a.main + ' ' + a.sec).toLowerCase().indexOf(w) >= 0)) : [];
+    const empty = { house: '', street: '', city: '', state: '', zip: '' };
+    return {
+      open: !!pick && fieldsOpen, editLabel: fieldsOpen ? 'Hide address details' : 'Edit address details',
+      toggleOpen: () => set({ gOpen: !s.gOpen }),
+      key: s.gKey, hint: POOL.length ? 'Start typing the street or area, e.g. ' + POOL[0].main : 'Start typing the street or city',
+      picked: !!pick, pickText: pick ? pick.main + ', ' + pick.sec : (s.gq || ''),
+      showFields: !!pick && fieldsOpen,
+      f: pick ? { house: this.vals.house || '', street: this.vals.street || '', city: this.vals.city || '', state: this.vals.state || '', zip: this.vals.zip || '' } : empty,
+      onType: (e) => { const v = e && e.target ? e.target.value : e; this.vals.gq = ''; const ne = Object.assign({}, s.errors); delete ne.gq; set({ gq: v, errors: ne, gPick: null }); },
+      hasResults: res.length > 0, noResults: on && !pick && q.length >= 2 && !res.length,
+      results: res.map((a, i) => ({ key: String(i), icon: 'Environment', title: a.main, description: a.sec, onClick: () => {
+        ['house', 'street', 'city', 'state', 'zip'].forEach((k) => { this.vals[k] = a[k]; });
+        this.vals.gq = a.main;
+        const ne = Object.assign({}, s.errors); ['gq', 'house', 'street', 'city', 'state', 'zip'].forEach((k) => delete ne[k]);
+        set({ gPick: a, gq: '', gKey: s.gKey + 1, gOpen: false, errors: ne }); } }))
+    };
+  })();
+  const firstName = (this.vals.first || '').trim();
+  return {
+    theme: this.props.theme ?? 'export', yes: true, six: 5, prevent: (e) => e.preventDefault(),
+    isStart: s.screen === 'start', isCode: s.screen === 'code', isDetails: s.screen === 'details', isDone: s.screen === 'done',
+    formWidth: s.screen === 'details' ? '560px' : '440px',
+    panelHeading: s.screen === 'done' ? 'Welcome to African Import Export Solutions' : 'Create your AIES account',
+    panelSub: 'Ship to and from Nigeria, track every box and pay in one place.',
+    tabs: [{ key: 'email', label: 'Email' }, { key: 'phone', label: 'Phone number' }], tab: s.tab, isPhone: isPhone, isEmail: !isPhone,
+    setTab: (k) => this.setState({ tab: k, errors: {}, touched: {}, startAlert: null }),
+    startAlert: s.startAlert || null, goLogin: () => { if (window.aiesNav) window.aiesNav('login'); },
+    loginAction: h(A.Button, { size: 'small', onClick: () => { if (window.aiesNav) window.aiesNav('login'); } }, 'Log in'),
+    prefillPhone: this.vals.phone || '', prefillEmail: this.vals.email || '',
+    f: f, v: this.vals, busy: s.busy,
+    submitStart: () => {
+      if (this.checkAll([isPhone ? 'phone' : 'email'])) return;
+      if (this.known()) { this.setState({ startAlert: isPhone ? 'This phone number already has an account.' : 'This email already has an account.' }); return; }
+      this.setState({ startAlert: null });
+      this.later(() => this.go('code', { codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, otpKey: s.otpKey + 1 }));
+    },
+    codeSentTo: 'We sent a 5-digit code to',
+    destination: this.destination(), codeAlert: s.codeAlert, otpKey: s.otpKey,
+    otpError: s.otpError, otpLocked: s.otpLocked || s.loggedIn, showCodeHelp: !s.otpLocked && !s.loggedIn,
+    codeEntered: (code) => { this.code = code; this.setState({ otpError: null }); },
+    submitCode: () => {
+      const code = this.code || '';
+      if (code.length < 5) { this.setState({ otpError: 'Enter the 5-digit code we sent you.' }); return; }
+      this.later(() => {
+        if (code === '12345') {
+          if (this.known()) { this.setState({ loggedIn: true, otpError: null, codeAlert: { type: 'success', title: 'Welcome back, Samuel', desc: 'You’re logged in. Taking you to your dashboard…' } }); return; }
+          this.go('details', { formKey: s.formKey + 1 }); return;
+        }
+        const tries = this.state.codeTries + 1;
+        if (tries >= 5) this.setState({ codeTries: tries, otpLocked: true, otpError: null, codeAlert: { type: 'warning', title: 'Too many attempts', desc: 'For your security, wait 10 minutes before you try again or request a new code.' } });
+        else this.setState({ codeTries: tries, otpError: 'That code is incorrect. You have ' + (5 - tries) + (5 - tries === 1 ? ' try' : ' tries') + ' left.' });
+      });
+    },
+    waiting: left > 0, canResend: left === 0, countdown: '0:' + String(left).padStart(2, '0'),
+    resend: () => {
+      const sent = this.state.sent + 1;
+      if (sent > 5) { this.setState({ otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
+      this.setState({ sent: sent, left: 60, otpError: null, codeAlert: { type: 'info', title: 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' } });
+    },
+    changeLabel: isPhone ? 'Change phone number' : 'Change email',
+    switchLabel: isPhone ? 'Change to email' : 'Change to phone number',
+    openChange: () => { this.chg = isPhone ? (this.vals.phone || '') : (this.vals.email || ''); set({ chgOpen: s.tab, chgErr: null, chgKey: (s.chgKey || 0) + 1 }); },
+    openSwitch: () => { this.chg = ''; set({ chgOpen: isPhone ? 'email' : 'phone', chgErr: null, chgKey: (s.chgKey || 0) + 1 }); },
+    chgOpen: !!s.chgOpen, chgPhone: s.chgOpen === 'phone', chgEmail: s.chgOpen === 'email', chgKey: s.chgKey || 0, chgErr: s.chgErr || null,
+    chgValue: this.chg || '',
+    chgTitle: s.chgOpen === s.tab ? (s.chgOpen === 'phone' ? 'Change your phone number' : 'Change your email') : (s.chgOpen === 'phone' ? 'Use your phone number instead' : 'Use your email instead'),
+    chgLead: s.chgOpen === 'phone' ? 'We’ll text a new 5-digit code to this number.' : 'We’ll email a new 5-digit code to this address.',
+    chgSet: (e) => { this.chg = e && e.target ? e.target.value : e; if (s.chgErr) set({ chgErr: this.rule(s.chgOpen, this.chg) }); },
+    closeChange: () => set({ chgOpen: null, chgErr: null }),
+    chgFooter: h('div', { className: 'o-chg-foot' },
+      h(A.Button, { onClick: () => set({ chgOpen: null, chgErr: null }) }, 'Cancel'),
+      h(A.Button, { type: 'primary', onClick: () => {
+        const kind = s.chgOpen, v = this.chg || '', taken = ['8035550192', 'samuel@aies.com'].indexOf(String(v).replace(/\D/g, '').length >= 10 && kind === 'phone' ? String(v).replace(/\D/g, '').slice(-10) : String(v).trim().toLowerCase()) >= 0, err = this.rule(kind, v) || (taken ? (kind === 'phone' ? 'This phone number already has an account' : 'This email already has an account') : null);
+        if (err) { set({ chgErr: err }); return; }
+        this.vals[kind] = v;
+        const sent = s.sent + 1;
+        if (sent > 5) { set({ chgOpen: null, tab: kind, otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
+        set({ chgOpen: null, chgErr: null, tab: kind, sent: sent, left: 60, otpError: null, codeTries: 0, otpKey: s.otpKey + 1, codeAlert: { type: 'info', title: 'New code sent', desc: 'Check ' + (kind === 'phone' ? '+234 ' + v : v) + '. The old code no longer works.' } });
+      } }, 'Send code')),
+    back: () => this.go('start'),
+    detailsAlert: (() => { if (!s.detailsAlert) return null; const n = Object.keys(s.errors).filter((k) => s.errors[k]).length; return n === 0 ? null : n === 1 ? 'Fill in the highlighted field to continue.' : 'Fill in the ' + n + ' highlighted fields to continue.'; })(),
+    askEmail: isPhone, askPhone: !isPhone, formKey: s.formKey,
+    country: s.country, states: s.country === 'US' ? US_STATES : (s.country === 'NG' ? NG_STATES : []),
+    setCountry: (cc) => { ['house', 'street', 'city', 'state', 'zip'].forEach((k) => { this.vals[k] = ''; }); set({ country: cc, gPick: null, gq: '', gKey: s.gKey + 1 }); },
+    g: g,
+    sources: ['Sales person', 'Facebook', 'Instagram', 'Google', 'Ads', 'A friend', 'Other'],
+    showReferral: s.referral, hideReferral: !s.referral, openReferral: () => set({ referral: true }),
+    submitDetails: () => {
+      const names = ['first', 'last', isPhone ? 'email2' : 'phone2'];
+      if (!s.gPick) names.push('gq'); else names.push('house', 'street', 'city', 'state', 'zip');
+      if (s.referral) names.push('referral');
+      const bad = this.checkAll(names);
+      if (bad) { this.setState({ detailsAlert: bad === 1 ? 'Fill in the highlighted field to continue.' : 'Fill in the ' + bad + ' highlighted fields to continue.' }); return; }
+      this.later(() => this.go('done'));
+    },
+    doneTitle: firstName ? 'You’re all set, ' + firstName : 'You’re all set',
+    firstOptions: [
+      { key: 'export', icon: 'Inbox', title: 'Ship from Nigeria', description: 'Send items from Nigeria to another country.', onClick: () => { if (window.aiesNav) window.aiesNav('create', 'export'); } },
+      { key: 'import', icon: 'Inbox', title: 'Ship to Nigeria', description: 'Get items from abroad delivered to Nigeria.', onClick: () => { if (window.aiesNav) window.aiesNav('create', 'import'); } }],
+    goDashboard: () => { if (window.aiesNav) window.aiesNav('dashboard'); }
+  };
+}
+}
+</script>
+</body>
+</html>

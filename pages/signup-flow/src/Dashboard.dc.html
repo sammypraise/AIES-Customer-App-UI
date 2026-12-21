@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/aies/tokens.css">
+<link rel="stylesheet" href="ds/aies/components/bundle.css">
+<script src="ds/aies/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Baloo+2:wght@700;800&amp;display=swap">
+<style>
+body{margin:0}
+.d-shell{display:flex;min-height:100vh}
+.d-sider{flex:0 0 248px;position:sticky;top:0;align-self:flex-start;height:100vh}
+.d-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.d-content{flex:1;width:100%;max-width:1280px;box-sizing:border-box;padding:24px 32px 48px;display:flex;flex-direction:column;gap:24px;margin:0 auto}
+.d-pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.d-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.s-id{display:flex;flex-direction:column}.s-id strong{font-weight:600}.s-idpart{white-space:nowrap}@media (max-width:1099px){.s-idpart{white-space:normal}}.s-sub{color:var(--text-secondary);font-size:12px;line-height:20px}.s-mono{font-variant-numeric:tabular-nums;white-space:nowrap}.s-copyline{display:inline}.s-copyline .ai-copy-btn{display:inline-flex;vertical-align:middle;margin-left:4px}.s-dest{display:inline-flex;align-items:center;gap:8px}.s-pay{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.s-due{color:var(--warning)}
+@media (max-width:1319px){.s-col-carrier,.s-col-dest{display:none}}
+.d-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.d-row-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.d-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.d-minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border-subtle)}
+.d-cards{display:none;flex-direction:column;gap:12px}
+.d-bottom{display:none}
+.d-m-only{display:none}
+.d-attn-toggle{display:none}
+.d-fab{position:fixed;right:24px;bottom:24px;z-index:5}
+.d-drawer{position:fixed;inset:0;z-index:30;display:flex;background:var(--mask)}
+.d-drawer .ai-sider{width:288px;height:100vh;overflow:auto}
+@media (max-width:1199px){.d-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.d-row{grid-template-columns:repeat(2,minmax(0,1fr))}.d-row .ai-promo-promo{grid-column:1/-1}.d-minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:959px){.d-actions{display:none}.d-sider{display:none}.d-bottom{display:block;position:sticky;bottom:0;z-index:10}.d-content{padding:20px 24px 32px;gap:20px}.d-fab{bottom:80px;right:16px}}
+@media (max-width:767px){.d-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.d-m-only{display:block}.d-m-ship{order:1}.d-perf{order:2}.d-m-arrive{order:3}.d-ships{order:4}.d-row{order:5}.d-row .d-card-ship,.d-row .d-card-arrive,.d-row-2{display:none}.d-m-ship .ai-promo-stacked{padding:16px;gap:12px}.d-kyc .ai-alert{padding:8px 12px}.d-kyc .ai-progress-track{display:none}.d-kyc .ai-alert-content .ai-progress{margin-top:0}.d-stats{grid-template-columns:minmax(0,1fr);gap:12px}.d-content{padding:16px 16px 32px;gap:16px}.d-row,.d-row-2{grid-template-columns:minmax(0,1fr)}.d-table{display:none}.d-cards{display:flex}.d-minis{display:flex;overflow-x:auto;gap:24px;scrollbar-width:none}.d-minis .ai-ministat{flex:none}.d-actions{width:100%}.d-actions > *{flex:1}}
+/* Year recap banner (temporary, 11 Dec) */
+.rb-wrap{container-type:inline-size}
+.rb{position:relative;overflow:hidden;border-radius:16px;background:#0b4f2c;color:#fff;padding:18px 68px 18px 28px;display:flex;align-items:center;gap:24px;font-family:var(--font-sans)}
+.rb-deco{position:absolute;inset:0;pointer-events:none}
+.rb-deco>*{position:absolute;display:block}
+.rb-disc{right:-60px;top:-70px;width:190px;height:190px;border-radius:50%;background:#f08829}
+.rb-ring{left:54%;bottom:-74px;width:110px;height:110px;border-radius:50%;border:18px solid #1cbd5d;box-sizing:border-box}
+.rb-star{left:50%;top:10px;width:22px;height:22px;animation:rc-spin 12s linear infinite}
+.rb-cf{width:8px;height:14px;border-radius:2px}
+.rb-text{flex:1 1 auto;min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:4px}
+.rb-h{margin:0;font:800 24px/30px 'Bricolage Grotesque',var(--font-sans);letter-spacing:-.02em}
+.rb-p{margin:0;font-size:14px;line-height:22px;color:#e8f5ee}
+.rb-act{flex:none;position:relative;z-index:1}
+.rb-chips{flex:none;list-style:none;margin:0;padding:0;position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.rb-st{display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border:2px solid #1d1d1b;border-radius:12px;box-shadow:3px 3px 0 #1d1d1b;font:700 14px/20px 'Baloo 2',var(--font-sans);white-space:nowrap;color:#1d1d1b;transform:rotate(var(--r));animation:rc-tilt .5s both}
+.rb-st b{font:800 20px/22px 'Baloo 2',var(--font-sans)}
+.rb-y{background:#ffd84d;--r:-4deg}.rb-w{background:#fff;--r:3deg;animation-delay:.15s}.rb-o{background:#ffb066;--r:-2deg;animation-delay:.3s}
+.rb-x{position:absolute;top:50%;right:16px;transform:translateY(-50%);z-index:2;width:36px;height:36px;border:0;border-radius:8px;background:#1d1d1b;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.rb-x:hover{background:#000}.rb-x:focus-visible{outline:2px solid #ffd84d;outline-offset:2px}
+@keyframes rc-spin{to{transform:rotate(360deg)}}
+@keyframes rc-tilt{0%{opacity:0;transform:rotate(var(--r)) scale(.4)}70%{transform:rotate(var(--r)) scale(1.08)}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
+@container (max-width:1000px){.rb-chips,.rb-ring,.rb-star,.rb-cf{display:none}}
+.rb-mini,.rb-sub,.rb-tap{display:none}
+@container (max-width:640px){
+.rb{display:flex;align-items:center;gap:12px;padding:14px 52px 14px 14px;border-radius:12px}
+.rb-k,.rb-p,.rb-chips,.rb-act,.rb-disc,.rb-ring,.rb-star,.rb-cf{display:none}
+.rb-text{gap:2px}
+.rb-h{font-size:17px;line-height:22px}
+.rb-sub{display:block;margin:0;font-size:13px;line-height:20px;color:#ffd84d;font-weight:600}
+.rb-mini{display:flex;flex:none;align-items:center;justify-content:center;width:52px;height:44px;border:2px solid #1d1d1b;border-radius:10px;background:#ffd84d;color:#1d1d1b;box-shadow:3px 3px 0 #1d1d1b;font:800 15px/1 'Baloo 2',var(--font-sans);transform:rotate(-5deg);position:relative;z-index:1}
+.rb-tap{display:block;position:absolute;inset:0;z-index:1;border:0;background:none;cursor:pointer;padding:0;border-radius:12px}
+.rb-tap:focus-visible{outline:2px solid #ffd84d;outline-offset:2px}
+.rb-x{width:44px;height:44px;top:50%;right:4px;transform:translateY(-50%);background:transparent}
+.rb-x:hover{background:rgba(255,255,255,.12)}
+}
+@media (prefers-reduced-motion:reduce){.rb *{animation:none!important}}
+.d-recap-hidden{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:8px;background:var(--bg-container,#fff);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.d-kyc-why .ai-popover-btn{color:var(--primary);font-weight:500}.d-kyc-why .ai-popover-panel{width:300px;max-width:min(300px,80vw)}.d-kyc-why li{display:flex;gap:8px;align-items:flex-start}@media (max-width:767px){.d-kyc-why .ai-popover.is-right .ai-popover-panel{left:0;right:auto}}.d-kyc-why li .ai-icon{flex:none;margin-top:4px;color:var(--success)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" class="d-shell" style="background: var(--bg-layout); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 22px">
+<div class="d-sider">
+<x-import component-from-global-scope="AIES.AppSider" active="dashboard" mode="{{theme}}" dots="{{helpDot}}" logo-src="../assets/aies-logo.png" on-mode-change="{{setTheme}}" on-navigate="{{nav}}"></x-import>
+</div>
+<div class="d-main">
+<x-import component-from-global-scope="AIES.AppHeader" name="{{user.name}}" unit-number="{{user.unit}}" logo-src="../assets/aies-logo.png" mark-src="../assets/aies-mark.png" on-menu="{{openMenu}}" on-switch-account="{{switchAccount}}"></x-import>
+<x-import component-from-global-scope="AIES.AnnouncementBar" messages="{{announcements}}"></x-import>
+
+<main class="d-content">
+<div class="d-pagehead">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 class="d-title" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">Dashboard</h1>
+<p style="margin: 0; color: var(--text-secondary)">{{modeLine}}</p>
+</div>
+<div class="d-actions">
+<x-import component-from-global-scope="AIES.Button" type="primary" icon="Plus" on-click="{{goCreate}}">Create shipment</x-import>
+</div>
+</div>
+
+<section aria-labelledby="attn" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="attn" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">Needs your attention</h2>
+<sc-if value="{{planNone}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.PromoBanner" tone="brand" icon="Rocket" title="You don’t have an active subscription" description="Choose a plan to get your own warehouse space and lower shipping rates." cta="Choose a plan" cta-type="primary"></x-import>
+</sc-if>
+<sc-if value="{{planExpiring}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="warning" title="Your Professional business plan ends in 5 days" description="Renew before 4 December to keep your business discounts and warehouse space." action="{{renewAction}}"></x-import>
+</sc-if>
+<sc-if value="{{planExpired}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.Alert" type="warning" title="Your Professional plan has expired" description="Renew to keep your discounts and storage." action="{{planAction}}">
+<x-import component-from-global-scope="AIES.Progress" percent="{{hundred}}" status="exception" info="558% used" label="Warehouse space used"></x-import>
+</x-import>
+</sc-if>
+<sc-if value="{{showKyc}}" hint-placeholder-val="{{ true }}">
+<div class="d-kyc">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="Complete your KYC" action="{{kycAction}}">
+<x-import component-from-global-scope="AIES.Progress" percent="{{zero}}" info="Not started · 0%" label="KYC progress"></x-import>
+</x-import>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{showRecap}}" hint-placeholder-val="{{ false }}">
+<div class="rb-wrap d-recap">
+<section class="rb" aria-labelledby="rb-title">
+<div class="rb-deco" aria-hidden="true">
+<i class="rb-disc"></i>
+<i class="rb-ring"></i>
+<svg class="rb-star" viewBox="0 0 56 56"><path d="M28 0l6 20 20 2-16 12 6 22-16-13-16 13 6-22L2 22l20-2z" fill="#fff"></path></svg>
+<i class="rb-cf" style="left: 46%; bottom: 8px; background: #ffd84d; transform: rotate(25deg)"></i>
+<i class="rb-cf rb-cf2" style="left: 58%; top: 22px; background: #ffd3e4; transform: rotate(-30deg)"></i>
+<i class="rb-cf" style="left: 64%; bottom: 20px; background: #f08829; transform: rotate(60deg)"></i>
+</div>
+<span class="rb-mini" aria-hidden="true">2026</span>
+<div class="rb-text">
+<h2 id="rb-title" class="rb-h">{{rb.title}}</h2>
+<p class="rb-p">{{rb.desc}}</p>
+<p class="rb-sub" aria-hidden="true">See your year in 10 cards →</p>
+</div>
+<ul class="rb-chips" aria-label="A peek at your year">
+<sc-for list="{{rb.chips}}" as="c" hint-placeholder-count="3"><li class="{{c.cls}}"><b>{{c.n}}</b>{{c.t}}</li></sc-for>
+</ul>
+<div class="rb-act"><x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowRight" icon-position="end" on-click="{{rb.open}}">See your 2026</x-import></div>
+<button type="button" class="rb-tap" aria-label="See your 2026" onClick="{{rb.open}}"></button>
+<button type="button" class="rb-x" aria-label="Hide the year recap banner" onClick="{{rb.hide}}"><x-import component-from-global-scope="AIES.Icon" name="Close" size="{{rb.iconSize}}"></x-import></button>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{recapHidden}}" hint-placeholder-val="{{ false }}">
+<div class="d-recap-hidden" role="status"><span>Hidden. You can still open Your 2026 from your account menu until 31 January.</span><x-import component-from-global-scope="AIES.Button" type="link" size="small" on-click="{{undoRecap}}">Undo</x-import></div>
+</sc-if>
+
+<sc-if value="{{showGetStarted}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Card" title="Get started" extra="{{gsToggle}}">
+<sc-if value="{{gsOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: -8px 0 0; color: var(--text-secondary)">Three ways to use AIES. Pick the one you need.</p>
+<x-import component-from-global-scope="AIES.Steps" divided="{{yes}}" items="{{gsSteps}}"></x-import>
+<div style="border-top: 1px solid var(--border-subtle); padding-top: 12px">
+<x-import component-from-global-scope="AIES.Button" type="text" size="small" on-click="{{askDismissGs}}">Don’t show this again</x-import>
+</div>
+</div>
+</sc-if>
+</x-import>
+</sc-if>
+<sc-if value="{{gsRestorable}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: flex-start; padding: 8px 12px; border: 1px dashed var(--border); border-radius: var(--radius-md)">
+<x-import component-from-global-scope="AIES.Button" type="text" size="small" icon="Eye" on-click="{{restoreGs}}">Show Get started again (prototype only)</x-import>
+</div>
+</sc-if>
+
+<div class="d-perf">
+<x-import component-from-global-scope="AIES.Card" title="Performance summary" extra="{{periodPicker}}">
+<div class="d-stats">
+<x-import component-from-global-scope="AIES.StatCard" label="Total shipments" value="{{stats.shipments}}" delta="{{stats.shipmentsDelta}}" previous="{{stats.shipmentsPrev}}" icon="Car"></x-import>
+<x-import component-from-global-scope="AIES.StatCard" label="Shipment value" value="{{stats.value}}" delta="{{stats.valueDelta}}" previous="{{stats.valuePrev}}" icon="Wallet"></x-import>
+<x-import component-from-global-scope="AIES.StatCard" label="Total expenditure" value="{{stats.spend}}" delta="{{stats.spendDelta}}" icon="Gold"></x-import>
+<x-import component-from-global-scope="AIES.StatCard" label="Deliveries" value="{{stats.deliveries}}" delta="{{stats.deliveriesDelta}}" icon="Inbox"></x-import>
+</div>
+</x-import>
+</div>
+
+<div class="d-m-only d-m-ship">
+<x-import component-from-global-scope="AIES.PromoBanner" layout="stacked" tone="plain" icon="{{ship.icon}}" title="{{ship.title}}" description="{{mShipDesc}}" extra="{{howItWorks}}" actions="{{ship.actions}}"></x-import>
+</div>
+
+<div class="{{rowClass}}">
+<div class="d-card-ship">
+<x-import component-from-global-scope="AIES.PromoBanner" layout="stacked" tone="plain" icon="{{ship.icon}}" title="{{ship.title}}" description="{{ship.desc}}" extra="{{howItWorks}}" actions="{{ship.actions}}"></x-import>
+</div>
+<div class="d-card-arrive">
+<x-import component-from-global-scope="AIES.PromoBanner" layout="stacked" tone="plain" icon="Inbox" title="Has my item arrived?" description="Check if your suppliers have delivered your items to our warehouse." actions="{{arrivedAction}}"></x-import>
+</div>
+<sc-if value="{{isBusiness}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="AIES.PromoBanner" layout="stacked" tone="promo" icon="ShoppingCart" watermark="ShoppingCart" title="Shop from your favourite stores worldwide" description="Ship to our warehouse and have your packages delivered to your doorstep." cta="View warehouse address"></x-import>
+</sc-if>
+</div>
+
+<div class="d-ships">
+<x-import component-from-global-scope="AIES.Card" title="Recent shipments" extra="{{viewAll}}">
+<sc-if value="{{hasShipments}}" hint-placeholder-val="{{ true }}">
+<div class="d-table">
+<x-import component-from-global-scope="AIES.Table" columns="{{columns}}" rows="{{rows}}"></x-import>
+</div>
+<div class="d-cards">
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="3">
+<x-import component-from-global-scope="AIES.ShipmentCard" number="{{row.id}}" status="{{row.status}}" destination="{{row.dest.name}}" country="{{row.dest.cc}}" recipient="{{row.receiver}}" address-updated="{{row.addressUpdated}}" payment="{{row.payment}}" amount="{{row.amount}}" carrier="{{row.carrierName}}" carrier-options="{{row.carrierOptions}}" tracking="{{row.tracking}}" invoice="{{row.invoice}}" action="{{row.action}}"></x-import>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{noShipments}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Empty" title="No shipments yet" description="Shipments you create will appear here, with their status and tracking." action="{{createAction}}"></x-import>
+</sc-if>
+</x-import>
+</div>
+
+<div class="d-m-only d-m-arrive">
+<x-import component-from-global-scope="AIES.List" items="{{arriveList}}" label="Warehouse arrivals"></x-import>
+</div>
+</main>
+
+<div class="d-bottom">
+<x-import component-from-global-scope="AIES.BottomNav" active="home" on-navigate="{{nav}}"></x-import>
+</div>
+</div>
+<div class="d-fab">
+<x-import component-from-global-scope="AIES.HelpButton"></x-import>
+</div>
+<sc-if value="{{arrivalOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column">
+<x-import component-from-global-scope="AIES.Modal" title="Has my item arrived?" on-close="{{closeArrival}}">
+<div onKeyDown="{{arrivalKey}}" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0">Enter the tracking number the store or supplier gave you. We will tell you if it has reached our warehouse.</p>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0">
+<x-import component-from-global-scope="AIES.Input" label="Tracking number from the store or supplier" required="{{yes}}" required-message="Enter the tracking number" placeholder="For example YT88021345CN" auto-complete="off" value="{{tracking}}" on-change="{{setTracking}}"></x-import>
+</div>
+<div style="padding-top: 26px">
+<x-import component-from-global-scope="AIES.Button" type="primary" loading="{{arrival.loading}}" on-click="{{checkArrival}}">Check</x-import>
+</div>
+</div>
+<div>
+<x-import component-from-global-scope="AIES.Button" type="link" on-click="{{useSample}}">Use a sample number (prototype)</x-import>
+</div>
+</div>
+<sc-if value="{{arrival.empty}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="correction" title="Enter the tracking number first."></x-import>
+</sc-if>
+<sc-if value="{{arrival.missing}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="info" title="Not at our warehouse yet" description="{{arrival.missingText}}" action="{{chatAction}}"></x-import>
+</sc-if>
+<sc-if value="{{arrival.found}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="AIES.Alert" type="success" title="Yes, your item has arrived">
+<dl style="margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px">
+<dt style="color: var(--text-secondary)">Item</dt><dd style="margin: 0; color: var(--text); font-weight: 500; text-align: right">Wireless earbuds (2 pieces)</dd>
+<dt style="color: var(--text-secondary)">Warehouse</dt><dd style="margin: 0; color: var(--text); font-weight: 500; text-align: right">China · Guangzhou warehouse</dd>
+<dt style="color: var(--text-secondary)">Date arrived</dt><dd style="margin: 0; color: var(--text); font-weight: 500; text-align: right">17 Nov 2026, 10:42 AM</dd>
+</dl>
+<div style="margin-top: 8px">
+<x-import component-from-global-scope="AIES.Button" type="link" href="#deliveries" icon="ArrowRight" icon-position="end">See it in Warehouse Deliveries</x-import>
+</div>
+</x-import>
+</sc-if>
+</div>
+</x-import>
+</div>
+</sc-if>
+<sc-if value="{{gsConfirm}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column">
+<x-import component-from-global-scope="AIES.Modal" title="Stop showing Get started?" footer="{{gsConfirmFooter}}" on-close="{{cancelDismissGs}}" style="flex: 1">
+<p style="margin: 0">The Get started card will not show on your home page again. You can still ship, get a quote and find your warehouse addresses from the menu.</p>
+</x-import>
+</div>
+</sc-if>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="d-drawer">
+<x-import component-from-global-scope="AIES.AppSider" active="dashboard" mode="{{theme}}" dots="{{helpDot}}" logo-src="../assets/aies-logo.png" on-mode-change="{{setTheme}}" on-navigate="{{nav}}" on-close="{{closeMenu}}"></x-import>
+<button type="button" aria-label="Close menu" onClick="{{closeMenu}}" style="flex: 1; border: 0; background: transparent; cursor: pointer"></button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["export","import"],"default":"export"},"kyc":{"editor":"enum","options":["none","verified"],"default":"none"},"account":{"editor":"enum","options":["business","new"],"default":"business"},"plan":{"editor":"enum","options":["auto","expired","expiring","none","active"],"default":"auto"},"menuOpen":{"editor":"boolean","default":false},"recap":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { theme: null, consolidate: true, menu: null, gsOpen: true, gsGone: false, gsConfirm: false, account: null, arrivalOpen: false, tracking: '', arrival: null, shipMore: false }; }
+renderVals() {
+  const h = React.createElement, A = window.AIES;
+  const s = this.state;
+  const theme = s.theme || this.props.theme || 'export';
+  const business = (s.account || this.props.account || 'business') === 'business';
+  let plan = this.props.plan || 'auto';
+  if (plan === 'auto') plan = business ? 'expired' : 'none';
+  const hasPlanPrimary = plan !== 'active';
+  const menuOpen = s.menu == null ? !!this.props.menuOpen : s.menu;
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const imp = theme === 'import';
+  /* Recent shipments: the five newest rows of the Shipments page, with the same data, columns and action rules (agreed 17 Dec). */
+  const cur = imp ? '$' : '₦';
+  const money = (n) => cur + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const W = imp ? 'lbs' : 'kg';
+  const pre = imp ? 'IM' : 'EX';
+  const D = imp
+    ? [{ cc: 'NG', name: 'Lagos, Nigeria' }, { cc: 'NG', name: 'Abuja, Nigeria' }, { cc: 'NG', name: 'Port Harcourt, Nigeria' }, { cc: 'NG', name: 'Ibadan, Nigeria' }]
+    : [{ cc: 'US', name: 'United States' }, { cc: 'GB', name: 'United Kingdom' }, { cc: 'CA', name: 'Canada' }, { cc: 'GH', name: 'Ghana' }, { cc: 'DE', name: 'Germany' }];
+  const PEOPLE = imp ? ['Funke Cole', 'Emeka Obi', 'Ngozi Eze', 'Ayotomiwa Cole'] : ['Mama Jama', 'Tunde Bakare', 'Ada Nwosu', 'Kofi Mensah', 'Lena Weber'];
+  const WH = imp ? ['Delaware warehouse', 'North Carolina warehouse', 'Guangzhou warehouse'] : ['Ajao Estate', 'Abuja', 'Ibadan', 'Port Harcourt'];
+  const CARRIERS = ['AIES Air Standard', 'AIES Ocean Basic', 'AIES Air Express'];
+  const k = imp ? 0.01 : 1;
+  const base = [
+    { n: 1048, status: 'awaiting', methods: [0, 1, 2], approval: 'Approved', payment: 'unpaid', d: 0, total: 112875 * k + (imp ? 39.5 : 0), created: '1 Dec 2026', updated: '1 Dec 2026', note: 'awaiting' },
+    { n: 1047, status: 'received', methods: [0], approval: 'Pending', payment: 'unpaid', d: 1, total: 0, created: '30 Nov 2026', updated: '30 Nov 2026' },
+    { n: 1046, status: 'paid', approval: 'Approved', payment: 'paid', d: 2, carrier: 0, total: 96400 * k + (imp ? 52 : 0), paidAt: '29 Nov 2026', created: '28 Nov 2026', updated: '29 Nov 2026', waybill: true },
+    { n: 1045, status: 'ready', addrUpdated: true, approval: 'Approved', payment: 'paid', d: 0, carrier: 2, tracking: 'YT88021345CN', total: 311448.72 * k + (imp ? 120 : 0), paidAt: '27 Nov 2026', created: '26 Nov 2026', updated: '28 Nov 2026' },
+    { n: 1044, status: 'transit', approval: 'Approved', payment: 'paid', d: 1, carrier: 0, tracking: 'YT88021298CN', total: 145200 * k + (imp ? 64 : 0), paidAt: '24 Nov 2026', created: '23 Nov 2026', updated: '27 Nov 2026', extra: { no: 'INV-2291', reason: 'Weight or packaging correction', status: 'due', amount: 18500 * k + (imp ? 21 : 0), note: imp ? 'We measured your box at 18 × 14 × 12 in, 31 lbs. You entered 16 × 12 × 12 in, 26 lbs.' : 'We measured your box at 45 × 35 × 30 cm, 14 kg. You entered 40 × 30 × 30 cm, 12 kg.' }, makers: true },
+    { n: 1043, status: 'transit', approval: 'Approved', payment: 'paid', d: 3, carrier: 1, tracking: 'YT88021187CN', total: 88900 * k + (imp ? 31 : 0), paidAt: '20 Nov 2026', created: '19 Nov 2026', updated: '26 Nov 2026', extra: { no: 'INV-2284', reason: 'Additional charges', status: 'hold', amount: 9200 * k + (imp ? 12 : 0) } },
+    { n: 1042, status: 'arrived', approval: 'Approved', payment: 'paid', d: 0, carrier: 0, tracking: 'YT88020944CN', total: 124650 * k + (imp ? 48 : 0), paidAt: '14 Nov 2026', created: '13 Nov 2026', updated: '30 Nov 2026', pickup: true, delivery: true },
+    { n: 1041, status: 'delivered', addrUpdated: true, approval: 'Approved', payment: 'paid', d: 4, carrier: 1, tracking: 'YT88020611CN', total: 75300 * k + (imp ? 27 : 0), paidAt: '2 Nov 2026', created: '1 Nov 2026', updated: '25 Nov 2026', extra: { no: 'INV-2207', reason: 'Address correction', status: 'paid', amount: 4500 * k + (imp ? 6 : 0) }, completed: true },
+    { n: 1040, status: 'rejected', approval: 'Rejected', payment: 'unpaid', d: 2, total: 0, created: '31 Oct 2026', updated: '1 Nov 2026', rejected: true },
+    { n: 1039, status: 'ready', approval: 'Approved', payment: 'paid', d: 1, carrier: 0, tracking: 'YT88020502CN', total: 132000 * k + (imp ? 58 : 0), paidAt: '29 Oct 2026', created: '28 Oct 2026', updated: '29 Oct 2026', payLater: { due: 66000 * k + (imp ? 29 : 0) } }
+  ];
+  const filler = [];
+  for (let i = 0; i < 14; i++) {
+    const st = ['delivered', 'delivered', 'transit', 'delivered', 'arrived', 'delivered', 'ready'][i % 7];
+    filler.push({ n: 1038 - i, status: st, approval: 'Approved', payment: 'paid', d: i % D.length, carrier: i % 3, tracking: 'YT8802' + String(400 - i * 17).padStart(4, '0') + 'CN', total: (60000 + i * 7350) * k + (imp ? 20 + i : 0), paidAt: (27 - i) + ' Oct 2026', created: (26 - i) + ' Oct 2026', updated: (30 - i) + ' Oct 2026', completed: st === 'delivered' });
+  }
+  const ALL = base.concat(filler).map((r, i) => Object.assign({}, r, {
+    key: pre + '-' + r.n, id: pre + '-AIES-000001-00' + r.n, dest: D[r.d % D.length], receiver: PEOPLE[r.d % PEOPLE.length], warehouse: WH[r.d % WH.length],
+    weight: r.total ? (8 + (r.n % 9) * 1.5) + ' ' + W : '—', insured: r.n % 3 === 0 ? 'Yes' : 'No', nature: ['Parcel', 'Documents', 'Parcel', 'Fragile parcel'][r.n % 4],
+    carrierName: r.carrier != null ? CARRIERS[r.carrier] : null
+  }));
+
+  const extraDue = (r) => r.extra && r.extra.status === 'due';
+  /* unpaid shipments: the carriers the customer can still choose from (live app: "3 methods") */
+  const ETA = ['7–14 business days', '30–40 business days', '3–5 business days'];
+  const methodsOf = (r) => !r.carrierName && r.methods ? r.methods : null;
+  const methodsPop = (r) => h(A.Popover, { title: 'Available carriers', ariaLabel: r.methods.length + (r.methods.length === 1 ? ' method' : ' methods') + ': show available carriers', content: h('ul', null, r.methods.map(i => h('li', { key: i }, CARRIERS[i]))) }, r.methods.length + (r.methods.length === 1 ? ' method' : ' methods'));
+  const carrierOpts = (r) => methodsOf(r) ? r.methods.map(i => Object.assign({ name: CARRIERS[i], eta: ETA[i] }, i === 1 ? { tag: 'Cheapest' } : i === 2 ? { tag: 'Fastest', tagStatus: 'warning' } : {})) : undefined;
+  /* invoices still to pay; the sample data has at most one per shipment */
+  const dueCount = (r) => extraDue(r) ? 1 : 0;
+  const dueText = (r) => dueCount(r) + (dueCount(r) === 1 ? ' invoice' : ' invoices') + ' awaiting payment';
+  const owes = (r) => (r.payment === 'unpaid' && r.approval === 'Approved') || !!r.payLater;
+  const mainOf = (r) => extraDue(r) ? { key: 'pay_extra', label: 'Pay extra charge', type: 'primary' }
+    : owes(r) ? { key: 'pay', label: 'Pay now', type: 'primary' }
+    : r.rejected ? { key: 'recreate', label: 'Create again' }
+    : r.tracking && r.status !== 'delivered' ? { key: 'track', label: 'Track' }
+    : { key: 'view', label: 'View' };
+  const menuOf = (r, main) => {
+    const paidOk = r.payment === 'paid' && r.approval === 'Approved';
+    const all = [
+      { key: 'view', label: 'View', icon: 'Eye' },
+      !r.completed && !r.rejected ? { key: 'address', label: 'Edit address', icon: 'Edit' } : null,
+      r.waybill ? { key: 'waybill', label: 'Waybill', icon: 'Printer' } : null,
+      owes(r) && main.key !== 'pay' ? { key: 'pay', label: 'Pay now', icon: 'CreditCard' } : null,
+      extraDue(r) && main.key !== 'pay_extra' ? { key: 'pay_extra', label: 'Pay extra charge', icon: 'CreditCard' } : null,
+      r.rejected ? { key: 'recreate', label: 'Create again', icon: 'Reload' } : null,
+      paidOk ? { key: 'invoice', label: 'Invoice', icon: 'FileText' } : null,
+      paidOk && r.carrierName ? { key: 'label', label: 'Shipping label', icon: 'Printer' } : null,
+      r.tracking ? { key: 'track', label: 'Track', icon: 'Environment' } : null,
+      r.pickup ? { key: 'pickup', label: 'Pickup label', icon: 'Printer' } : null,
+      r.delivery ? { key: 'delivery', label: 'Delivery label', icon: 'Printer' } : null,
+      r.payment === 'paid' ? { key: 'breakdown', label: 'Cost breakdown', icon: 'Calculator' } : null
+    ];
+    return all.filter(x => x && x.key !== main.key);
+  };
+  const goShips = () => { if (window.aiesNav) window.aiesNav('shipments'); };
+  const rows = business ? ALL.slice().sort((a, b) => Date.parse(b.created) - Date.parse(a.created) || b.n - a.n).slice(0, 5) : [];
+  const OPTS = [{ name: 'AIES Air Standard', eta: '7–14 business days' }, { name: 'AIES Ocean Basic', eta: '30–40 business days', tag: 'Cheapest' }, { name: 'AIES Air Express', eta: '3–5 business days', tag: 'Fastest', tagStatus: 'warning' }];
+  rows.forEach(r => { const m = mainOf(r);
+    Object.assign(r, { amount: r.total ? money(r.total) : 'Not set yet', carrierOptions: carrierOpts(r),
+      addressUpdated: !!r.addrUpdated, invoice: extraDue(r) ? { label: dueText(r), amount: money(r.extra.amount) } : r.payLater ? { label: 'Balance due', amount: money(r.payLater.due) } : undefined,
+      action: Object.assign({}, m, { items: menuOf(r, m), menuLabel: 'More actions for ' + r.id, onClick: goShips, onMenuClick: goShips }) }); });
+  const actBtn = (r) => { const m = mainOf(r); return h(A.DropdownButton, { type: m.type || 'default', size: 'small', minWidth: 132, placement: 'bottomRight', items: menuOf(r, m), menuLabel: 'More actions for ' + r.id, onClick: goShips, onMenuClick: goShips }, m.label); };
+  const payCell = (r) => h('div', { className: 's-pay' },
+    h(A.Tag, { status: r.payment === 'paid' ? 'success' : 'error' }, r.payment === 'paid' ? 'Paid' : 'Unpaid'),
+    extraDue(r) ? h('span', { className: 's-sub s-due' }, dueText(r)) : r.payLater ? h('span', { className: 's-sub' }, 'Balance due') : null);
+  const columns = [
+    { key: 'id', title: 'Shipment ID', render: (r) => h('div', { className: 's-id' }, h('span', { className: 's-copyline' }, h('strong', null, h('span', { className: 's-idpart' }, r.id.slice(0, r.id.lastIndexOf('-') + 1)), h('wbr'), h('span', { className: 's-idpart' }, r.id.slice(r.id.lastIndexOf('-') + 1))), h(A.CopyButton, { value: r.id, size: 'small', label: 'Copy shipment ID' })), h('span', { className: 's-sub' }, r.created)) },
+    { key: 'carrier', title: 'Carrier and tracking', className: 's-col-carrier', render: (r) => h('div', { className: 's-id' }, methodsOf(r) ? h('span', { className: 's-carrier' }, methodsPop(r)) : h('span', { className: r.carrierName ? 's-carrier' : 's-sub s-carrier' }, r.carrierName || 'Carrier not chosen yet'), r.tracking ? h('span', { className: 's-sub s-mono s-copyline' }, r.tracking, h(A.CopyButton, { value: r.tracking, size: 'small', label: 'Copy tracking number' })) : h('span', { className: 's-sub' }, 'No tracking number yet')) },
+    { key: 'status', title: 'Status', render: (r) => h(A.StatusTag, { status: r.status }) },
+    { key: 'dest', title: 'Destination', className: 's-col-dest', render: (r) => h('div', { className: 's-id' }, h('span', { className: 's-dest' }, h(A.Flag, { country: r.dest.cc }), r.dest.name), r.addrUpdated ? h('span', { className: 's-sub' }, 'Address updated') : null) },
+    { key: 'payment', title: 'Payment', render: payCell },
+    { key: 'actions', title: 'Actions', align: 'right', render: (r) => actBtn(r) }
+  ];
+  const toggleShip = () => this.setState({ consolidate: !s.consolidate });
+  const checkArrival = () => {
+    const tn = (s.tracking || '').trim().toUpperCase();
+    if (!tn) { this.setState({ arrival: 'empty' }); return; }
+    this.setState({ arrival: 'loading' });
+    setTimeout(() => this.setState({ arrival: tn === 'YT88021345CN' ? 'found' : 'missing:' + tn }), 700);
+  };
+  const ship = s.consolidate
+    ? { icon: 'CodeSandbox', title: 'You’re on consolidation',
+        desc: h('span', null, 'We keep your items at our warehouse as they arrive, then pack and ship them together. Consolidation costs ', h('strong', null, '$1.59'), ' per delivery.'),
+        actions: h(A.Button, { icon: 'Thunderbolt', onClick: toggleShip }, 'Switch to instant shipping') }
+    : { icon: 'Thunderbolt', title: 'You’re on instant shipping',
+        desc: 'We pack and ship each item as soon as it reaches our warehouse. You only pay for shipping.',
+        actions: h(A.Button, { icon: 'CodeSandbox', onClick: toggleShip }, 'Switch to consolidation') };
+  return {
+    theme: theme, yes: true, zero: 0, hundred: 100,
+    setTheme: (m) => this.setState({ theme: m }),
+    menuOpen: menuOpen, openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+    helpDot: ['help'],
+    nav: (k) => { if (window.aiesNav) window.aiesNav(k); },
+    goCreate: () => { if (window.aiesNav) window.aiesNav('create'); },
+    hasPlanItem: plan !== 'active',
+    consolidate: s.consolidate, instant: !s.consolidate,
+    mShipDesc: s.shipMore
+      ? h('span', null, s.consolidate ? ['We keep your items at our warehouse as they arrive, then pack and ship them together. Consolidation costs ', h('strong', { key: 'f' }, '$1.59'), ' per delivery. '] : 'We pack and ship each item as soon as it reaches our warehouse. You only pay for shipping. ', h(A.Button, { type: 'link', onClick: () => this.setState({ shipMore: false }) }, 'Show less'))
+      : h('span', null, s.consolidate ? ['Consolidation costs ', h('strong', { key: 'f' }, '$1.59'), ' per delivery. '] : 'You only pay for shipping. ', h(A.Button, { type: 'link', onClick: () => this.setState({ shipMore: true }) }, 'Read more')),
+    arriveList: [{ key: 'arr', icon: 'Inbox', title: 'Has my item arrived?', description: 'Check with your tracking number', onClick: () => this.setState({ arrivalOpen: true, tracking: '', arrival: null }) }],
+    switchAccount: () => this.setState({ account: business ? 'new' : 'business' }),
+    isBusiness: business,
+    showRecap: !!this.props.recap && business && !this.state.recapHidden, recapHidden: !!this.props.recap && business && !!this.state.recapHidden,
+    undoRecap: () => this.setState({ recapHidden: false }),
+    rb: { title: 'Your 2026 with AIES is here', desc: 'Your routes, busiest month and savings, in 10 quick cards.',
+      chips: [{ cls: 'rb-st rb-y', n: '24', t: 'shipments' }, { cls: 'rb-st rb-w', n: '5', t: 'countries' }, { cls: 'rb-st rb-o', n: '₦53,500', t: 'saved' }],
+      open: () => { if (window.aiesNav) window.aiesNav('recap'); }, hide: () => this.setState({ recapHidden: true }), iconSize: 16 },
+    user: business ? { name: 'Planez J Cole', unit: 'AIES-000001' } : { name: 'Samuel Okafor', unit: 'AIES-061794' },
+    modeLine: theme === 'import' ? 'You’re shipping to Nigeria from the rest of the world.' : 'You’re shipping from Nigeria to the world.',
+    announcements: ['Ensure your package is clearly labelled with your unit number for faster updates.', 'We ship out every Thursday from the U.S. to Nigeria. Pay before Wednesday to make this week’s shipment.'],
+    planNone: plan === 'none', planExpiring: plan === 'expiring', planExpired: plan === 'expired',
+    planAction: h(A.Button, { type: 'primary', size: 'small' }, 'View plans'),
+    renewAction: h(A.Button, { type: 'primary', size: 'small' }, 'Renew plan'),
+    showKyc: this.props.kyc !== 'verified',
+    kycAction: h('div', { style: { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' } }, h('span', { className: 'd-kyc-why' }, h(A.Popover, { title: 'Why we need this', placement: 'bottomRight', ariaLabel: 'Why we need this: show the reasons', content: h('div', null, h('p', { style: { margin: '0 0 8px' } }, 'By completing your KYC, you enjoy a smoother and more secure shipping experience. It helps us:'), h('ul', null, ['Process your shipments faster with fewer delays', 'Ensure hassle-free customs clearance', 'Protect your shipments from fraud or mis-delivery', 'Keep your transactions safe and traceable'].map((t, i) => h('li', { key: i }, h(A.Icon, { name: 'Check', size: 14 }), h('span', null, t))))) }, 'Why we need this')), h(A.Button, { type: hasPlanPrimary ? 'default' : 'primary', size: 'small' }, 'Continue KYC')),
+    showGetStarted: !business && !s.gsGone, gsOpen: s.gsOpen,
+    gsToggle: h(A.Button, { type: 'link', icon: s.gsOpen ? 'Up' : 'Down', iconPosition: 'end', onClick: () => this.setState({ gsOpen: !s.gsOpen }) }, s.gsOpen ? 'Hide' : 'Show'),
+    askDismissGs: () => this.setState({ gsConfirm: true }),
+    gsConfirm: s.gsConfirm, cancelDismissGs: () => this.setState({ gsConfirm: false }),
+    gsConfirmFooter: h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end' } },
+      h(A.Button, { onClick: () => this.setState({ gsConfirm: false }) }, 'Cancel'),
+      h(A.Button, { type: 'primary', onClick: () => this.setState({ gsConfirm: false, gsGone: true }) }, 'Don’t show again')),
+    gsRestorable: !business && s.gsGone, restoreGs: () => this.setState({ gsGone: false, gsOpen: true }),
+    gsSteps: [
+      { title: 'Shopping abroad?', description: 'Use your AIES warehouse address as the delivery address when you shop online.', extra: h(A.Button, { type: 'link' }, 'See your warehouse addresses') },
+      { title: 'Sending from Nigeria?', description: 'Book a shipment in a few short steps.', extra: h(A.Button, { type: 'link' }, 'Ship something') },
+      { title: 'Not sure of the cost?', description: 'Get a quote first. It takes a minute.', extra: h(A.Button, { type: 'link' }, 'Get a quote') }
+    ],
+    rowClass: business ? 'd-row' : 'd-row d-row-2',
+    ship: ship,
+    howItWorks: h(A.Button, { type: 'link' }, 'How it works'),
+    arrivedAction: h(A.Button, { icon: 'ArrowRight', iconPosition: 'end', onClick: () => this.setState({ arrivalOpen: true, tracking: '', arrival: null }) }, 'Check arrival status'),
+    arrivalOpen: s.arrivalOpen, closeArrival: () => this.setState({ arrivalOpen: false, arrival: null }),
+    setTracking: (e) => this.setState({ tracking: e.target.value }),
+    tracking: s.tracking, useSample: () => this.setState({ tracking: 'YT88021345CN', arrival: null }),
+    arrivalKey: (e) => { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); checkArrival(); } },
+    checkArrival: () => checkArrival(),
+    arrival: {
+      loading: s.arrival === 'loading', empty: s.arrival === 'empty', found: s.arrival === 'found',
+      missing: !!(s.arrival && s.arrival.indexOf('missing:') === 0),
+      missingText: s.arrival && s.arrival.indexOf('missing:') === 0 ? 'New arrivals can take a little time to show. Check ' + s.arrival.slice(8) + ' with the store, or chat with us if you need help.' : ''
+    },
+    chatAction: h(A.Button, { type: 'link', icon: 'Message' }, 'Chat with us'),
+    periodPicker: h('div', { style: { display: 'flex', gap: 8 } },
+      h('div', { style: { width: 140 } }, h(A.Select, { options: months, defaultValue: 'November', placeholder: 'Month' })),
+      h('div', { style: { width: 100 } }, h(A.Select, { options: ['2026', '2025'], defaultValue: '2026', placeholder: 'Year' }))),
+    stats: business
+      ? { shipments: '4', shipmentsDelta: 100, shipmentsPrev: '2', value: '₦1,099,784.00', valueDelta: 103.66, valuePrev: '₦559,784.00', spend: '₦0.00', spendDelta: -9.91, deliveries: '0', deliveriesDelta: 0, ongoing: '0' }
+      : { shipments: '0', value: '₦0.00', spend: '₦0.00', deliveries: '0', ongoing: '0' },
+    viewAll: business ? h(A.Button, { type: 'link', onClick: goShips }, 'View all') : null,
+    hasShipments: rows.length > 0, noShipments: rows.length === 0,
+    columns: columns, rows: rows,
+    createAction: h(A.Button, { icon: 'Plus', onClick: () => { if (window.aiesNav) window.aiesNav('create'); } }, 'Create shipment')
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -7,4 +7,6 @@ Open `index.html` in a browser. It works offline.
 - `components/*.html`: one page per component. Each state is shown live with its exact HTML, plus the options and how it should behave.
 - `assets/docs.css` and `assets/docs.js` only style these pages. You don't need them in the app.
 
+- `pages/signup-flow/`: the page code for the new sign-up flow (log in page, sign-up steps, first shipment, new-customer dashboard). Open `pages/signup-flow/index.html` for every screen and state.
+
 The markup is static. Menus opening, typing, validation and focus handling are for you to build. Each page says what should happen.
