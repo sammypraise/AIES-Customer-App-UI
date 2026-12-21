@@ -123,8 +123,8 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg-container)
 
 /* Empty */
 .ai-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-xs); padding: var(--space-xl) var(--space-lg); }
-.ai-empty-art { width: 80px; height: 72px; border-radius: var(--radius-lg); background: var(--bg-layout); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-xs); }
-.ai-empty-box { width: 40px; height: 30px; border: 1.5px solid var(--border); border-radius: 4px; }
+.ai-empty-art { display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-xs); }
+.ai-empty-svg { display: block; width: 160px; height: auto; max-width: 100%; }
 .ai-empty-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
 .ai-empty-desc { margin: 0 0 var(--space-xs); color: var(--text-secondary); max-width: 320px; }
 
