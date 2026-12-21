@@ -1,12 +1,12 @@
-# AIES component library: developer hand-off
+# AIES Customer App: developer hand-off
 
-Open `index.html` in a browser. It works offline.
+The design hand-off for the AIES customer web app. Open `index.html` in a browser; everything works offline.
 
-- `assets/tokens.css`: colours, spacing, type and radius as CSS variables, with `data-theme="export"` (green) and `data-theme="import"` (amber).
-- `assets/components.css`: the CSS for every component. No framework needed.
-- `components/*.html`: one page per component. Each state is shown live with its exact HTML, plus the options and how it should behave.
-- `assets/docs.css` and `assets/docs.js` only style these pages. You don't need them in the app.
+| Folder | What's in it |
+|---|---|
+| `design-system/` | The component library. Tokens (colours, spacing, type, radius, shadows) as CSS variables, plus one page per component with its exact HTML, options and behaviour. Start at `design-system/index.html`. |
+| `signup-flow/` | The page code for the new sign-up flow: log in page, sign-up steps 1–4, "Create your first shipment" and the new-customer dashboard. `signup-flow/index.html` lists every screen and state, with a link to open each one. |
 
-- `pages/signup-flow/`: the page code for the new sign-up flow (log in page, sign-up steps, first shipment, new-customer dashboard). Open `pages/signup-flow/index.html` for every screen and state.
+More modules (Dashboard, Create shipment, Shipments) will get their own folder next to `signup-flow/`.
 
-The markup is static. Menus opening, typing, validation and focus handling are for you to build. Each page says what should happen.
+All data in these files is dummy.

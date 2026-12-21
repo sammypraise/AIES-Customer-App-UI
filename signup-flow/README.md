@@ -39,13 +39,13 @@ Desktop and mobile use the same code; the layout responds to the screen width.
   - `{{name}}` is a value from the logic;
   - `<sc-if>` shows a part only when a condition is true;
   - `<sc-for>` repeats a part for each item in a list.
-- The **styles** are in the `<style>` inside `<helmet>`. Colours, spacing and radius use the CSS variables from `../../assets/tokens.css`.
+- The **styles** are in the `<style>` inside `<helmet>`. Colours, spacing and radius use the CSS variables from `../design-system/assets/tokens.css`.
 - The **logic** is the `class Component` script at the bottom:
   - `this.state` holds what changes on the screen;
   - `renderVals()` works out what the markup shows;
   - handlers such as `next`, `pick…` and `set…` run when the customer acts;
   - validation messages are written out in full there.
-- **Components:** a tag like `<x-import component-from-global-scope="AIES.Input" …>` is a component from our library. Each one has a page under `../../components/` with its HTML, options and behaviour, for example `../../components/Input.html`. Every component is an Ant Design component with our tokens, so in Angular they map to ng-zorro (`Input` → `nz-input`, `Select` → `nz-select`, `Modal` → `nz-modal`, `Steps` → `nz-steps`, and so on).
+- **Components:** a tag like `<x-import component-from-global-scope="AIES.Input" …>` is a component from our library. Each one has a page under `../design-system/components/` with its HTML, options and behaviour, for example `../design-system/components/Input.html`. Every component is an Ant Design component with our tokens, so in Angular they map to ng-zorro (`Input` → `nz-input`, `Select` → `nz-select`, `Modal` → `nz-modal`, `Steps` → `nz-steps`, and so on).
 - The `demo` setting only exists to show error and popup states on the canvas. In the app, those states come from real validation and API responses.
 
 ## Good to know
