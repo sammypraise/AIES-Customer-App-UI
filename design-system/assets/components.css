@@ -313,8 +313,18 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg-container)
 .ai-sider-top { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-xs); }
 .ai-sider-logo { display: block; width: 150px; height: auto; }
 .ai-sider-mode { display: flex; flex-direction: column; gap: var(--space-xs); padding: 0 var(--space-xs); }
-.ai-sider-mode .ai-seg { display: flex; }
-.ai-sider-mode .ai-seg button { flex: 1; padding: 5px 4px; font-size: 13px; }
+.ai-sider-mode-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+.ai-sider-mode .ai-sider-caption { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); }
+.ai-sider-mode-eye { color: var(--text); }
+.ai-mode-toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--radius-md); }
+.ai-mode-slider { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: var(--primary); border-radius: var(--radius-md); transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+.ai-mode-toggle.is-right .ai-mode-slider { transform: translateX(100%); }
+.ai-mode-opt { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: var(--space-xs); border: 0; border-radius: var(--radius-md); background: none; font: inherit; font-size: 12px; line-height: 16px; color: var(--text); text-align: center; cursor: pointer; }
+.ai-mode-opt:not(.is-active):hover { background: var(--bg-layout); }
+.ai-mode-opt.is-active { color: var(--on-primary); }
+.ai-mode-opt:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ai-mode-icon.is-flipped { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .ai-mode-slider { transition: none; } }
 .ai-sider-caption { font-size: 12px; line-height: 20px; color: var(--text-secondary); }
 .ai-nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .ai-nav-bottom { margin-top: auto; border-top: 1px solid var(--border-subtle); padding-top: var(--space-sm); }
