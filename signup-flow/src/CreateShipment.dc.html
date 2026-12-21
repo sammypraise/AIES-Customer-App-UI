@@ -251,21 +251,28 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{addr.isNew}}" hint-placeholder-val="{{ false }}">
 <div class="c-section">
+<div class="c-row">
 <h3 class="c-h3">Address</h3>
+{{g.toggle}}
+</div>
+<sc-if value="{{g.search}}" hint-placeholder-val="{{ true }}">
 <div class="c-gsearch">
-<x-import component-from-global-scope="AIES.Input" label="Find the address" default-value="{{g.pickText}}" required="{{yes}}" required-message="Search for the address and pick it from the list" placeholder="{{g.hint}}" help="{{addr.findHelp}}" on-change="{{g.onType}}" key="gq-{{g.key}}" error="{{af.err.gq}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Find the address" default-value="{{g.pickText}}" required="{{yes}}" required-message="Search for the address, or turn off Google search to type it in" placeholder="{{g.hint}}" help="{{addr.findHelp}}" on-change="{{g.onType}}" key="gq-{{g.key}}" error="{{af.err.gq}}"></x-import>
 <sc-if value="{{g.hasResults}}" hint-placeholder-val="{{ false }}">
 <div class="c-gresults"><x-import component-from-global-scope="AIES.List" label="Address suggestions" items="{{g.results}}"></x-import><div class="c-gfoot">Powered by Google Maps</div></div>
 </sc-if>
 <sc-if value="{{g.noResults}}" hint-placeholder-val="{{ false }}">
-<div class="c-gresults c-gnone">No matching addresses. Check the spelling and try again.</div>
+<div class="c-gresults c-gnone">No matching addresses. Check the spelling, or turn off Google search and type it in.</div>
 </sc-if>
 </div>
 <sc-if value="{{g.picked}}" hint-placeholder-val="{{ false }}">
 <button type="button" class="ai-btn ai-btn-link c-gedit" aria-expanded="{{g.open}}" onClick="{{g.toggleOpen}}">{{g.editLabel}}</button>
 </sc-if>
+</sc-if>
 <sc-if value="{{g.showFields}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{g.picked}}" hint-placeholder-val="{{ false }}">
 <p class="c-muted" style="margin: 0">Filled in from Google Maps. Check it, and add anything that’s missing.</p>
+</sc-if>
 <div class="c-grid4 c-addr-grid" key="gf-{{g.key}}">
 <x-import component-from-global-scope="AIES.Input" label="House number" required="{{yes}}" required-message="Enter the house number" placeholder="e.g. 4A" default-value="{{g.f.house}}" disabled="{{g.locked}}" on-change="{{af.set.house}}" error="{{af.err.house}}"></x-import>
 <div class="c-span2"><x-import component-from-global-scope="AIES.Input" label="Street" required="{{yes}}" required-message="Enter the street" placeholder="Street name" default-value="{{g.f.street}}" disabled="{{g.locked}}" on-change="{{af.set.street}}" error="{{af.err.street}}"></x-import></div>
@@ -920,7 +927,7 @@ renderVals() {
   }
 
   /* ---- navigation ---- */
-  const go = (n) => { this.setState({ screen: n, editing: false, savedMsg: '', gPick: null, gq: '', gOpen: false, afErr: {} }); try { window.scrollTo(0, 0); } catch (e) {} };
+  const go = (n) => { this.setState({ screen: n, editing: false, savedMsg: '', gPick: null, gq: '', google: true, gOpen: false, afErr: {} }); try { window.scrollTo(0, 0); } catch (e) {} };
   const nav = (key) => { if (window.aiesNav) window.aiesNav(key); };
   const inWizard = typeof scr === 'number';
   const isAddr = scr === 0 || scr === 2;
@@ -1051,7 +1058,7 @@ renderVals() {
         if (isSender ? !sWhPicked : !whPicked) e.wh = isSender ? 'Choose the warehouse where your items are' : 'Choose the warehouse where they’ll collect it';
       } else {
         const gOn = s.google !== false;
-        if (!s.gPick) e.gq = 'Pick an address from the list';
+        if (gOn && !s.gPick) e.gq = 'Pick an address from the list, or turn off Google search to type it in';
         else {
           if (blank(Ad.house)) e.house = 'Enter the house number';
           if (blank(Ad.street)) e.street = 'Enter the street';
@@ -1307,7 +1314,7 @@ renderVals() {
     af: (() => {
       const k = scr + '-' + tab;
       if (this.afKey !== k) { this.afKey = k; this.afC = { first: addr.first || '', last: addr.last || '', email: addr.email || '', phone: '', wfirst: imp ? 'Ayotomiwa' : '', wlast: imp ? 'Cole' : '', wphone: '', wemail: '' }; }
-      const gk = k + '-' + (s.gKey || 0);
+      const gk = k + '-' + (s.gKey || 0) + '-' + (s.google !== false);
       if (this.afAKey !== gk) { this.afAKey = gk; const f = s.gPick || {}; this.afA = { house: f.house || '', street: f.street || '', state: f.state || '', city: f.city || '', zip: f.zip || '' }; }
       const err = s.afErr || {};
       const mk = (key, store) => (e) => { (store === 'C' ? this.afC : this.afA)[key] = e && e.target ? e.target.value : e; if (err[key]) { const ne = Object.assign({}, err); delete ne[key]; set({ afErr: ne }); } };
@@ -1320,17 +1327,18 @@ renderVals() {
     g: (() => {
       const cc = addr.countryCode;
       const POOL = (GP[cc] || GP.US).map(a => ({ main: a[0], sec: a[1] + ', ' + (RCOUNTRIES.find(n => RC[n] === cc) || 'United States'), house: (a[0].match(/^[\d-]+/) || [''])[0], street: a[0].replace(/^[\d-]+\s*/, ''), city: a[2], state: a[3], zip: a[4] }));
-      const on = true, pick = s.gPick, fieldsOpen = !!s.gOpen || ['house', 'street', 'state', 'city', 'zip'].some(x => (s.afErr || {})[x]), q = (s.gq || '').trim().toLowerCase();
+      const on = s.google !== false, pick = s.gPick, fieldsOpen = !!s.gOpen || ['house', 'street', 'state', 'city', 'zip'].some(x => (s.afErr || {})[x]), q = (s.gq || '').trim().toLowerCase();
       const words = q.split(/\s+/).filter(Boolean);
       const res = q.length >= 2 && !pick ? POOL.filter(a => words.every(w => (a.main + ' ' + a.sec).toLowerCase().indexOf(w) >= 0)) : [];
       const empty = { house: '', street: '', city: '', state: '', zip: '' };
       return {
-        open: !!pick && fieldsOpen, editLabel: fieldsOpen ? 'Hide address details' : 'Edit address details',
+        toggle: h(A.Switch, { checked: on, label: 'Search with Google', onChange: (v) => { const ne = Object.assign({}, s.afErr); ['gq', 'house', 'street', 'state', 'city', 'zip'].forEach(x => delete ne[x]); set({ google: v, gq: '', gKey: (s.gKey || 0) + 1, gPick: v ? null : pick, gOpen: false, afErr: ne }); } }),
+        open: on && !!pick && fieldsOpen, editLabel: fieldsOpen ? 'Hide address details' : 'Edit address details',
         toggleOpen: () => set({ gOpen: !s.gOpen }),
         key: s.gKey || 0, hint: 'Start typing the street or city, e.g. ' + (GP[cc] || GP.US)[0][0],
-        picked: !!pick, pick: pick || {}, pickText: pick ? pick.main + ', ' + pick.sec : '',
-        showFields: !!pick && fieldsOpen, locked: false, countryLocked: !!pick || addr.countryLocked,
-        f: pick ? Object.assign({}, this.afA || {}) : empty,
+        search: on, picked: on && !!pick, pick: pick || {}, pickText: pick ? pick.main + ', ' + pick.sec : '',
+        showFields: !on || (!!pick && fieldsOpen), locked: false, countryLocked: (on && !!pick) || addr.countryLocked,
+        f: pick ? Object.assign({}, pick, this.afA || {}) : empty,
         zipHelp: addr.zipHelp,
         onType: (e) => { const ne = Object.assign({}, s.afErr); delete ne.gq; set({ gq: e && e.target ? e.target.value : e, afErr: ne, gPick: null }); },
         hasResults: res.length > 0, noResults: on && !pick && q.length >= 2 && !res.length,

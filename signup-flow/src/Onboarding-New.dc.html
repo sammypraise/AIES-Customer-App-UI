@@ -125,21 +125,28 @@ body{margin:0}
 </sc-if>
 </div>
 <div class="o-sec">
+<div class="o-row">
 <h2 class="o-h3">Your address</h2>
+{{g.toggle}}
+</div>
+<sc-if value="{{g.search}}" hint-placeholder-val="{{ true }}">
 <div class="o-gsearch">
-<x-import component-from-global-scope="AIES.Input" label="Find your address" default-value="{{g.pickText}}" required="{{yes}}" placeholder="{{g.hint}}" help="We look it up with Google Maps." on-change="{{g.onType}}" key="gq-{{g.key}}" error="{{f.gq.error}}"></x-import>
+<x-import component-from-global-scope="AIES.Input" label="Find your address" default-value="{{g.pickText}}" required="{{yes}}" placeholder="{{g.hint}}" help="We look it up with Google Maps. Can’t find it? Turn off Google search and type it in." on-change="{{g.onType}}" key="gq-{{g.key}}" error="{{f.gq.error}}"></x-import>
 <sc-if value="{{g.hasResults}}" hint-placeholder-val="{{ false }}">
 <div class="o-gresults"><x-import component-from-global-scope="AIES.List" label="Address suggestions" items="{{g.results}}"></x-import><div class="o-gfoot">Powered by Google Maps</div></div>
 </sc-if>
 <sc-if value="{{g.noResults}}" hint-placeholder-val="{{ false }}">
-<div class="o-gresults o-gnone">No matching addresses. Check the spelling and try again.</div>
+<div class="o-gresults o-gnone">No matching addresses. Check the spelling, or turn off Google search and type it in.</div>
 </sc-if>
 </div>
 <sc-if value="{{g.picked}}" hint-placeholder-val="{{ false }}">
 <button type="button" class="ai-btn ai-btn-link o-gedit" aria-expanded="{{g.open}}" onClick="{{g.toggleOpen}}">{{g.editLabel}}</button>
 </sc-if>
+</sc-if>
 <sc-if value="{{g.showFields}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{g.picked}}" hint-placeholder-val="{{ false }}">
 <p class="o-sub">Filled in from Google Maps. Check it, and add anything that’s missing.</p>
+</sc-if>
 <div class="o-two" key="gf-{{g.key}}">
 <x-import component-from-global-scope="AIES.Input" label="House number" required="{{yes}}" placeholder="e.g. 4A" default-value="{{g.f.house}}" on-blur="{{f.house.blur}}" on-change="{{f.house.change}}" error="{{f.house.error}}"></x-import>
 <x-import component-from-global-scope="AIES.Input" label="Street" required="{{yes}}" placeholder="Street name" default-value="{{g.f.street}}" on-blur="{{f.street.blur}}" on-change="{{f.street.change}}" error="{{f.street.error}}"></x-import>
@@ -215,7 +222,7 @@ if (p.demo === 'filled') Object.assign(this.vals, { first: 'Ada', last: 'Okafor'
 this.state = { screen: p.screen || 'start', tab: p.tab === 'phone' ? 'phone' : 'email', touched: {}, errors: {}, busy: false,
   codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, otpKey: 1, sent: 1,
   country: 'NG', google: true, gq: p.gq || '', gPick: null, gKey: 1, formKey: 1, referral: false, detailsAlert: null };
-if (p.demo === 'filled') this.state.gPick = this.pool('NG')[0];
+if (p.demo === 'filled') { this.state.gPick = this.pool('NG')[0]; ['house', 'street', 'city', 'state', 'zip'].forEach((k) => { this.vals[k] = this.state.gPick[k]; }); }
 if (p.demo === 'errors') { const e = {}; ['first', 'last', 'phone2', 'gq'].forEach((n) => { e[n] = this.rule(n, ''); }); this.state.errors = e; this.state.touched = { first: true, last: true, phone2: true, gq: true }; this.state.detailsAlert = 'Fill in the 4 highlighted fields to continue.'; }
 if (p.demo === 'wrongcode') { this.state.codeTries = 1; this.state.otpError = 'That code is incorrect. You have 4 tries left.'; }
 if (p.demo === 'invalid') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'ada@gmail' : '803 55'; this.state.errors = { [isE ? 'email' : 'phone']: isE ? 'Enter a valid email address' : 'Enter a valid phone number' }; this.state.touched = { [isE ? 'email' : 'phone']: true }; }
@@ -226,7 +233,8 @@ if (p.demo === 'resend') { this.state.left = 0; }
 if (p.demo === 'change' || p.demo === 'changeerr') { this.state.chgOpen = this.state.tab; this.state.chgKey = 1; this.chg = this.state.tab === 'email' ? 'ada@gmail' : '803 55'; if (p.demo === 'changeerr') this.state.chgErr = this.state.tab === 'email' ? 'Enter a valid email address' : 'Enter a valid phone number'; else this.chg = this.state.tab === 'email' ? 'ada.okafor@gmail.com' : '803 555 0123'; }
 if (p.demo === 'switch') { this.state.chgOpen = this.state.tab === 'email' ? 'phone' : 'email'; this.state.chgKey = 1; this.chg = ''; }
 if (p.demo === 'existing') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'samuel@aies.com' : '803 555 0192'; this.state.startAlert = isE ? 'This email already has an account.' : 'This phone number already has an account.'; }
-if (p.demo === 'manual' || p.demo === 'edit') { this.state.gPick = this.pool('NG')[0]; this.state.gOpen = true; }
+if (p.demo === 'manual') { this.state.google = false; const e = {}; (this.state.tab === 'email' ? ['first', 'last', 'phone2', 'house', 'street', 'city', 'state', 'zip'] : ['first', 'last', 'house', 'street', 'city', 'state', 'zip']).forEach((n) => { e[n] = this.rule(n, ''); }); this.state.errors = e; const t = {}; Object.keys(e).forEach((k) => { if (e[k]) t[k] = true; }); this.state.touched = t; const n = Object.keys(e).filter((k) => e[k]).length; this.state.detailsAlert = 'Fill in the ' + n + ' highlighted fields to continue.'; }
+if (p.demo === 'edit') { this.state.gPick = this.pool('NG')[0]; this.state.gOpen = true; ['house', 'street', 'city', 'state', 'zip'].forEach((k) => { this.vals[k] = this.state.gPick[k]; }); }
 if (p.demo === 'noresults') { this.state.gq = 'Plot 77 Zzz'; }
 if (p.demo === 'referral') { Object.assign(this.vals, { first: 'Ada', last: 'Okafor', phone2: '803 555 0123', referral: 'AIES12' }); this.state.gPick = this.pool('NG')[0]; this.state.referral = true; this.state.errors = { referral: 'This referral code isn’t valid. Check it or leave it empty.' }; this.state.touched = { referral: true }; }
 }
@@ -296,17 +304,18 @@ renderVals() {
   const US_STATES = ['California', 'Delaware', 'Florida', 'Georgia', 'Maryland', 'New Jersey', 'New York', 'North Carolina', 'Texas'];
   const g = (() => {
     const cc = s.country, POOL = this.pool(cc);
-    const on = true, pick = s.gPick, fieldsOpen = !!s.gOpen || ['house', 'street', 'city', 'state', 'zip'].some((k) => s.errors[k]), q = (s.gq || '').trim().toLowerCase();
+    const on = s.google !== false, pick = s.gPick, fieldsOpen = !!s.gOpen || ['house', 'street', 'city', 'state', 'zip'].some((k) => s.errors[k]), q = (s.gq || '').trim().toLowerCase();
     const words = q.split(/\s+/).filter(Boolean);
     const res = q.length >= 2 && !pick ? POOL.filter((a) => words.every((w) => (a.main + ' ' + a.sec).toLowerCase().indexOf(w) >= 0)) : [];
     const empty = { house: '', street: '', city: '', state: '', zip: '' };
     return {
-      open: !!pick && fieldsOpen, editLabel: fieldsOpen ? 'Hide address details' : 'Edit address details',
+      toggle: h(A.Switch, { checked: on, label: 'Search with Google', onChange: (v) => { const ne = Object.assign({}, s.errors); delete ne.gq; set({ google: v, gq: '', gKey: s.gKey + 1, gPick: v ? null : pick, gOpen: false, errors: ne }); } }),
+      open: on && !!pick && fieldsOpen, editLabel: fieldsOpen ? 'Hide address details' : 'Edit address details',
       toggleOpen: () => set({ gOpen: !s.gOpen }),
       key: s.gKey, hint: POOL.length ? 'Start typing the street or area, e.g. ' + POOL[0].main : 'Start typing the street or city',
-      picked: !!pick, pickText: pick ? pick.main + ', ' + pick.sec : (s.gq || ''),
-      showFields: !!pick && fieldsOpen,
-      f: pick ? { house: this.vals.house || '', street: this.vals.street || '', city: this.vals.city || '', state: this.vals.state || '', zip: this.vals.zip || '' } : empty,
+      search: on, picked: on && !!pick, pickText: pick ? pick.main + ', ' + pick.sec : (s.gq || ''),
+      showFields: !on || (!!pick && fieldsOpen), locked: false,
+      f: pick || !on ? { house: this.vals.house || '', street: this.vals.street || '', city: this.vals.city || '', state: this.vals.state || '', zip: this.vals.zip || '' } : empty,
       onType: (e) => { const v = e && e.target ? e.target.value : e; this.vals.gq = ''; const ne = Object.assign({}, s.errors); delete ne.gq; set({ gq: v, errors: ne, gPick: null }); },
       hasResults: res.length > 0, noResults: on && !pick && q.length >= 2 && !res.length,
       results: res.map((a, i) => ({ key: String(i), icon: 'Environment', title: a.main, description: a.sec, onClick: () => {
@@ -388,7 +397,7 @@ renderVals() {
     showReferral: s.referral, hideReferral: !s.referral, openReferral: () => set({ referral: true }),
     submitDetails: () => {
       const names = ['first', 'last', isPhone ? 'email2' : 'phone2'];
-      if (!s.gPick) names.push('gq'); else names.push('house', 'street', 'city', 'state', 'zip');
+      if (s.google !== false && !s.gPick) names.push('gq'); else names.push('house', 'street', 'city', 'state', 'zip');
       if (s.referral) names.push('referral');
       const bad = this.checkAll(names);
       if (bad) { this.setState({ detailsAlert: bad === 1 ? 'Fill in the highlighted field to continue.' : 'Fill in the ' + bad + ' highlighted fields to continue.' }); return; }
