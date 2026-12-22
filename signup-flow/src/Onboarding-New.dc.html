@@ -20,7 +20,7 @@ body{margin:0}
 .o-sub{margin:0;color:var(--text-secondary)}
 .o-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .o-sec{display:flex;flex-direction:column;gap:16px}
-.o-channel{margin:-12px 0 0;text-align:center}.o-channel .ai-btn-link{padding:0;height:auto;font-weight:500}
+.o-channel{margin:-12px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:6px;row-gap:2px;text-align:center}.o-channel sc-if{display:contents}@media (max-width:479px){.o-channel .o-dot{display:none}}.o-channel .ai-btn-link{padding:0;height:auto;font-weight:500}
 .o-gedit{align-self:flex-start;padding:0;height:auto;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .o-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .o-h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
@@ -90,19 +90,25 @@ body{margin:0}
 <div style="display: flex; justify-content: center">
 <x-import key="{{otpKey}}" component-from-global-scope="AIES.OTPInput" length="{{six}}" label="5-digit code" auto-focus="{{yes}}" error="{{otpError}}" disabled="{{otpLocked}}" on-complete="{{codeEntered}}"></x-import>
 </div>
+<sc-if value="{{showCodeHelp}}" hint-placeholder-val="{{ true }}">
+<div class="o-sub o-channel">
+<span>Didn’t get it?</span>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
+<span>Resend in {{countdown}}</span>
+</sc-if>
+<sc-if value="{{canResend}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="ai-btn ai-btn-link" onClick="{{resend}}">Resend</button>
+</sc-if>
 <sc-if value="{{canSwitchChannel}}" hint-placeholder-val="{{ true }}">
-<p class="o-sub o-channel">{{channelAsk}} <button type="button" class="ai-btn ai-btn-link" onClick="{{switchChannel}}">{{channelLabel}}</button></p>
+<span class="o-dot" aria-hidden="true">·</span>
+<button type="button" class="ai-btn ai-btn-link" onClick="{{switchChannel}}">{{channelLabel}}</button>
+</sc-if>
+</div>
 </sc-if>
 <x-import component-from-global-scope="AIES.Button" type="primary" size="large" block="{{yes}}" loading="{{busy}}" disabled="{{otpLocked}}" on-click="{{submitCode}}">Continue</x-import>
 <sc-if value="{{showCodeHelp}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
 <p class="o-sub">The code expires in 10 minutes.</p>
-<sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
-<p class="o-sub">Didn’t get it? {{resendLabel}} in {{countdown}}</p>
-</sc-if>
-<sc-if value="{{canResend}}" hint-placeholder-val="{{ false }}">
-<p class="o-sub">Didn’t get it? <button type="button" class="ai-btn ai-btn-link" onClick="{{resend}}">{{resendLabel}}</button></p>
-</sc-if>
 <button type="button" class="ai-btn ai-btn-link" onClick="{{openSwitch}}">{{switchLabel}}</button>
 </div>
 </sc-if>
@@ -375,7 +381,6 @@ renderVals() {
     resendLabel: !isPhone ? 'Resend code' : (s.channel === 'whatsapp' ? 'Resend on WhatsApp' : 'Resend by SMS'),
     canSwitchChannel: isPhone && !s.otpLocked,
     channelLabel: s.channel === 'whatsapp' ? 'Send by SMS instead' : 'Send on WhatsApp instead',
-    channelAsk: s.channel === 'whatsapp' ? 'No WhatsApp message yet?' : 'No SMS yet?',
     switchChannel: () => {
       const sent = this.state.sent + 1, ch = s.channel === 'whatsapp' ? 'sms' : 'whatsapp';
       if (sent > 5) { this.setState({ otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
