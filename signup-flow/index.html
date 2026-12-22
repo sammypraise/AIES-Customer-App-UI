@@ -7,6 +7,8 @@ code{font:12px ui-monospace,Menlo,monospace;background:#f3f4f6;border-radius:4px
 <h1>New sign-up flow: page code</h1>
 <p>Every screen and state on the dev canvas. <b>Open</b> shows it live in that state; the source file is the page's code. Desktop and mobile use the same code (the layout responds to width). See README.md for how the files fit together.</p>
 <p><a href="open/Whole-flow-prototype.html" target="_blank">Open the whole flow as a clickable prototype</a></p>
+<p><label><input type="checkbox" id="insp"> Open pages with <b>Inspect</b> on: hover anything to see its size, spacing, font weight and colours in the top-right corner (click to pin, Esc to turn off). The prototype's toolbar has the same switch.</label></p>
+<script>(function(){var c=document.getElementById('insp');function upd(){document.querySelectorAll('a[href^="open/"]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);if(c.checked)u.searchParams.set('inspect','1');else u.searchParams.delete('inspect');a.href=u.href;});}c.addEventListener('change',upd);})();</script>
 <h2>Log in page</h2><table><thead><tr><th>Screen / state</th><th>Source file</th><th>Settings</th><th></th></tr></thead><tbody>
 <tr><td>Login page: Don’t have an account? Sign up · Quick registration</td><td><a href="src/Flow.dc.html"><code>Flow.dc.html</code></a></td><td><code>start="login"</code></td><td><a href="open/AIES-Onboarding-Web.html?start=login" target="_blank">Open</a></td></tr>
 </tbody></table>

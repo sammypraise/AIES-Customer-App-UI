@@ -21,6 +21,7 @@ Desktop and mobile use the same code; the layout responds to the screen width.
 |---|---|
 | `src/` | The page code. One file per page, holding the markup (template), the page styles and the screen logic: steps, validation, errors and popups. |
 | `open/` | The same pages built into standalone HTML files. They open in a browser and work offline. Add the settings from `index.html` to the address to open a given state, for example `open/AIES-CreateShipment-Web.html?focused=true&screen=payment`. |
+| Inspect | Add `inspect=1` to any page address in `open/`, or tick "Open pages with Inspect on" in `index.html`, or switch Inspect on in the prototype's toolbar. Hovering anything then shows its size, padding, gap, radius, border, font, size, weight, line height and colours (with token names) in a panel in the top-right corner. Click to pin; Esc turns it off. |
 | `open/Whole-flow-prototype.html` | The whole journey as one clickable prototype, with a toolbar for device, mode and Jump to. |
 | `assets/` | The images the pages use: logo, mark, DHL and the payment-provider logos. |
 
