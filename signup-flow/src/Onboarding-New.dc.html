@@ -61,7 +61,7 @@ body{margin:0}
 </div>
 <x-import component-from-global-scope="AIES.Tabs" items="{{tabs}}" active="{{tab}}" block="{{yes}}" on-change="{{setTab}}"></x-import>
 <sc-if value="{{isPhone}}" hint-placeholder-val="{{ true }}">
-<x-import component-from-global-scope="AIES.PhoneInput" default-country="NG" label="Phone number" required="{{yes}}" placeholder="803 555 0192" default-value="{{prefillPhone}}" help="We’ll text a 5-digit code to this number." on-blur="{{f.phone.blur}}" on-change="{{f.phone.change}}" error="{{f.phone.error}}" key="ph-{{tab}}"></x-import>
+<x-import component-from-global-scope="AIES.PhoneInput" default-country="NG" label="Phone number" required="{{yes}}" placeholder="803 555 0192" default-value="{{prefillPhone}}" help="We’ll send a 5-digit code to this number on WhatsApp." on-blur="{{f.phone.blur}}" on-change="{{f.phone.change}}" error="{{f.phone.error}}" key="ph-{{tab}}"></x-import>
 </sc-if>
 <sc-if value="{{isEmail}}" hint-placeholder-val="{{ false }}">
 <x-import component-from-global-scope="AIES.Input" label="Email" type="email" required="{{yes}}" placeholder="name@example.com" auto-complete="email" default-value="{{prefillEmail}}" help="We’ll email a 5-digit code to this address." on-blur="{{f.email.blur}}" on-change="{{f.email.change}}" error="{{f.email.error}}" key="em-{{tab}}"></x-import>
@@ -222,7 +222,7 @@ body{margin:0}
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["export","import"],"default":"export"},"screen":{"editor":"enum","options":["start","code","details","done"],"default":"start"},"tab":{"editor":"enum","options":["email","phone"],"default":"email"},"demo":{"editor":"enum","options":["","invalid","wrongcode","locked","toomanycodes","resent","resend","whatsapp","existing","filled","errors","manual","noresults","referral"],"default":""},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["export","import"],"default":"export"},"screen":{"editor":"enum","options":["start","code","details","done"],"default":"start"},"tab":{"editor":"enum","options":["email","phone"],"default":"email"},"demo":{"editor":"enum","options":["","invalid","wrongcode","locked","toomanycodes","resent","resend","sms","existing","filled","errors","manual","noresults","referral"],"default":""},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -230,7 +230,7 @@ this.vals = {};
 const p = props || {};
 if (p.demo === 'filled') Object.assign(this.vals, { first: 'Ada', last: 'Okafor', phone2: '803 555 0123' });
 this.state = { screen: p.screen || 'start', tab: p.tab === 'phone' ? 'phone' : 'email', touched: {}, errors: {}, busy: false,
-  codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, otpKey: 1, sent: 1, channel: 'sms',
+  codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, otpKey: 1, sent: 1, channel: 'whatsapp',
   country: 'NG', google: true, gq: p.gq || '', gPick: null, gKey: 1, formKey: 1, referral: false, detailsAlert: null };
 if (p.demo === 'filled') { this.state.gPick = this.pool('NG')[0]; ['house', 'street', 'city', 'state', 'zip'].forEach((k) => { this.vals[k] = this.state.gPick[k]; }); }
 if (p.demo === 'errors') { const e = {}; ['first', 'last', 'phone2', 'gq'].forEach((n) => { e[n] = this.rule(n, ''); }); this.state.errors = e; this.state.touched = { first: true, last: true, phone2: true, gq: true }; this.state.detailsAlert = 'Fill in the 4 highlighted fields to continue.'; }
@@ -240,7 +240,7 @@ if (p.demo === 'locked') { this.state.codeTries = 5; this.state.otpLocked = true
 if (p.demo === 'toomanycodes') { this.state.sent = 6; this.state.otpLocked = true; this.state.codeAlert = { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' }; }
 if (p.demo === 'resent') { this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' }; }
 if (p.demo === 'resend') { this.state.left = 0; }
-if (p.demo === 'whatsapp') { this.state.channel = 'whatsapp'; this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent on WhatsApp', desc: 'Check WhatsApp on ' + this.destination() + '. The old code no longer works.' }; }
+if (p.demo === 'sms') { this.state.channel = 'sms'; this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent by SMS', desc: 'Check your messages on ' + this.destination() + '. The old code no longer works.' }; }
 if (p.demo === 'change' || p.demo === 'changeerr') { this.state.chgOpen = this.state.tab; this.state.chgKey = 1; this.chg = this.state.tab === 'email' ? 'ada@gmail' : '803 55'; if (p.demo === 'changeerr') this.state.chgErr = this.state.tab === 'email' ? 'Enter a valid email address' : 'Enter a valid phone number'; else this.chg = this.state.tab === 'email' ? 'ada.okafor@gmail.com' : '803 555 0123'; }
 if (p.demo === 'switch') { this.state.chgOpen = this.state.tab === 'email' ? 'phone' : 'email'; this.state.chgKey = 1; this.chg = ''; }
 if (p.demo === 'existing') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'samuel@aies.com' : '803 555 0192'; this.state.startAlert = isE ? 'This email already has an account.' : 'This phone number already has an account.'; }
@@ -353,7 +353,7 @@ renderVals() {
       if (this.checkAll([isPhone ? 'phone' : 'email'])) return;
       if (this.known()) { this.setState({ startAlert: isPhone ? 'This phone number already has an account.' : 'This email already has an account.' }); return; }
       this.setState({ startAlert: null });
-      this.later(() => this.go('code', { codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, sent: 1, channel: 'sms', otpKey: s.otpKey + 1 }));
+      this.later(() => this.go('code', { codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, sent: 1, channel: 'whatsapp', otpKey: s.otpKey + 1 }));
     },
     codeSentTo: isPhone ? (s.channel === 'whatsapp' ? 'We sent a 5-digit code on WhatsApp to' : 'We sent a 5-digit code by SMS to') : 'We sent a 5-digit code to',
     destination: this.destination(), codeAlert: s.codeAlert, otpKey: s.otpKey,
@@ -376,7 +376,7 @@ renderVals() {
     resend: () => {
       const sent = this.state.sent + 1;
       if (sent > 5) { this.setState({ otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
-      this.setState({ sent: sent, left: 60, otpError: null, codeAlert: { type: 'info', title: isPhone ? (s.channel === 'whatsapp' ? 'New code sent on WhatsApp' : 'New code sent by SMS') : 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' } });
+      this.setState({ sent: sent, left: 60, otpError: null, codeAlert: { type: 'info', title: isPhone ? (s.channel === 'whatsapp' ? 'New code sent on WhatsApp' : 'New code sent by SMS') : 'New code sent', desc: 'Check ' + (isPhone ? (s.channel === 'whatsapp' ? 'WhatsApp on ' : 'your messages on ') : '') + this.destination() + '. The old code no longer works.' } });
     },
     resendLabel: !isPhone ? 'Resend code' : (s.channel === 'whatsapp' ? 'Resend on WhatsApp' : 'Resend by SMS'),
     canSwitchChannel: isPhone && !s.otpLocked,
@@ -393,7 +393,7 @@ renderVals() {
     chgOpen: !!s.chgOpen, chgPhone: s.chgOpen === 'phone', chgEmail: s.chgOpen === 'email', chgKey: s.chgKey || 0, chgErr: s.chgErr || null,
     chgValue: this.chg || '',
     chgTitle: s.chgOpen === s.tab ? (s.chgOpen === 'phone' ? 'Change your phone number' : 'Change your email') : (s.chgOpen === 'phone' ? 'Use your phone number instead' : 'Use your email instead'),
-    chgLead: s.chgOpen === 'phone' ? 'We’ll text a new 5-digit code to this number.' : 'We’ll email a new 5-digit code to this address.',
+    chgLead: s.chgOpen === 'phone' ? (s.channel === 'sms' ? 'We’ll text a new 5-digit code to this number.' : 'We’ll send a new 5-digit code to this number on WhatsApp.') : 'We’ll email a new 5-digit code to this address.',
     chgSet: (e) => { this.chg = e && e.target ? e.target.value : e; if (s.chgErr) set({ chgErr: this.rule(s.chgOpen, this.chg) }); },
     closeChange: () => set({ chgOpen: null, chgErr: null }),
     chgFooter: h('div', { className: 'o-chg-foot' },
