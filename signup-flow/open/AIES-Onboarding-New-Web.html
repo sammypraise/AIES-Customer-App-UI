@@ -2349,10 +2349,13 @@ body{margin:0}
 <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
 <p class="o-sub">The code expires in 10 minutes.</p>
 <sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
-<p class="o-sub">Didn’t get it? Resend code in {{countdown}}</p>
+<p class="o-sub">Didn’t get it? {{resendLabel}} in {{countdown}}</p>
 </sc-if>
 <sc-if value="{{canResend}}" hint-placeholder-val="{{ false }}">
-<p class="o-sub">Didn’t get it? <button type="button" class="ai-btn ai-btn-link" onClick="{{resend}}">Resend code</button></p>
+<p class="o-sub">Didn’t get it? <button type="button" class="ai-btn ai-btn-link" onClick="{{resend}}">{{resendLabel}}</button></p>
+</sc-if>
+<sc-if value="{{canSwitchChannel}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="ai-btn ai-btn-link" onClick="{{switchChannel}}">{{channelLabel}}</button>
 </sc-if>
 <button type="button" class="ai-btn ai-btn-link" onClick="{{openSwitch}}">{{switchLabel}}</button>
 </div>
@@ -2476,7 +2479,7 @@ this.vals = {};
 const p = props || {};
 if (p.demo === 'filled') Object.assign(this.vals, { first: 'Ada', last: 'Okafor', phone2: '803 555 0123' });
 this.state = { screen: p.screen || 'start', tab: p.tab === 'phone' ? 'phone' : 'email', touched: {}, errors: {}, busy: false,
-  codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, otpKey: 1, sent: 1,
+  codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, otpKey: 1, sent: 1, channel: 'sms',
   country: 'NG', google: true, gq: p.gq || '', gPick: null, gKey: 1, formKey: 1, referral: false, detailsAlert: null };
 if (p.demo === 'filled') { this.state.gPick = this.pool('NG')[0]; ['house', 'street', 'city', 'state', 'zip'].forEach((k) => { this.vals[k] = this.state.gPick[k]; }); }
 if (p.demo === 'errors') { const e = {}; ['first', 'last', 'phone2', 'gq'].forEach((n) => { e[n] = this.rule(n, ''); }); this.state.errors = e; this.state.touched = { first: true, last: true, phone2: true, gq: true }; this.state.detailsAlert = 'Fill in the 4 highlighted fields to continue.'; }
@@ -2486,6 +2489,7 @@ if (p.demo === 'locked') { this.state.codeTries = 5; this.state.otpLocked = true
 if (p.demo === 'toomanycodes') { this.state.sent = 6; this.state.otpLocked = true; this.state.codeAlert = { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' }; }
 if (p.demo === 'resent') { this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' }; }
 if (p.demo === 'resend') { this.state.left = 0; }
+if (p.demo === 'whatsapp') { this.state.channel = 'whatsapp'; this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent on WhatsApp', desc: 'Check WhatsApp on ' + this.destination() + '. The old code no longer works.' }; }
 if (p.demo === 'change' || p.demo === 'changeerr') { this.state.chgOpen = this.state.tab; this.state.chgKey = 1; this.chg = this.state.tab === 'email' ? 'ada@gmail' : '803 55'; if (p.demo === 'changeerr') this.state.chgErr = this.state.tab === 'email' ? 'Enter a valid email address' : 'Enter a valid phone number'; else this.chg = this.state.tab === 'email' ? 'ada.okafor@gmail.com' : '803 555 0123'; }
 if (p.demo === 'switch') { this.state.chgOpen = this.state.tab === 'email' ? 'phone' : 'email'; this.state.chgKey = 1; this.chg = ''; }
 if (p.demo === 'existing') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'samuel@aies.com' : '803 555 0192'; this.state.startAlert = isE ? 'This email already has an account.' : 'This phone number already has an account.'; }
@@ -2598,9 +2602,9 @@ renderVals() {
       if (this.checkAll([isPhone ? 'phone' : 'email'])) return;
       if (this.known()) { this.setState({ startAlert: isPhone ? 'This phone number already has an account.' : 'This email already has an account.' }); return; }
       this.setState({ startAlert: null });
-      this.later(() => this.go('code', { codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, otpKey: s.otpKey + 1 }));
+      this.later(() => this.go('code', { codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, sent: 1, channel: 'sms', otpKey: s.otpKey + 1 }));
     },
-    codeSentTo: 'We sent a 5-digit code to',
+    codeSentTo: isPhone ? (s.channel === 'whatsapp' ? 'We sent a 5-digit code on WhatsApp to' : 'We sent a 5-digit code by SMS to') : 'We sent a 5-digit code to',
     destination: this.destination(), codeAlert: s.codeAlert, otpKey: s.otpKey,
     otpError: s.otpError, otpLocked: s.otpLocked || s.loggedIn, showCodeHelp: !s.otpLocked && !s.loggedIn,
     codeEntered: (code) => { this.code = code; this.setState({ otpError: null }); },
@@ -2617,11 +2621,19 @@ renderVals() {
         else this.setState({ codeTries: tries, otpError: 'That code is incorrect. You have ' + (5 - tries) + (5 - tries === 1 ? ' try' : ' tries') + ' left.' });
       });
     },
-    waiting: left > 0, canResend: left === 0, countdown: '0:' + String(left).padStart(2, '0'),
+    waiting: left > 0, canResend: left === 0, countdown: Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'),
     resend: () => {
       const sent = this.state.sent + 1;
       if (sent > 5) { this.setState({ otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
-      this.setState({ sent: sent, left: 60, otpError: null, codeAlert: { type: 'info', title: 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' } });
+      this.setState({ sent: sent, left: 60, otpError: null, codeAlert: { type: 'info', title: isPhone ? (s.channel === 'whatsapp' ? 'New code sent on WhatsApp' : 'New code sent by SMS') : 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' } });
+    },
+    resendLabel: !isPhone ? 'Resend code' : (s.channel === 'whatsapp' ? 'Resend on WhatsApp' : 'Resend by SMS'),
+    canSwitchChannel: isPhone && !s.otpLocked,
+    channelLabel: s.channel === 'whatsapp' ? 'Send by SMS instead' : 'Send on WhatsApp instead',
+    switchChannel: () => {
+      const sent = this.state.sent + 1, ch = s.channel === 'whatsapp' ? 'sms' : 'whatsapp';
+      if (sent > 5) { this.setState({ otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
+      this.setState({ channel: ch, sent: sent, left: 60, otpError: null, otpKey: (s.otpKey || 0) + 1, codeAlert: { type: 'info', title: ch === 'whatsapp' ? 'New code sent on WhatsApp' : 'New code sent by SMS', desc: 'Check ' + (ch === 'whatsapp' ? 'WhatsApp on ' : 'your messages on ') + this.destination() + '. The old code no longer works.' } });
     },
     changeLabel: isPhone ? 'Change phone number' : 'Change email',
     switchLabel: isPhone ? 'Change to email' : 'Change to phone number',
