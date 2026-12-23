@@ -20,7 +20,7 @@ body{margin:0}
 .o-sub{margin:0;color:var(--text-secondary)}
 .o-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .o-sec{display:flex;flex-direction:column;gap:16px}
-.o-channel{margin:-12px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:6px;row-gap:2px;text-align:center}.o-channel sc-if{display:contents}@media (max-width:479px){.o-channel .o-dot{display:none}}.o-channel .ai-btn-link{padding:0;height:auto;font-weight:500}
+.o-channel{margin:-12px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:6px;row-gap:2px;text-align:center}.o-channel sc-if{display:contents}.o-alt{flex-basis:100%;display:flex;justify-content:center;align-items:center;column-gap:6px;flex-wrap:wrap}@media (max-width:479px){.o-channel .o-dot{display:none}}.o-channel .ai-btn-link{padding:0;height:auto;font-weight:500}
 .o-undeliv{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.o-gedit{align-self:flex-start;padding:0;height:auto;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .o-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .o-h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
@@ -103,8 +103,11 @@ body{margin:0}
 <button type="button" class="ai-btn ai-btn-link" onClick="{{resend}}">Resend</button>
 </sc-if>
 <sc-if value="{{canSwitchChannel}}" hint-placeholder-val="{{ true }}">
+<span class="o-alt"><button type="button" class="ai-btn ai-btn-link" onClick="{{switchChannel}}">{{channelLabel}}</button><span aria-hidden="true">·</span><button type="button" class="ai-btn ai-btn-link" onClick="{{openSwitch}}">{{switchLabel}}</button></span>
+</sc-if>
+<sc-if value="{{noSwitchChannel}}" hint-placeholder-val="{{ false }}">
 <span class="o-dot" aria-hidden="true">·</span>
-<button type="button" class="ai-btn ai-btn-link" onClick="{{switchChannel}}">{{channelLabel}}</button>
+<button type="button" class="ai-btn ai-btn-link" onClick="{{openSwitch}}">{{switchLabel}}</button>
 </sc-if>
 </div>
 </sc-if>
@@ -112,7 +115,6 @@ body{margin:0}
 <sc-if value="{{showCodeHelp}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
 <p class="o-sub">The code expires in 10 minutes.</p>
-<button type="button" class="ai-btn ai-btn-link" onClick="{{openSwitch}}">{{switchLabel}}</button>
 </div>
 </sc-if>
 </div>
@@ -388,7 +390,7 @@ renderVals() {
       this.setState({ sent: sent, left: 60, otpError: null, codeAlert: { type: 'info', title: isPhone ? (s.channel === 'whatsapp' ? 'New code sent on WhatsApp' : 'New code sent by SMS') : 'New code sent', desc: 'Check ' + (isPhone ? (s.channel === 'whatsapp' ? 'WhatsApp on ' : 'your messages on ') : '') + this.destination() + '. The old code no longer works.' } });
     },
     resendLabel: !isPhone ? 'Resend code' : (s.channel === 'whatsapp' ? 'Resend on WhatsApp' : 'Resend by SMS'),
-    canSwitchChannel: isPhone && !s.otpLocked,
+    canSwitchChannel: isPhone && !s.otpLocked, noSwitchChannel: !(isPhone && !s.otpLocked),
     channelLabel: s.channel === 'whatsapp' ? 'Send by SMS instead' : 'Send on WhatsApp instead',
     switchChannel: () => { if (s.undeliv) { this.setState({ undeliv: Object.assign({}, s.undeliv, { key: s.undeliv.key + 1 }), codeAlert: null }); return; }
       const sent = this.state.sent + 1, ch = s.channel === 'whatsapp' ? 'sms' : 'whatsapp';
@@ -396,7 +398,7 @@ renderVals() {
       this.setState({ channel: ch, sent: sent, left: 60, otpError: null, otpKey: (s.otpKey || 0) + 1, codeAlert: { type: 'info', title: ch === 'whatsapp' ? 'New code sent on WhatsApp' : 'New code sent by SMS', desc: 'Check ' + (ch === 'whatsapp' ? 'WhatsApp on ' : 'your messages on ') + this.destination() + '. The old code no longer works.' } });
     },
     changeLabel: isPhone ? 'Change phone number' : 'Change email',
-    switchLabel: isPhone ? 'Change to email' : 'Change to phone number',
+    switchLabel: isPhone ? 'Use email instead' : 'Use phone number instead',
     openChange: () => { this.chg = isPhone ? (this.vals.phone || '') : (this.vals.email || ''); set({ chgOpen: s.tab, chgErr: null, chgKey: (s.chgKey || 0) + 1 }); },
     openSwitch: () => { this.chg = ''; set({ chgOpen: isPhone ? 'email' : 'phone', chgErr: null, chgKey: (s.chgKey || 0) + 1 }); },
     chgOpen: !!s.chgOpen, chgPhone: s.chgOpen === 'phone', chgEmail: s.chgOpen === 'email', chgKey: s.chgKey || 0, chgErr: s.chgErr || null,
