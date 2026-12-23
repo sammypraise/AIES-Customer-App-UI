@@ -45,9 +45,9 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg-container)
 .ai-control.is-error:focus-within { box-shadow: var(--shadow-focus-error); }
 .ai-control.is-disabled { background: var(--bg-disabled); border-color: var(--border); }
 .ai-control input, .ai-control select { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; color: var(--text); padding: 0 var(--space-sm); }
-.ai-control input::placeholder { color: var(--text-secondary); opacity: 1; }
+.ai-control input::placeholder { color: var(--text-placeholder); opacity: 1; }
 .ai-control select { appearance: none; cursor: pointer; padding-right: 36px; }
-.ai-control select.is-placeholder { color: var(--text-secondary); }
+.ai-control select.is-placeholder { color: var(--text-placeholder); }
 .ai-select { position: relative; }
 .ai-chev { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; color: var(--text-secondary); pointer-events: none; }
 .ai-addon { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 var(--space-sm); background: var(--bg-layout); border-right: 1px solid var(--border); color: var(--text); white-space: nowrap; cursor: pointer; font: inherit; border-top: 0; border-bottom: 0; border-left: 0; }
@@ -162,7 +162,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg-container)
 .ai-menu { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); min-width: 280px; background: var(--bg-container); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay); padding: 4px; }
 .ai-menu-search { display: flex; align-items: center; gap: var(--space-xs); height: 36px; padding: 0 var(--space-sm); border-bottom: 1px solid var(--border-subtle); margin-bottom: 4px; }
 .ai-menu-search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; color: var(--text); background: transparent; }
-.ai-menu-search input::placeholder { color: var(--text-secondary); opacity: 1; }
+.ai-menu-search input::placeholder { color: var(--text-placeholder); opacity: 1; }
 .ai-menu-list { list-style: none; margin: 0; padding: 0; max-height: 256px; overflow-y: auto; }
 .ai-menu-item { display: flex; align-items: center; gap: var(--space-xs); min-height: 36px; padding: 0 var(--space-sm); border-radius: var(--radius-sm); cursor: pointer; color: var(--text); }
 .ai-menu-item.is-active { background: var(--bg-disabled); }
@@ -610,7 +610,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg-container)
 /* TextArea (Ant Input.TextArea) */
 .ai-control.ai-textarea { height: auto; padding: 0; flex-direction: column; align-items: stretch; position: relative; }
 .ai-textarea textarea { display: block; width: 100%; box-sizing: border-box; min-height: 88px; padding: 8px 12px; border: 0; background: transparent; font: inherit; color: var(--text); resize: vertical; outline: none; }
-.ai-textarea textarea::placeholder { color: var(--text-placeholder, #98a2b3); }
+.ai-textarea textarea::placeholder { color: var(--text-placeholder); opacity: 1; }
 .ai-textarea-count { align-self: flex-end; padding: 0 12px 6px; font-size: 12px; line-height: 20px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 /* Modal description */
 .ai-ov-heading { flex: 1; min-width: 0; }
@@ -718,7 +718,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg-container)
 .ai-shipcard-more-body { padding: var(--space-xs) 0 var(--space-sm); }
 .ai-table tbody tr:last-child > td:first-child { border-bottom-left-radius: var(--radius-lg); }
 .ai-table tbody tr:last-child > td:last-child { border-bottom-right-radius: var(--radius-lg); }
-.ai-select-placeholder { color: var(--text-secondary); }
+.ai-select-placeholder { color: var(--text-placeholder); }
 
 /* ---------- Shipment parts (added 4 Dec) ---------- */
 .ai-addr { background: var(--bg-layout); border-radius: var(--radius-md); padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
