@@ -2276,7 +2276,7 @@ body{margin:0}
 .o-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .o-sec{display:flex;flex-direction:column;gap:16px}
 .o-channel{margin:-12px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:6px;row-gap:2px;text-align:center}.o-channel sc-if{display:contents}@media (max-width:479px){.o-channel .o-dot{display:none}}.o-channel .ai-btn-link{padding:0;height:auto;font-weight:500}
-.o-gedit{align-self:flex-start;padding:0;height:auto;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.o-undeliv{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.o-gedit{align-self:flex-start;padding:0;height:auto;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .o-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .o-h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
 .o-gsearch{display:flex;flex-direction:column;gap:8px}
@@ -2499,7 +2499,7 @@ if (p.demo === 'locked') { this.state.codeTries = 5; this.state.otpLocked = true
 if (p.demo === 'toomanycodes') { this.state.sent = 6; this.state.otpLocked = true; this.state.codeAlert = { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' }; }
 if (p.demo === 'resent') { this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' }; }
 if (p.demo === 'resend') { this.state.left = 0; }
-if (p.demo === 'unreachable') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'bounce@example.com' : '800 000 0000'; this.state.undeliv = Object.assign({ key: 1 }, this.unreachable(this.state.tab, this.vals[isE ? 'email' : 'phone'])); }
+if (p.demo === 'unreachable') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'bounce@example.com' : '809 000 0000'; this.state.undeliv = Object.assign({ key: 1 }, this.unreachable(this.state.tab, this.vals[isE ? 'email' : 'phone'])); }
 if (p.demo === 'sms') { this.state.channel = 'sms'; this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent by SMS', desc: 'Check your messages on ' + this.destination() + '. The old code no longer works.' }; }
 if (p.demo === 'change' || p.demo === 'changeerr') { this.state.chgOpen = this.state.tab; this.state.chgKey = 1; this.chg = this.state.tab === 'email' ? 'ada@gmail' : '803 55'; if (p.demo === 'changeerr') this.state.chgErr = this.state.tab === 'email' ? 'Enter a valid email address' : 'Enter a valid phone number'; else this.chg = this.state.tab === 'email' ? 'ada.okafor@gmail.com' : '803 555 0123'; }
 if (p.demo === 'switch') { this.state.chgOpen = this.state.tab === 'email' ? 'phone' : 'email'; this.state.chgKey = 1; this.chg = ''; }
@@ -2564,7 +2564,7 @@ later(fn) { this.setState({ busy: true }); setTimeout(() => { this.setState({ bu
 contact() { return this.state.tab === 'phone' ? this.digits(this.vals.phone) : (this.vals.email || '').trim().toLowerCase(); }
 known() { const c = this.contact(); return c === '8035550192' || c === 'samuel@aies.com'; }
 // Demo of the backend's "couldn't deliver your code" answer. The app shows the backend's Reason and What next text as it comes.
-unreachable(kind, v) { const c = kind === 'phone' ? String(v || '').replace(/\D/g, '').slice(-10) : String(v || '').trim().toLowerCase(); if (kind === 'phone' && c === '8000000000') return { title: 'We couldn’t deliver your code', reason: 'This phone number cannot receive messages.', next: 'Please provide a reachable contact.' }; if (kind === 'email' && c === 'bounce@example.com') return { title: 'We couldn’t deliver your code', reason: 'This email address cannot receive mail.', next: 'Please provide a reachable contact.' }; return null; }
+unreachable(kind, v) { const c = kind === 'phone' ? String(v || '').replace(/\D/g, '').slice(-10) : String(v || '').trim().toLowerCase(); if (kind === 'phone' && c === '8090000000') return { title: 'We couldn’t send your code to +234 809 000 0000 (MTN Nigeria)', reason: 'We tried WhatsApp and SMS, but neither could deliver the code to this number (delivery failed).', next: 'Please use a different phone number or your email address.', link: 'Use a different number' }; if (kind === 'email' && c === 'bounce@example.com') return { title: 'We couldn’t send your code to ' + c, reason: 'This email address can’t receive mail (permanent bounce).', next: 'Please use a different email address or your phone number.', link: 'Use a different email' }; return null; }
 destination() { return this.state.tab === 'phone' ? '+234 ' + (this.vals.phone || '803 555 0192') : (this.vals.email || 'name@example.com'); }
 go(screen, extra) { this.setState(Object.assign({ screen: screen, errors: {}, touched: {}, detailsAlert: null }, extra || {})); try { window.scrollTo(0, 0); } catch (e) {} }
 renderVals() {
@@ -2607,8 +2607,8 @@ renderVals() {
     panelSub: 'Ship to and from Nigeria, track every box and pay in one place.',
     tabs: [{ key: 'email', label: 'Email' }, { key: 'phone', label: 'Phone number' }], tab: s.tab, isPhone: isPhone, isEmail: !isPhone,
     setTab: (k) => this.setState({ tab: k, errors: {}, touched: {}, startAlert: null, undeliv: null }),
-    undeliv: s.undeliv ? { key: s.undeliv.key, title: s.undeliv.title, desc: s.undeliv.reason + ' ' + s.undeliv.next } : null,
-    undelivAction: s.undeliv ? h(A.Button, { size: 'small', onClick: () => this.setState({ tab: isPhone ? 'email' : 'phone', errors: {}, touched: {}, startAlert: null, undeliv: null }) }, isPhone ? 'Use email' : 'Use phone number') : null,
+    undeliv: s.undeliv ? { key: s.undeliv.key, title: s.undeliv.title, desc: h('div', { className: 'o-undeliv' }, h('span', null, s.undeliv.reason + ' ' + s.undeliv.next), h('button', { type: 'button', className: 'ai-btn ai-btn-link o-gedit', onClick: () => { this.setState({ undeliv: null }); setTimeout(() => { const el = document.querySelector(isPhone ? 'input[type=tel]' : 'input[type=email]'); if (el) { el.focus(); el.select && el.select(); } }, 0); } }, s.undeliv.link)) } : null,
+    undelivAction: null,
     startAlert: s.startAlert || null, goLogin: () => { if (window.aiesNav) window.aiesNav('login'); },
     loginAction: h(A.Button, { size: 'small', onClick: () => { if (window.aiesNav) window.aiesNav('login'); } }, 'Log in'),
     prefillPhone: this.vals.phone || '', prefillEmail: this.vals.email || '',
