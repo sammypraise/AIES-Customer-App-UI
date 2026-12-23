@@ -2450,7 +2450,7 @@ body{margin:0}
 </sc-if>
 </sc-if>
 <div class="c-foot">
-<x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowLeft" on-click="{{back}}">Back</x-import>
+<sc-if value="{{methodHasBack}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="AIES.Button" size="large" icon="ArrowLeft" on-click="{{back}}">Back</x-import></sc-if>
 <div class="c-foot-r"><x-import component-from-global-scope="AIES.Button" type="primary" size="large" icon="ArrowRight" icon-position="end" disabled="{{s0Disabled}}" on-click="{{methodNext}}">Continue</x-import></div>
 </div>
 </section>
@@ -3000,6 +3000,7 @@ constructor(props) {
   const steps = { sender: 0, method: 1, receiver: 2, items: 3, check: 4, summary: 5 };
   const ORDER = { sender: 0, method: 1, receiver: 2, items: 3, check: 4, summary: 5, carrier: 6, payment: 7, paid: 8, saved: 8 };
   const at = ORDER[p.screen] != null ? ORDER[p.screen] : 0, past = (n) => at > n;
+  const pastM = p.flow === 'single' ? at > 1 : (p.screen != null && p.screen !== 'method' && p.screen !== 'route' && ORDER[p.screen] != null);
   const single = p.flow === 'single';
   const onRoute = single && (!p.screen || p.screen === 'route');
   const impP = p.theme === 'import';
@@ -3007,10 +3008,10 @@ constructor(props) {
   const filled = p.filled != null ? !!p.filled : ['items', 'check', 'summary', 'carrier', 'payment', 'paid', 'saved'].indexOf(p.screen) >= 0;
   this.state = {
     theme: null, menu: false,
-    screen: onRoute ? 'route' : p.screen === 'route' ? 0 : (steps[p.screen] != null ? steps[p.screen] : (p.screen || 0)),
+    screen: onRoute ? 'route' : p.screen === 'route' ? 0 : (steps[p.screen] != null ? steps[p.screen] : (p.screen || (single ? 0 : 1))),
     from: p.from || (single && !onRoute ? (impP ? 'United States' : 'Nigeria') : null), to: p.to || (single && !onRoute ? (impP ? 'Nigeria' : 'United States') : null),
-    otherOpen: p.otherOpen || null, routeErr: {}, how: single && past(1) ? 'auto' : null,
-    method: p.method || (past(1) ? 'aies' : null), delivery: p.delivery || (past(1) ? 'dropoff' : null), nature: past(1) ? 'parcel' : null, warehouseId: past(1) ? '__first' : null, mErr: {}, carrierErr: null, payErr: {}, currency: past(7) ? 'auto' : null,
+    otherOpen: p.otherOpen || null, routeErr: {}, how: single && pastM ? 'auto' : null,
+    method: p.method || (pastM ? 'aies' : null), delivery: p.delivery || (pastM ? 'dropoff' : null), nature: pastM ? 'parcel' : null, warehouseId: pastM ? '__first' : null, mErr: {}, carrierErr: null, payErr: {}, currency: past(7) ? 'auto' : null,
     senderTab: p.senderTab || 'saved', senderPick: p.senderPick || 'default', receiverTab: p.receiverTab || (p.receiverMode === 'warehouse' || (p.receiverMode == null && whFirstStep) ? 'warehouse' : 'saved'), senderWh: p.senderWh || null, receiverPick: p.receiverPick || 'default', defSender: 'default', defReceiver: 'default', editing: !!p.editing, edLandmark: null, edDefault: null, landmarks: {}, savedMsg: '',
     receiverMode: p.receiverTab ? (p.receiverTab === 'warehouse' ? 'warehouse' : 'address') : (p.receiverMode || (whFirstStep ? 'warehouse' : 'address')), receiverWh: null, whQ: '', whS: '',
     google: true, knowSize: 'yes',
@@ -3224,9 +3225,9 @@ renderVals() {
   const howWh = whSel;
   const routeTag = single && dir ? h(A.Tag, null, h('span', { className: 'c-route' }, h(A.Flag, { country: fromCC }), s.from, h(A.Icon, { name: 'ArrowRight', size: 12 }), h(A.Flag, { country: toCC }), s.to)) : null;
   /* Step order (14 Dec): Sender, Receiver, Drop-off method, Items, Summary, Payment. Screen ids stay 0 sender, 1 method, 2 receiver, 3 items, 4 check, 5 summary. */
-  const BAR_OF = { 0: 0, 2: 1, 1: 2, 3: 3, 4: 3, 5: 4 };
+  const BAR_OF = single ? { 0: 0, 2: 1, 1: 2, 3: 3, 4: 3, 5: 4 } : { 1: 0, 0: 1, 2: 2, 3: 3, 4: 3, 5: 4 };
   const classicStep = inWizard ? BAR_OF[scr] : 5;
-  const classicGo = (i) => go(i === 1 ? 2 : i === 2 ? 1 : i === 4 ? 5 : i === 5 ? (isDhl ? 'payment' : 'carrier') : i);
+  const classicGo = (i) => go(single ? (i === 1 ? 2 : i === 2 ? 1 : i === 4 ? 5 : i === 5 ? (isDhl ? 'payment' : 'carrier') : i) : (i === 0 ? 1 : i === 1 ? 0 : i === 4 ? 5 : i === 5 ? (isDhl ? 'payment' : 'carrier') : i));
 
   const isSender = scr === 0;
 
@@ -3300,7 +3301,7 @@ renderVals() {
     contactTitle: isSender ? 'Sender’s contact details' : 'Recipient’s contact details',
     first: isSender ? me.first : '', last: isSender ? me.last : '', email: isSender ? me.email : '',
     defaultCheck: isSender ? 'Save as my default sender address' : 'Save as my default delivery address',
-    blocked: isSender && !!check && tab === 'saved', hasBack: !isSender || single,
+    blocked: isSender && !!check && tab === 'saved', hasBack: true,
     cta: tab === 'new' && !whMode ? 'Save and continue' : 'Continue',
     next: () => {
       const e = {}, C = this.afC || {}, Ad = this.afA || {}, blank = (v) => !String(v || '').trim();
@@ -3329,7 +3330,7 @@ renderVals() {
         if (blank(C.phone)) e.phone = 'Enter the phone number'; else if (!phoneOk(C.phone)) e.phone = 'Enter a valid phone number';
       }
       if (Object.keys(e).length) { set({ afErr: e }); return; }
-      set({ afErr: {} }); go(scr === 0 ? 2 : 1);
+      set({ afErr: {} }); go(single ? (scr === 0 ? 2 : 1) : (scr === 0 ? 2 : 3));
     }
   };
   const q = (s.whQ || '').toLowerCase();
@@ -3470,14 +3471,14 @@ renderVals() {
     pageTitle: this.props.focused ? 'Create your first shipment' : 'Create shipment',
     showModeLine: !!this.props.focused && !single && inWizard,
     modeLabel: imp ? 'Shipping to Nigeria' : 'Shipping from Nigeria',
-    askMode: () => { if (scr === 0) { set({ theme: imp ? 'export' : 'import' }); return; } set({ modeOpen: true }); },
+    askMode: () => { if (scr === (single ? 0 : 1)) { set({ theme: imp ? 'export' : 'import' }); return; } set({ modeOpen: true }); },
     modeLabel: imp ? 'Shipping to Nigeria' : 'Shipping from Nigeria',
-    askMode: () => { if (scr === 0) { set({ theme: imp ? 'export' : 'import' }); return; } set({ modeOpen: true }); },
+    askMode: () => { if (scr === (single ? 0 : 1)) { set({ theme: imp ? 'export' : 'import' }); return; } set({ modeOpen: true }); },
     modeOpen: !!s.modeOpen, closeMode: () => set({ modeOpen: false }),
     modeTitle: imp ? 'Switch to Ship from Nigeria?' : 'Switch to Ship to Nigeria?',
     modeFooter: h('div', { className: 'c-skip-foot' },
       h(A.Button, { onClick: () => set({ modeOpen: false }) }, 'Cancel'),
-      h(A.Button, { type: 'primary', onClick: () => { set({ modeOpen: false, theme: imp ? 'export' : 'import' }); go(0); } }, 'Switch')),
+      h(A.Button, { type: 'primary', onClick: () => { set({ modeOpen: false, theme: imp ? 'export' : 'import' }); go(single ? 0 : 1); } }, 'Switch')),
     skipFocused: () => set({ skipOpen: true }), skipOpen: !!s.skipOpen, closeSkip: () => set({ skipOpen: false }),
     skipFooter: h('div', { className: 'c-skip-foot' },
       h(A.Button, { onClick: () => { set({ skipOpen: false }); nav('dashboard-new'); } }, 'Go to dashboard'),
@@ -3486,7 +3487,7 @@ renderVals() {
     isImport: imp, isDhl: isDhl, isAies: !isDhl && (!imp || s.method === 'aies'), u: u,
     inWizard: inWizard, step: single ? (scr === 'route' ? 0 : classicStep + 1) : classicStep,
     stepItems: single ? [{ title: 'Route' }, { title: 'Sender' }, { title: 'Receiver' }, { title: 'How it gets to us' }, { title: 'Items' }, { title: 'Summary' }, { title: 'Payment' }]
-      : [{ title: 'Sender' }, { title: 'Receiver' }, { title: isDhl ? 'Service' : 'Drop-off method' }, { title: 'Items' }, { title: 'Summary' }, { title: 'Payment' }],
+      : [{ title: isDhl ? 'Service' : 'Drop-off method' }, { title: 'Sender' }, { title: 'Receiver' }, { title: 'Items' }, { title: 'Summary' }, { title: 'Payment' }],
     goStep: (i) => single ? (i === 0 ? go('route') : classicGo(i - 1)) : classicGo(i),
     isRoute: scr === 'route', routeTag: routeTag, routeErr: s.routeErr || {},
     fromSelect: fromSelect, toSelect: toSelect,
@@ -3514,7 +3515,7 @@ renderVals() {
 
     is0: scr === 1, isAddr: isAddr, is3: scr === 3, isCheck: scr === 4 && !imp, is4: scr === 5,
     isBooked: scr === 'booked', isCarrier: scr === 'carrier', isPayment: scr === 'payment', isPaid: scr === 'paid', isKyc: scr === 'kyc', isKycDone: scr === 'kycdone', isSaved: scr === 'saved',
-    next: () => go(scr === 0 ? 2 : scr === 2 ? 1 : scr === 1 ? 3 : scr + 1), back: () => go(single && scr === 0 ? 'route' : ({ 2: 0, 1: 2, 3: 1, 4: 3, 5: imp ? 3 : 4 })[scr]),
+    next: () => go(single ? (scr === 0 ? 2 : scr === 2 ? 1 : scr === 1 ? 3 : scr + 1) : (scr === 1 ? 0 : scr === 0 ? 2 : scr === 2 ? 3 : scr + 1)), back: () => go(single ? (scr === 0 ? 'route' : ({ 2: 0, 1: 2, 3: 1, 4: 3, 5: imp ? 3 : 4 })[scr]) : ({ 0: 1, 2: 0, 3: 2, 4: 3, 5: imp ? 3 : 4 })[scr]), methodHasBack: single,
     askCancel: () => set({ cancelOpen: true }), cancelOpen: s.cancelOpen, closeCancel: () => set({ cancelOpen: false }),
     cancelFooter: h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' } },
       h(A.Button, { onClick: () => set({ cancelOpen: false }) }, 'Keep my shipment'),
@@ -3547,7 +3548,7 @@ renderVals() {
     whKey: 'wh-' + sCc,
     whName: warehouse ? 'AIES ' + warehouse.name + ', ' + (warehouse.city || warehouse.country) : '',
     whLead: s.delivery === 'pickup' ? 'Where we’ll bring your items after pick-up.' : s.delivery === 'walkin' ? 'Where you’ll bring your items.' : 'Where your items should go.',
-    unitTip: (imp ? 'Ask the seller to put your unit number AIES\u2011000001 on the label.' : 'Write your unit number AIES\u2011000001 on every parcel.') + ' Next, add your items.',
+    unitTip: (imp ? 'Ask the seller to put your unit number AIES\u2011000001 on the label.' : 'Write your unit number AIES\u2011000001 on every parcel.') + ' Next, add the sender’s address.',
     whConfirm: warehouse ? (s.delivery === 'pickup' ? 'Got it. We’ll pick up from the sender and bring the items to AIES ' + warehouse.name + '.' : (s.delivery === 'walkin' ? 'Got it. You’ll bring your items to AIES ' + warehouse.name.replace(/ warehouse$/, '') + ', ' + (warehouse.city || warehouse.country) + '.' : imp ? 'Got it. Your items will go to AIES ' + warehouse.name.replace(/ warehouse$/, '') + ', ' + (warehouse.city || warehouse.country) + '.' : 'Got it. You’ll drop off at AIES ' + warehouse.name + ', ' + (warehouse.city || warehouse.country) + '.')) : '',
     s0Disabled: false,
     methodNext: () => {
@@ -3561,7 +3562,7 @@ renderVals() {
         if (!warehouse) e.warehouse = 'Select the closest warehouse';
       }
       if (Object.keys(e).length) { set({ mErr: e }); return; }
-      set({ mErr: {} }); go(3);
+      set({ mErr: {} }); go(single ? 3 : 0);
     },
 
     addr: addr, tabOptions: tabLabels,
