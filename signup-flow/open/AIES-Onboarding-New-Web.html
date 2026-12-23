@@ -2321,9 +2321,6 @@ body{margin:0}
 <sc-if value="{{isEmail}}" hint-placeholder-val="{{ false }}">
 <x-import component-from-global-scope="AIES.Input" label="Email" type="email" required="{{yes}}" placeholder="name@example.com" auto-complete="email" default-value="{{prefillEmail}}" help="We’ll email a 5-digit code to this address." on-blur="{{f.email.blur}}" on-change="{{f.email.change}}" error="{{f.email.error}}" key="em-{{tab}}"></x-import>
 </sc-if>
-<sc-if value="{{undeliv}}" hint-placeholder-val="{{ false }}">
-<x-import key="{{undeliv.key}}" component-from-global-scope="AIES.Alert" type="error" title="{{undeliv.title}}" description="{{undeliv.desc}}" action="{{undelivAction}}"></x-import>
-</sc-if>
 <sc-if value="{{startAlert}}" hint-placeholder-val="{{ false }}">
 <x-import component-from-global-scope="AIES.Alert" type="correction" title="{{startAlert}}" description="Log in to your account instead." action="{{loginAction}}"></x-import>
 </sc-if>
@@ -2342,6 +2339,9 @@ body{margin:0}
 <p style="margin: 0; font-weight: 500">{{destination}}</p>
 <button type="button" class="ai-btn ai-btn-link o-change" onClick="{{openChange}}">{{changeLabel}}</button>
 </div>
+<sc-if value="{{undeliv}}" hint-placeholder-val="{{ false }}">
+<x-import key="{{undeliv.key}}" component-from-global-scope="AIES.Alert" type="error" title="{{undeliv.title}}" description="{{undeliv.desc}}" action="{{undelivAction}}"></x-import>
+</sc-if>
 <sc-if value="{{codeAlert}}" hint-placeholder-val="{{ false }}">
 <x-import component-from-global-scope="AIES.Alert" type="{{codeAlert.type}}" title="{{codeAlert.title}}" description="{{codeAlert.desc}}"></x-import>
 </sc-if>
@@ -2499,7 +2499,7 @@ if (p.demo === 'locked') { this.state.codeTries = 5; this.state.otpLocked = true
 if (p.demo === 'toomanycodes') { this.state.sent = 6; this.state.otpLocked = true; this.state.codeAlert = { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' }; }
 if (p.demo === 'resent') { this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent', desc: 'Check ' + this.destination() + '. The old code no longer works.' }; }
 if (p.demo === 'resend') { this.state.left = 0; }
-if (p.demo === 'unreachable') { const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'bounce@example.com' : '809 000 0000'; this.state.undeliv = Object.assign({ key: 1 }, this.unreachable(this.state.tab, this.vals[isE ? 'email' : 'phone'])); }
+if (p.demo === 'unreachable') { this.state.screen = 'code'; const isE = this.state.tab === 'email'; this.vals[isE ? 'email' : 'phone'] = isE ? 'bounce@example.com' : '809 000 0000'; this.state.undeliv = Object.assign({ key: 1 }, this.unreachable(this.state.tab, this.vals[isE ? 'email' : 'phone'])); }
 if (p.demo === 'sms') { this.state.channel = 'sms'; this.state.sent = 2; this.state.left = 60; this.state.codeAlert = { type: 'info', title: 'New code sent by SMS', desc: 'Check your messages on ' + this.destination() + '. The old code no longer works.' }; }
 if (p.demo === 'change' || p.demo === 'changeerr') { this.state.chgOpen = this.state.tab; this.state.chgKey = 1; this.chg = this.state.tab === 'email' ? 'ada@gmail' : '803 55'; if (p.demo === 'changeerr') this.state.chgErr = this.state.tab === 'email' ? 'Enter a valid email address' : 'Enter a valid phone number'; else this.chg = this.state.tab === 'email' ? 'ada.okafor@gmail.com' : '803 555 0123'; }
 if (p.demo === 'switch') { this.state.chgOpen = this.state.tab === 'email' ? 'phone' : 'email'; this.state.chgKey = 1; this.chg = ''; }
@@ -2607,7 +2607,7 @@ renderVals() {
     panelSub: 'Ship to and from Nigeria, track every box and pay in one place.',
     tabs: [{ key: 'email', label: 'Email' }, { key: 'phone', label: 'Phone number' }], tab: s.tab, isPhone: isPhone, isEmail: !isPhone,
     setTab: (k) => this.setState({ tab: k, errors: {}, touched: {}, startAlert: null, undeliv: null }),
-    undeliv: s.undeliv ? { key: s.undeliv.key, title: s.undeliv.title, desc: h('div', { className: 'o-undeliv' }, h('span', null, s.undeliv.reason + ' ' + s.undeliv.next), h('button', { type: 'button', className: 'ai-btn ai-btn-link o-gedit', onClick: () => { this.setState({ undeliv: null }); setTimeout(() => { const el = document.querySelector(isPhone ? 'input[type=tel]' : 'input[type=email]'); if (el) { el.focus(); el.select && el.select(); } }, 0); } }, s.undeliv.link)) } : null,
+    undeliv: s.undeliv ? { key: s.undeliv.key, title: s.undeliv.title, desc: h('div', { className: 'o-undeliv' }, h('span', null, s.undeliv.reason + ' ' + s.undeliv.next), h('button', { type: 'button', className: 'ai-btn ai-btn-link o-gedit', onClick: () => { this.chg = isPhone ? (this.vals.phone || '') : (this.vals.email || ''); this.setState({ chgOpen: s.tab, chgErr: null, chgKey: (s.chgKey || 0) + 1 }); } }, s.undeliv.link)) } : null,
     undelivAction: null,
     startAlert: s.startAlert || null, goLogin: () => { if (window.aiesNav) window.aiesNav('login'); },
     loginAction: h(A.Button, { size: 'small', onClick: () => { if (window.aiesNav) window.aiesNav('login'); } }, 'Log in'),
@@ -2617,11 +2617,10 @@ renderVals() {
       if (this.checkAll([isPhone ? 'phone' : 'email'])) return;
       if (this.known()) { this.setState({ startAlert: isPhone ? 'This phone number already has an account.' : 'This email already has an account.', undeliv: null }); return; }
       const bad = this.unreachable(s.tab, isPhone ? this.vals.phone : this.vals.email);
-      if (bad) { this.setState({ startAlert: null, undeliv: Object.assign({ key: (s.undeliv ? s.undeliv.key : 0) + 1 }, bad) }); return; }
       this.setState({ startAlert: null, undeliv: null });
-      this.later(() => this.go('code', { codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, sent: 1, channel: 'whatsapp', otpKey: s.otpKey + 1 }));
+      this.later(() => this.go('code', { codeTries: 0, otpError: null, otpLocked: false, codeAlert: null, loggedIn: false, left: 50, sent: 1, channel: 'whatsapp', otpKey: s.otpKey + 1, undeliv: bad ? Object.assign({ key: (s.undeliv ? s.undeliv.key : 0) + 1 }, bad) : null }));
     },
-    codeSentTo: isPhone ? (s.channel === 'whatsapp' ? 'We sent a 5-digit code on WhatsApp to' : 'We sent a 5-digit code by SMS to') : 'We sent a 5-digit code to',
+    codeSentTo: s.undeliv ? 'We tried to send a 5-digit code to' : isPhone ? (s.channel === 'whatsapp' ? 'We sent a 5-digit code on WhatsApp to' : 'We sent a 5-digit code by SMS to') : 'We sent a 5-digit code to',
     destination: this.destination(), codeAlert: s.codeAlert, otpKey: s.otpKey,
     otpError: s.otpError, otpLocked: s.otpLocked || s.loggedIn, showCodeHelp: !s.otpLocked && !s.loggedIn,
     codeEntered: (code) => { this.code = code; this.setState({ otpError: null }); },
@@ -2639,7 +2638,7 @@ renderVals() {
       });
     },
     waiting: left > 0, canResend: left === 0, countdown: Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'),
-    resend: () => {
+    resend: () => { if (s.undeliv) { this.setState({ undeliv: Object.assign({}, s.undeliv, { key: s.undeliv.key + 1 }), codeAlert: null }); return; }
       const sent = this.state.sent + 1;
       if (sent > 5) { this.setState({ otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
       this.setState({ sent: sent, left: 60, otpError: null, codeAlert: { type: 'info', title: isPhone ? (s.channel === 'whatsapp' ? 'New code sent on WhatsApp' : 'New code sent by SMS') : 'New code sent', desc: 'Check ' + (isPhone ? (s.channel === 'whatsapp' ? 'WhatsApp on ' : 'your messages on ') : '') + this.destination() + '. The old code no longer works.' } });
@@ -2647,7 +2646,7 @@ renderVals() {
     resendLabel: !isPhone ? 'Resend code' : (s.channel === 'whatsapp' ? 'Resend on WhatsApp' : 'Resend by SMS'),
     canSwitchChannel: isPhone && !s.otpLocked,
     channelLabel: s.channel === 'whatsapp' ? 'Send by SMS instead' : 'Send on WhatsApp instead',
-    switchChannel: () => {
+    switchChannel: () => { if (s.undeliv) { this.setState({ undeliv: Object.assign({}, s.undeliv, { key: s.undeliv.key + 1 }), codeAlert: null }); return; }
       const sent = this.state.sent + 1, ch = s.channel === 'whatsapp' ? 'sms' : 'whatsapp';
       if (sent > 5) { this.setState({ otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
       this.setState({ channel: ch, sent: sent, left: 60, otpError: null, otpKey: (s.otpKey || 0) + 1, codeAlert: { type: 'info', title: ch === 'whatsapp' ? 'New code sent on WhatsApp' : 'New code sent by SMS', desc: 'Check ' + (ch === 'whatsapp' ? 'WhatsApp on ' : 'your messages on ') + this.destination() + '. The old code no longer works.' } });
@@ -2669,10 +2668,10 @@ renderVals() {
         if (err) { set({ chgErr: err }); return; }
         this.vals[kind] = v;
         const sent = s.sent + 1;
-        if (sent > 5) { set({ chgOpen: null, tab: kind, otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
-        set({ chgOpen: null, chgErr: null, tab: kind, sent: sent, left: 60, otpError: null, codeTries: 0, otpKey: s.otpKey + 1, codeAlert: { type: 'info', title: 'New code sent', desc: 'Check ' + (kind === 'phone' ? '+234 ' + v : v) + '. The old code no longer works.' } });
+        if (sent > 5) { set({ chgOpen: null, undeliv: null, tab: kind, otpLocked: true, codeAlert: { type: 'warning', title: 'Too many codes requested', desc: 'You can request another code in 10 minutes.' } }); return; }
+        set({ chgOpen: null, chgErr: null, undeliv: null, tab: kind, sent: sent, left: 60, otpError: null, codeTries: 0, otpKey: s.otpKey + 1, codeAlert: { type: 'info', title: 'New code sent', desc: 'Check ' + (kind === 'phone' ? '+234 ' + v : v) + '. The old code no longer works.' } });
       } }, 'Send code')),
-    back: () => this.go('start'),
+    back: () => this.go('start', { undeliv: null }),
     detailsAlert: (() => { if (!s.detailsAlert) return null; const n = Object.keys(s.errors).filter((k) => s.errors[k]).length; return n === 0 ? null : n === 1 ? 'Fill in the highlighted field to continue.' : 'Fill in the ' + n + ' highlighted fields to continue.'; })(),
     askEmail: isPhone, askPhone: !isPhone, formKey: s.formKey,
     country: s.country, states: s.country === 'US' ? US_STATES : (s.country === 'NG' ? NG_STATES : []),
